@@ -5,11 +5,8 @@ import { z } from "zod";
 import {
   ArrowUpRight,
   CheckCircle2,
-  Mail,
   Send,
 } from "lucide-react";
-
-import { siteConfig } from "@/data/site";
 
 const contactSchema = z.object({
   name: z.string().trim().min(2, "Please enter at least 2 characters."),
@@ -33,18 +30,20 @@ export default function ContactForm() {
     Partial<Record<keyof ContactFormData, string>>
   >({});
   const [status, setStatus] = useState("");
+  const [statusType, setStatusType] = useState<"success" | "error" | "">("");
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
-  function updateField(
-    field: keyof ContactFormData,
-    value: string
-  ) {
+  function updateField(field: keyof ContactFormData, value: string) {
     setForm((previous) => ({ ...previous, [field]: value }));
     setErrors((previous) => ({ ...previous, [field]: undefined }));
     setStatus("");
+    setStatusType("");
   }
 
-  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+
+    if (isSubmitting) return;
 
     const result = contactSchema.safeParse(form);
 
@@ -55,6 +54,7 @@ export default function ContactForm() {
 
       for (const issue of result.error.issues) {
         const field = issue.path[0] as keyof ContactFormData;
+
         if (!nextErrors[field]) {
           nextErrors[field] = issue.message;
         }
@@ -62,23 +62,50 @@ export default function ContactForm() {
 
       setErrors(nextErrors);
       setStatus("Please correct the highlighted fields.");
+      setStatusType("error");
       return;
     }
 
-    if (!siteConfig.email.trim()) {
+    setIsSubmitting(true);
+    setStatus("");
+    setStatusType("");
+
+    try {
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(result.data),
+      });
+
+      const data: {
+        success?: boolean;
+        message?: string;
+      } = await response.json();
+
+      if (!response.ok || !data.success) {
+        throw new Error(
+          data.message || "Unable to send your message. Please try again."
+        );
+      }
+
       setStatus(
-        "Your contact email is not configured yet. Add it in src/data/site.ts to enable message handoff."
+        data.message || "Your message has been sent successfully!"
       );
-      return;
+      setStatusType("success");
+      setForm(initialForm);
+      setErrors({});
+    } catch (error) {
+      setStatus(
+        error instanceof Error
+          ? error.message
+          : "Something went wrong. Please try again."
+      );
+      setStatusType("error");
+    } finally {
+      setIsSubmitting(false);
     }
-
-    const subject = encodeURIComponent(result.data.subject);
-    const body = encodeURIComponent(
-      `Name: ${result.data.name}\nEmail: ${result.data.email}\n\n${result.data.message}`
-    );
-
-    window.location.href = `mailto:${siteConfig.email}?subject=${subject}&body=${body}`;
-    setStatus("Your email app should open with your message prepared.");
   }
 
   const fields: {
@@ -179,23 +206,23 @@ export default function ContactForm() {
 
       <button
         type="submit"
-        className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-white px-6 py-4 text-sm font-semibold text-black transition-colors hover:bg-zinc-200 sm:w-auto"
+        disabled={isSubmitting}
+        className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-white px-6 py-4 text-sm font-semibold text-black transition-colors hover:bg-zinc-200 disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
       >
         <Send size={16} />
-        Prepare message
-        <ArrowUpRight size={16} />
+        {isSubmitting ? "Sending..." : "Send message"}
+        {!isSubmitting && <ArrowUpRight size={16} />}
       </button>
 
       {status && (
         <p
           role="status"
+          aria-live="polite"
           className={`flex items-start gap-2 text-sm leading-6 ${
-            status.startsWith("Please")
-              ? "text-red-400"
-              : "text-zinc-400"
+            statusType === "error" ? "text-red-400" : "text-zinc-400"
           }`}
         >
-          {!status.startsWith("Please") && (
+          {statusType === "success" && (
             <CheckCircle2 size={17} className="mt-0.5 shrink-0" />
           )}
           {status}
@@ -203,9 +230,8 @@ export default function ContactForm() {
       )}
 
       <p className="text-xs leading-6 text-zinc-500">
-        This form validates your details and prepares an email in your
-        default email application. It does not store or send messages
-        through a server.
+        Your message is sent securely. Your contact details are used to
+        respond to your enquiry.
       </p>
     </form>
   );
