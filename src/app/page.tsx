@@ -13,6 +13,8 @@ import {
   GraduationCap,
   BriefcaseBusiness,
   Download,
+  CalendarDays,
+  ShieldCheck,
 } from "lucide-react";
 
 import { projects } from "@/data/projects";
@@ -25,14 +27,14 @@ export const metadata: Metadata = {
     absolute: "Harsh Dhobi | Software Engineer & Full-Stack Developer",
   },
   description:
-    "Explore the portfolio of Harsh Dhobi, a Computer Engineering graduate and software developer from Gujarat, India. Discover full-stack web applications, software projects, technical skills, and professional experience.",
+    "Explore the portfolio of Harsh Dhobi, a Computer Engineering graduate and software developer from Gujarat, India. Discover full-stack web applications, software projects, technical skills, certifications, and professional experience.",
   alternates: {
     canonical: "/",
   },
   openGraph: {
     title: "Harsh Dhobi | Software Engineer & Full-Stack Developer",
     description:
-      "Discover Harsh Dhobi's software development portfolio, featuring full-stack applications, practical software projects, technical skills, and professional experience.",
+      "Discover Harsh Dhobi's software development portfolio, featuring full-stack applications, practical software projects, technical skills, certifications, and professional experience.",
     url: "/",
     type: "website",
     siteName: "Harsh Dhobi Portfolio",
@@ -49,7 +51,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Harsh Dhobi | Software Engineer & Full-Stack Developer",
     description:
-      "Explore software projects, technical skills, and professional experience by Harsh Dhobi.",
+      "Explore software projects, technical skills, certifications, and professional experience by Harsh Dhobi.",
     images: ["/profile.jpg"],
   },
 };
@@ -120,6 +122,33 @@ const technologyCount = skills.reduce(
   (total, category) => total + category.technologies.length,
   0
 );
+
+const certifications = [
+  {
+    number: "01",
+    title: "Introduction to Java and Object-Oriented Programming",
+    issuer: "University of Pennsylvania",
+    platform: "Coursera",
+    date: "September 21, 2023",
+    focus: ["Java", "Object-Oriented Programming"],
+    verificationUrl: "https://coursera.org/verify/8GWYXDVLKAUT",
+    credentialId: "8GWYXDVLKAUT",
+    initials: "UP",
+    category: "Programming",
+  },
+  {
+    number: "02",
+    title: "Node.js & MongoDB: Developing Back-end Database Applications",
+    issuer: "IBM",
+    platform: "Coursera",
+    date: "September 3, 2024",
+    focus: ["Node.js", "MongoDB", "Backend Development"],
+    verificationUrl: "https://coursera.org/verify/J7N8VJIBSJR4",
+    credentialId: "J7N8VJIBSJR4",
+    initials: "IBM",
+    category: "Backend Development",
+  },
+];
 
 function LinkedInIcon({ size = 15 }: { size?: number }) {
   return (
@@ -206,7 +235,7 @@ function Hero() {
                   className="transition-transform group-hover:translate-x-1 group-hover:-translate-y-1"
                 />
               </Link>
-              
+
               <a
                 href="/resume.pdf"
                 download="Harsh-Dhobi-CV.pdf"
@@ -215,7 +244,6 @@ function Hero() {
                 <Download size={14} />
                 Download CV
               </a>
-
             </div>
           </div>
         </div>
@@ -676,6 +704,181 @@ function Background() {
   );
 }
 
+function Certifications() {
+  return (
+    <section
+      id="certifications"
+      className="section-spacing scroll-mt-24 border-y border-white/[0.08] bg-[#09090d]"
+    >
+      <div className="portfolio-container">
+        {/* Section heading */}
+        <div className="flex flex-col justify-between gap-8 md:flex-row md:items-end">
+          <div>
+            <Eyebrow number="05">Credentials & learning</Eyebrow>
+
+            <h2 className="mt-8 max-w-2xl text-4xl font-medium leading-[1.08] tracking-[-0.065em] text-white sm:text-5xl md:text-6xl">
+              Knowledge put into{" "}
+              <span className="text-violet-300">practice.</span>
+            </h2>
+
+            <p className="mt-6 max-w-xl text-sm leading-8 text-zinc-500">
+              Selected coursework and credentials reflecting my continued
+              learning in programming, software development, and backend
+              technologies.
+            </p>
+          </div>
+
+          <div className="flex items-center gap-3 border border-white/[0.09] bg-white/[0.02] px-4 py-3">
+            <span className="font-mono text-2xl text-violet-300">02</span>
+            <div>
+              <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-zinc-300">
+                Course certificates
+              </p>
+              <p className="mt-1 text-[10px] text-zinc-600">
+                Completed learning
+              </p>
+            </div>
+          </div>
+        </div>
+
+        {/* Certificate cards */}
+        <div className="mt-16 grid gap-5 lg:grid-cols-2">
+          {certifications.map((certificate) => (
+            <article
+              key={certificate.number}
+              className="group relative flex min-w-0 flex-col overflow-hidden border border-white/[0.09] bg-[#101014] transition-all duration-500 hover:-translate-y-1 hover:border-violet-300/35"
+            >
+              <div className="pointer-events-none absolute right-0 top-0 h-56 w-56 rounded-full bg-violet-500/[0.055] blur-[85px] transition-all duration-500 group-hover:bg-violet-500/[0.11]" />
+
+              <div className="relative flex flex-1 flex-col p-6 sm:p-8">
+                {/* Issuer identity */}
+                <div className="flex items-start justify-between gap-4">
+                  <div className="flex min-w-0 items-center gap-4">
+                    <div className="flex h-14 w-14 shrink-0 items-center justify-center border border-violet-300/25 bg-violet-300/[0.07] font-mono text-sm font-semibold tracking-wider text-violet-200">
+                      {certificate.initials}
+                    </div>
+
+                    <div className="min-w-0">
+                      <p className="text-[9px] uppercase tracking-[0.18em] text-zinc-600">
+                        Authorized by
+                      </p>
+                      <h3 className="mt-1 text-sm font-semibold text-zinc-100">
+                        {certificate.issuer}
+                      </h3>
+                      <p className="mt-1 text-[11px] text-zinc-500">
+                        Offered through {certificate.platform}
+                      </p>
+                    </div>
+                  </div>
+
+                  <span className="shrink-0 font-mono text-[10px] tracking-[0.14em] text-zinc-600">
+                    {certificate.number} / 02
+                  </span>
+                </div>
+
+                <div className="my-8 h-px bg-white/[0.08]" />
+
+                {/* Certificate details */}
+                <div className="flex flex-1 flex-col">
+                  <div className="flex items-center gap-2">
+                    <span className="h-1.5 w-1.5 rounded-full bg-violet-300" />
+                    <p className="text-[9px] font-semibold uppercase tracking-[0.18em] text-violet-300">
+                      {certificate.category}
+                    </p>
+                  </div>
+
+                  <h3 className="mt-5 max-w-lg text-2xl font-medium leading-[1.3] tracking-[-0.045em] text-white transition-colors duration-300 group-hover:text-violet-200 sm:text-[27px]">
+                    {certificate.title}
+                  </h3>
+
+                  <div className="mt-7 flex flex-wrap items-center gap-3">
+                    <div className="flex items-center gap-2 text-xs text-zinc-400">
+                      <CalendarDays
+                        size={14}
+                        strokeWidth={1.5}
+                        className="text-violet-300"
+                      />
+                      <span>Completed {certificate.date}</span>
+                    </div>
+                  </div>
+
+                  {/* Skills */}
+                  <div className="mt-7">
+                    <p className="mb-3 text-[9px] font-medium uppercase tracking-[0.16em] text-zinc-600">
+                      Areas covered
+                    </p>
+
+                    <div className="flex flex-wrap gap-2">
+                      {certificate.focus.map((item) => (
+                        <span
+                          key={item}
+                          className="border border-white/[0.09] bg-white/[0.025] px-3 py-2 text-[10px] text-zinc-400 transition-colors group-hover:border-violet-300/20"
+                        >
+                          {item}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+
+                {/* Credential reference */}
+                <div className="mt-9 border-t border-white/[0.08] pt-5">
+                  <div className="flex flex-wrap items-center justify-between gap-3">
+                    <div className="min-w-0">
+                      <p className="text-[9px] uppercase tracking-[0.16em] text-zinc-600">
+                        Credential ID
+                      </p>
+                      <p className="mt-2 break-all font-mono text-[10px] tracking-[0.06em] text-zinc-400">
+                        {certificate.credentialId}
+                      </p>
+                    </div>
+
+                    <div className="flex shrink-0 items-center gap-1.5 text-[9px] uppercase tracking-[0.12em] text-emerald-300/80">
+                      <ShieldCheck size={13} />
+                      Verification available
+                    </div>
+                  </div>
+
+                  {/* Verification action */}
+                  <a
+                    href={certificate.verificationUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`Verify ${certificate.title} on Coursera`}
+                    className="mt-7 flex w-full items-center justify-between border border-violet-300/30 bg-violet-300/[0.06] px-5 py-4 text-xs font-semibold uppercase tracking-[0.13em] text-violet-200 transition-all duration-300 hover:border-violet-300 hover:bg-violet-300 hover:text-[#100d16]"
+                  >
+                    <span className="flex items-center gap-3">
+                      <ShieldCheck size={15} />
+                      Verify credential
+                    </span>
+
+                    <ArrowUpRight
+                      size={16}
+                      className="transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1"
+                    />
+                  </a>
+                </div>
+              </div>
+            </article>
+          ))}
+        </div>
+
+        {/* Supporting note */}
+        <div className="mt-8 flex flex-col gap-3 border-t border-white/[0.08] pt-6 sm:flex-row sm:items-center sm:justify-between">
+          <p className="max-w-2xl text-[10px] leading-6 text-zinc-600">
+            These are online non-credit course certificates. Credential
+            verification is available through the respective Coursera links.
+          </p>
+
+          <span className="shrink-0 font-mono text-[9px] uppercase tracking-[0.16em] text-zinc-700">
+            Continuous learning / 2023–2024
+          </span>
+        </div>
+      </div>
+    </section>
+  );
+}
+
 function Contact() {
   return (
     <section id="contact" className="section-spacing scroll-mt-24">
@@ -686,7 +889,7 @@ function Contact() {
 
           <div className="relative grid gap-12 lg:grid-cols-[1fr_auto] lg:items-end">
             <div className="max-w-3xl">
-              <Eyebrow number="05">Get in touch</Eyebrow>
+              <Eyebrow number="06">Get in touch</Eyebrow>
 
               <h2 className="mt-10 text-5xl font-medium leading-[0.98] tracking-[-0.075em] text-white sm:text-6xl md:text-8xl">
                 Good work
@@ -786,6 +989,7 @@ export default function Home() {
         <Work />
         <Toolkit />
         <Background />
+        <Certifications />
         <Contact />
       </main>
 
