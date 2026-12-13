@@ -1,4 +1,3 @@
-
 export type ProjectScreenshot = {
   src: string;
   alt: string;
@@ -35,7 +34,9 @@ export type Project = {
 };
 
 export const projects: Project[] = [
+  // ==========================================================
   // HOTEL LUX
+  // ==========================================================
   {
     slug: "hotellux",
     title: "HotelLux",
@@ -55,8 +56,7 @@ export const projects: Project[] = [
       "DOMPDF",
       "PHPMailer",
     ],
-    github:
-      "https://github.com/harshdhobi3108/hotel-booking-project",
+    github: "https://github.com/harshdhobi3108/hotel-booking-project",
     featured: true,
     year: "2026",
     caseStudy: {
@@ -189,7 +189,9 @@ export const projects: Project[] = [
     ],
   },
 
+  // ==========================================================
   // CALLBRIDGE
+  // ==========================================================
   {
     slug: "callbridge",
     title: "CallBridge",
@@ -198,13 +200,8 @@ export const projects: Project[] = [
       "A Zoom-inspired video conferencing web application designed to bring people together through browser-based online meetings and digital communication.",
     overview:
       "CallBridge is a modern video communication web application inspired by platforms such as Zoom. It focuses on making online meetings accessible through a browser-based experience, with a communication-oriented interface developed using Next.js, React, and TypeScript.",
-    technologies: [
-      "Next.js",
-      "React",
-      "TypeScript",
-    ],
-    github:
-      "https://github.com/harshdhobi3108/CallBridgeProject",
+    technologies: ["Next.js", "React", "TypeScript"],
+    github: "https://github.com/harshdhobi3108/CallBridgeProject",
     liveDemo: "https://call-bridge-project.vercel.app",
     featured: true,
     year: "2025",
@@ -337,104 +334,171 @@ export const projects: Project[] = [
     ],
   },
 
+  // ==========================================================
   // ECOSAGE
+  // ==========================================================
   {
     slug: "ecosage",
     title: "EcoSage",
     category: "AI-Powered Sustainable E-commerce",
     description:
-      "An AI-powered sustainable e-commerce web application designed to connect technology with environmentally conscious shopping.",
+      "An AI-powered sustainable e-commerce platform that combines product discovery, eco-friendly lifestyle tracking, location-based features, and personalized environmental assistance.",
     overview:
-      "EcoSage is a full-stack sustainable e-commerce project developed during a web development internship at Tech Micra. Built with Next.js and MongoDB, the application explores how modern web technologies and AI-powered experiences can support more environmentally conscious online shopping.",
+      "EcoSage is a full-stack sustainable e-commerce web application developed during a web development internship at Tech Micra. The platform combines a shopping-oriented experience with sustainability-focused features, including product cards, an AI assistant, an eco calendar, location integration, and automated email reminders. Built with Next.js, React, and MongoDB, EcoSage explores how modern web technologies can make environmentally conscious digital experiences more accessible.",
     technologies: [
       "Next.js",
       "React",
+      "TypeScript",
       "MongoDB",
+      "Tailwind CSS",
+      "Clerk",
+      "Geoapify API",
+      "OpenStreetMap",
+      "Nodemailer",
+      "Vercel",
     ],
-    github:
-      "https://github.com/harshdhobi3108/EcoSageProject",
+    github: "https://github.com/harshdhobi3108/EcoSageProject",
     liveDemo: "https://eco-sage.vercel.app",
     featured: true,
     year: "2025",
     caseStudy: {
       role: "Full-Stack Web Developer",
       problem:
-        "Traditional e-commerce experiences primarily focus on product discovery and purchasing. Making sustainability an important part of the online shopping experience requires a platform that brings environmental awareness into the digital experience.",
+        "Online shopping platforms primarily focus on product discovery and convenience, while environmental awareness is often treated separately. Users may find it difficult to organize sustainable shopping activities, track product-related dates, access relevant environmental information, and receive timely reminders in one place.",
       objective:
-        "Develop an AI-powered sustainable e-commerce application that combines a modern shopping-oriented web experience with a database-backed architecture.",
+        "Develop a sustainability-focused e-commerce web application that brings product discovery, user-specific eco activities, AI-powered assistance, location-based functionality, and environmental reminders together in a unified digital experience.",
       solution:
-        "Built EcoSage using Next.js, React, and MongoDB. The application explores a technology-driven approach to sustainable e-commerce, combining a modern frontend experience with backend data management and AI-oriented functionality.",
+        "Developed EcoSage as a full-stack web application using Next.js, React, and MongoDB. The platform combines a product browsing experience with user authentication, an eco calendar, an AI assistant, interactive maps, and an email reminder system. The application is designed to make sustainability-related activities easier to access and manage through a modern, responsive interface.",
       features: [
         {
-          title: "Sustainable E-commerce Experience",
+          title: "Sustainable Product Cards",
           description:
-            "A web application concept focused on bringing sustainability into the online shopping experience.",
+            "A shopping-oriented product display experience designed to present sustainable products through structured product cards.",
           points: [
-            "Environment-focused e-commerce application.",
-            "Shopping-oriented user experience.",
-            "Sustainability-focused product concept.",
+            "Product cards for displaying sustainable products.",
+            "Organized product information in a visual browsing layout.",
+            "Product-focused interface for exploring eco-conscious options.",
+            "Reusable frontend components for consistent product presentation.",
           ],
         },
         {
-          title: "AI-Powered Application",
+          title: "AI-Powered Eco Assistant",
           description:
-            "AI-powered functionality forms part of the application's approach to a more informed digital shopping experience.",
+            "An AI-oriented assistant experience designed to help users interact with the platform and access sustainability-related assistance.",
           points: [
-            "AI-oriented application functionality.",
-            "Technology-driven sustainable shopping experience.",
-            "Integration of AI concepts into a web application.",
+            "AI assistant integrated into the application experience.",
+            "Interactive user assistance interface.",
+            "Sustainability-focused digital assistance concept.",
           ],
         },
         {
-          title: "Modern User Interface",
+          title: "Eco Calendar",
           description:
-            "A modern frontend developed using the React ecosystem and Next.js.",
+            "A calendar-based feature that helps users organize eco-related activities and keep track of important dates.",
           points: [
-            "Next.js application framework.",
-            "React component-based development.",
-            "Structured web application interface.",
+            "Track purchase-related activities.",
+            "Keep track of product expiry dates.",
+            "Organize important dates through a calendar interface.",
+            "Support better management of sustainability-related activities.",
           ],
         },
         {
-          title: "Database-Backed Application",
+          title: "Location-Based Features and Interactive Maps",
           description:
-            "MongoDB provides the database layer for the full-stack application.",
+            "Location integration and map functionality provide a geographic component to the platform.",
           points: [
-            "MongoDB database integration.",
-            "Backend data management.",
-            "Full-stack application architecture.",
+            "Geoapify API integration for location-related functionality.",
+            "Interactive map powered by OpenStreetMap.",
+            "Location-aware application experience.",
+            "Map-based visual interaction.",
+          ],
+        },
+        {
+          title: "EcoDay Email Reminders",
+          description:
+            "An email reminder system designed to keep users informed about relevant dates and activities.",
+          points: [
+            "Automated email reminder functionality.",
+            "Nodemailer integration for email delivery.",
+            "Reminder-oriented user experience.",
+            "Helps users stay aware of important eco-calendar dates.",
+          ],
+        },
+        {
+          title: "Authentication and User Profiles",
+          description:
+            "User authentication and protected profile functionality provide a personalized application experience.",
+          points: [
+            "Clerk-based user authentication.",
+            "Protected user-specific pages.",
+            "Authorized user profile experience.",
+            "Session-based authentication management.",
           ],
         },
       ],
       technicalHighlights: [
         {
-          title: "Next.js and React Architecture",
+          title: "Next.js and React Application Architecture",
           description:
-            "The application uses Next.js and React to build a modern, component-based web experience.",
+            "Built the application using the Next.js framework and React component-based development approach.",
           points: [
-            "Next.js framework.",
+            "Next.js application framework.",
             "Reusable React components.",
-            "Structured frontend development.",
+            "Structured frontend application development.",
+            "Responsive interface using Tailwind CSS.",
           ],
         },
         {
-          title: "MongoDB Integration",
+          title: "MongoDB Database Integration",
           description:
-            "MongoDB is used as the database technology within the application's full-stack architecture.",
+            "Integrated MongoDB as the database layer to support the application's data-driven functionality.",
           points: [
-            "Database-backed application structure.",
-            "MongoDB integration.",
+            "MongoDB-backed application architecture.",
+            "Database integration for application data.",
             "Backend data management.",
+            "Connection between frontend functionality and persistent data.",
           ],
         },
         {
-          title: "AI-Oriented Application Development",
+          title: "Authentication and Route Protection",
           description:
-            "The project explores the use of AI-powered functionality in a sustainability-focused e-commerce application.",
+            "Used Clerk to manage user authentication and access to protected application areas.",
           points: [
-            "AI-powered application concept.",
-            "Sustainable e-commerce use case.",
-            "Integration of modern web technologies.",
+            "Clerk authentication integration.",
+            "User session management.",
+            "Protected application routes.",
+            "Authorized user profile access.",
+          ],
+        },
+        {
+          title: "Location and Map Integration",
+          description:
+            "Integrated external location services and map technology to introduce geographic functionality.",
+          points: [
+            "Geoapify API integration.",
+            "OpenStreetMap integration.",
+            "Location-related application functionality.",
+            "Interactive map experience.",
+          ],
+        },
+        {
+          title: "Email Reminder Architecture",
+          description:
+            "Integrated an email delivery workflow to support the EcoDay reminder functionality.",
+          points: [
+            "Nodemailer integration.",
+            "Email-based reminder functionality.",
+            "Calendar-related reminder experience.",
+          ],
+        },
+        {
+          title: "Deployment and Web Application Delivery",
+          description:
+            "Prepared and deployed the application as a publicly accessible web experience.",
+          points: [
+            "Vercel deployment.",
+            "Production web application environment.",
+            "Responsive browser-based interface.",
           ],
         },
       ],
@@ -442,21 +506,41 @@ export const projects: Project[] = [
         {
           title: "Combining E-commerce with Sustainability",
           description:
-            "Building a sustainability-focused e-commerce experience requires balancing familiar shopping patterns with an environmental purpose.",
+            "Creating a product-focused experience while keeping environmental awareness central to the application's purpose required a balance between familiar shopping patterns and sustainability-oriented functionality.",
           points: [
-            "Establishing a clear sustainability-focused application direction.",
-            "Designing an experience around environmentally conscious shopping.",
-            "Bringing the project concept into a modern web application.",
+            "Designing a sustainable shopping-oriented application.",
+            "Organizing product information into clear product cards.",
+            "Connecting product discovery with the broader sustainability concept.",
           ],
         },
         {
-          title: "Building a Full-Stack Application",
+          title: "Managing Multiple Application Features",
           description:
-            "Developing a maintainable application requires coordinating the frontend, backend, and database layers.",
+            "The application combines product browsing, authentication, calendar functionality, maps, AI assistance, and email reminders. Bringing these independent features into one consistent experience required structured application development.",
           points: [
-            "Working with the Next.js and React ecosystem.",
-            "Connecting the application with MongoDB.",
-            "Organizing the project as a full-stack web application.",
+            "Organizing different application modules.",
+            "Maintaining consistency across user-facing features.",
+            "Integrating multiple technologies into one application.",
+          ],
+        },
+        {
+          title: "Integrating External Services",
+          description:
+            "The application depends on external services for authentication, location functionality, mapping, and email delivery. Integrating these services required coordinating different APIs and application workflows.",
+          points: [
+            "Integrating Clerk authentication.",
+            "Working with Geoapify and OpenStreetMap.",
+            "Configuring email functionality with Nodemailer.",
+          ],
+        },
+        {
+          title: "Database-Driven Application Functionality",
+          description:
+            "Building a full-stack application requires reliable communication between the frontend and database. Maintaining consistent data availability is important for features that depend on stored application records.",
+          points: [
+            "Connecting application functionality with MongoDB.",
+            "Managing database-dependent application data.",
+            "Understanding the importance of production database configuration and availability.",
           ],
         },
       ],
@@ -470,33 +554,43 @@ export const projects: Project[] = [
       {
         src: "/images/projects/ecosage/02-dashboard.png",
         alt: "EcoSage dashboard",
-        caption: "EcoSage application dashboard",
+        caption: "Personalized EcoSage dashboard",
       },
       {
         src: "/images/projects/ecosage/03-feature.png",
         alt: "EcoSage feature interface",
-        caption: "Application functionality",
+        caption: "Platform features and functionality",
       },
       {
         src: "/images/projects/ecosage/04-results.png",
-        alt: "EcoSage results interface",
-        caption: "Application results",
+        alt: "EcoSage application interface",
+        caption: "EcoSage application experience",
       },
     ],
   },
 
-  // ENTERPRISE PREDICTIVE ANALYTICS
+  // ==========================================================
+  // INSIGHTCORE
+  // ==========================================================
   {
     slug: "enterprise-predictive-analytics",
-    title: "Enterprise Predictive Analytics System",
-    category: "Customer Segmentation & Revenue Analytics",
+    title: "InsightCore",
+    category: "Enterprise Predictive Analytics & Decision Support",
     description:
-      "A customer analytics and decision-support application that analyzes a real-time dataset to identify Loyal, VIP, and Lost customers and understand customer-level revenue contribution.",
+      "An enterprise-style analytics and decision-support platform combining customer segmentation, revenue intelligence, delivery-risk prediction, and customer retention analysis using the Olist Brazilian e-commerce dataset.",
     overview:
-      "Developed during an internship at Developer Arena, the Enterprise Predictive Analytics System is a Python and Streamlit-based analytics application. It works with a customer dataset to identify different customer segments, including Loyal, VIP, and Lost customers, while analyzing how much revenue individual customers contribute to the business. The application helps turn customer data into meaningful business insights through an interactive analytics interface.",
+      "InsightCore is a Python and Streamlit-based analytics application developed during an internship at Developer Arena. It transforms the Olist Brazilian e-commerce dataset into customer intelligence and operational insights through interactive dashboards. The platform includes RFM-based customer segmentation, revenue contribution analysis, delivery-risk prediction, customer retention analysis, and SHAP-based prediction explanations. It combines data engineering, machine learning workflows, and business-oriented visual reporting in one application.",
     technologies: [
       "Python",
       "Streamlit",
+      "Pandas",
+      "NumPy",
+      "Scikit-learn",
+      "XGBoost",
+      "SHAP",
+      "Joblib",
+      "Plotly",
+      "Matplotlib",
     ],
     github:
       "https://github.com/harshdhobi3108/Enterprise-Scale-Predictive-Analytics-and-Decision-Support-System",
@@ -504,128 +598,184 @@ export const projects: Project[] = [
     featured: true,
     year: "2026",
     caseStudy: {
-      role: "Data Analytics Developer",
+      role: "Data Analytics & Machine Learning Developer",
       problem:
-        "Businesses generate large amounts of customer and transaction data, but raw records alone do not clearly explain customer value or purchasing behavior. Without organized customer segmentation and revenue analysis, identifying high-value customers, loyal customers, and customers who may have been lost becomes difficult.",
+        "E-commerce datasets contain valuable information about customer purchases, payments, reviews, and order delivery. However, raw transaction records do not directly explain customer value, purchasing behavior, revenue contribution, delivery risks, or customer retention patterns. Business users need structured analytical views to interpret this information and support better decisions.",
       objective:
-        "Develop an interactive analytics application that analyzes a customer dataset, categorizes customers into meaningful segments such as Loyal, VIP, and Lost, and provides visibility into revenue generated by individual customers.",
+        "Build an interactive decision-support application that converts e-commerce data into customer-level intelligence and operational insights. The goal was to bring customer segmentation, revenue analytics, predictive workflows, and explainable analysis together in one accessible dashboard.",
       solution:
-        "Developed a Python and Streamlit-based analytics application that works with customer data to identify customer segments and analyze revenue contribution. The application transforms dataset information into structured business insights through dashboard visualizations and customer-level analytical views.",
+        "Developed InsightCore as a modular Python and Streamlit analytics application using the Olist Brazilian e-commerce dataset. The platform loads and processes multiple related datasets, builds customer-level analytical features, identifies customer segments using RFM metrics and business rules, analyzes revenue contribution, and provides machine-learning-based delivery and retention analysis interfaces. Plotly and Matplotlib are used to present analytical results through interactive visualizations.",
       features: [
         {
-          title: "Customer Segmentation",
+          title: "Enterprise Analytics Command Center",
           description:
-            "Identifies different customer categories to help understand customer behavior and engagement.",
+            "A consolidated dashboard that presents high-level operational indicators and rule-based business insights.",
           points: [
-            "Identifies Loyal customers.",
-            "Highlights VIP customers.",
-            "Identifies Lost customers.",
-            "Organizes customer data into meaningful segments.",
+            "Delivery risk indicator calculated from delayed-order records.",
+            "Revenue risk indicator based on payment-value distribution.",
+            "Customer risk proxy based on installment information.",
+            "Combined custom health score and risk distribution visualization.",
+            "Rule-based executive insights and recommended actions.",
           ],
         },
         {
-          title: "Customer-Level Revenue Analysis",
+          title: "RFM Customer Segmentation",
           description:
-            "Analyzes revenue contribution at the individual customer level.",
+            "Customer-level analysis using Recency, Frequency, and Monetary metrics to organize customers into meaningful business categories.",
           points: [
-            "Identifies revenue generated by individual customers.",
-            "Supports customer-wise revenue analysis.",
-            "Helps understand the contribution of different customers to business revenue.",
+            "Calculates customer recency from purchase history.",
+            "Measures purchase frequency and monetary value.",
+            "Uses log-transformed features and StandardScaler for K-Means analysis.",
+            "Applies business rules to classify VIP, Loyal, High Potential, New, Regular, and Lost customers.",
+            "Provides segment-oriented strategic recommendations.",
           ],
         },
         {
-          title: "Interactive Analytics Dashboard",
+          title: "Customer Revenue Intelligence",
           description:
-            "Presents customer and revenue insights through an interactive web-based analytics interface.",
+            "Analyzes how revenue is distributed across customer segments and individual customers.",
           points: [
-            "Customer analytics dashboard.",
-            "Segment-oriented data insights.",
-            "Revenue analysis and visualizations.",
+            "Total customer and revenue summaries.",
+            "Average customer value analysis.",
+            "VIP segment revenue contribution.",
+            "Segment distribution and revenue visualizations.",
+            "Individual customer RFM metrics and revenue percentile.",
+            "Customer contribution percentage and segment comparison.",
           ],
         },
         {
-          title: "Business Decision Support",
+          title: "Delivery Risk Prediction",
           description:
-            "Converts customer dataset information into insights that can support business analysis.",
+            "A prediction interface that estimates delivery-delay probability from selected order-related input features.",
           points: [
-            "Helps identify high-value customer segments.",
-            "Provides visibility into customer revenue contribution.",
-            "Supports customer retention and business planning decisions.",
+            "Uses purchase hour, day of week, purchase month, payment value, and payment installments as prediction inputs.",
+            "Loads a serialized machine-learning model and its feature configuration.",
+            "Calculates delay probability using predict_proba.",
+            "Displays a risk score, prediction category, and operational suggestions.",
+            "Uses a configurable prediction threshold.",
+          ],
+        },
+        {
+          title: "Customer Retention Intelligence",
+          description:
+            "A customer-level retention analysis workflow built around historical customer behavior and future purchase activity.",
+          points: [
+            "Builds customer-level frequency, recency, and lifetime features.",
+            "Derives spending and average order value indicators from payment records.",
+            "Includes average review score as a customer feature.",
+            "Creates a future-period retention target from subsequent purchase activity.",
+            "Displays retention probability and customer-level risk classification.",
+            "Highlights customers with higher predicted retention probability.",
+          ],
+        },
+        {
+          title: "Explainable Machine Learning",
+          description:
+            "A SHAP-based explanation workflow designed to show which input features contribute to an individual retention prediction.",
+          points: [
+            "Uses a dedicated RetentionExplainer class.",
+            "Supports tree-based SHAP explanation with a general explainer fallback.",
+            "Transforms input features through the configured preprocessing stage when available.",
+            "Builds a feature-named explanation dataset.",
+            "Displays an individual prediction waterfall visualization when explanation generation succeeds.",
           ],
         },
       ],
       technicalHighlights: [
         {
-          title: "Customer Dataset Analysis",
+          title: "Data Loading and Preparation",
           description:
-            "Works with customer data to organize records and generate customer-level analytical insights.",
+            "A reusable data-loading layer organizes multiple related Olist CSV datasets and prepares them for analytical workflows.",
           points: [
-            "Analysis of customer dataset records.",
-            "Customer-level data organization.",
-            "Identification of different customer segments.",
+            "Loads orders, customers, order items, payments, reviews, products, and sellers datasets.",
+            "Validates the raw data directory and required CSV files.",
+            "Uses Pandas for data loading and transformation.",
+            "Parses order timestamps and logs dataset shapes.",
+            "Uses a reusable DataLoader class to separate data access from dashboard logic.",
           ],
         },
         {
-          title: "Customer Segmentation Logic",
+          title: "RFM Feature Engineering and Segmentation",
           description:
-            "Uses customer data to distinguish between Loyal, VIP, and Lost customer categories.",
+            "Customer-level RFM metrics are engineered from order and payment records before analytical segmentation.",
           points: [
-            "Loyal customer identification.",
-            "VIP customer identification.",
-            "Lost customer identification.",
-            "Segment-based customer analysis.",
+            "Aggregates payment values by order.",
+            "Calculates Recency, Frequency, and Monetary metrics per customer.",
+            "Derives customer tenure, average order value, and revenue percentile.",
+            "Applies log transformations and StandardScaler before K-Means.",
+            "Uses K-Means with four clusters as an analytical layer.",
+            "Assigns named customer segments through explicit business rules rather than directly mapping K-Means cluster IDs.",
           ],
         },
         {
-          title: "Revenue Aggregation and Analysis",
+          title: "Machine Learning Workflows",
           description:
-            "Analyzes customer revenue contribution to make financial patterns easier to understand.",
+            "The application includes separate prediction-oriented workflows for delivery risk and customer retention analysis.",
           points: [
-            "Customer-wise revenue calculation.",
-            "Revenue contribution analysis.",
-            "Business-oriented analytical summaries.",
+            "Uses serialized model artifacts through Joblib.",
+            "Uses predict_proba for probability-based predictions.",
+            "Includes an XGBoost-based retention training function with class-imbalance handling.",
+            "Includes a separate Random Forest retention training pipeline with numeric and categorical preprocessing.",
+            "Uses feature lists to align dashboard input data with model expectations.",
+            "Provides configurable threshold-based classification.",
           ],
         },
         {
-          title: "Python and Streamlit Application",
+          title: "Analytics and Visualization",
           description:
-            "Uses Python for data analysis and Streamlit to present analytical information through a web interface.",
+            "Interactive dashboards present analytical results in business-oriented visual formats.",
           points: [
-            "Python-based analytics development.",
-            "Streamlit application interface.",
-            "Interactive presentation of analytical insights.",
+            "Streamlit for dashboard development.",
+            "Plotly charts for segment, revenue, and risk visualization.",
+            "Matplotlib for SHAP waterfall rendering.",
+            "Customer-level drill-down and selection.",
+            "Dashboard metrics and rule-based insight summaries.",
           ],
         },
       ],
       challenges: [
         {
-          title: "Turning Raw Customer Data into Useful Segments",
+          title: "Transforming Multiple Datasets into Customer-Level Intelligence",
           description:
-            "Customer datasets contain individual records that need to be interpreted and organized before meaningful customer groups can be identified.",
+            "The Olist dataset is distributed across multiple related CSV files. Customer analysis requires joining order, payment, review, and customer records while preserving consistent customer identifiers.",
           points: [
-            "Organizing customer information for analysis.",
-            "Distinguishing Loyal, VIP, and Lost customer categories.",
-            "Presenting segment information in an understandable format.",
+            "Created a reusable data-loading component.",
+            "Connected customer identifiers across related datasets.",
+            "Aggregated order and payment records for customer-level analysis.",
+            "Prepared reusable feature-engineering functions.",
           ],
         },
         {
-          title: "Understanding Customer Revenue Contribution",
+          title: "Designing Meaningful Customer Segments",
           description:
-            "Total business revenue does not explain how much each customer contributes individually. Customer-level analysis is needed to understand revenue distribution.",
+            "Customer value cannot be understood through a single metric. The application combines purchase recency, frequency, monetary value, and business rules to distinguish customer groups.",
           points: [
-            "Analyzing revenue at the customer level.",
-            "Understanding differences in customer contribution.",
-            "Presenting revenue insights for business interpretation.",
+            "Engineered RFM metrics from historical purchase records.",
+            "Applied feature scaling and log transformations.",
+            "Added K-Means clustering as an analytical layer.",
+            "Introduced explicit business rules for named customer categories.",
           ],
         },
         {
-          title: "Presenting Analytical Results Clearly",
+          title: "Building Customer Retention Features",
           description:
-            "Analytical results need to be presented in a way that makes customer and revenue patterns easier to interpret.",
+            "Retention analysis requires a distinction between historical customer behavior and subsequent purchasing activity. The training workflow uses a time-based cutoff to construct historical features and a future-period target.",
           points: [
-            "Structuring analytical information.",
-            "Building an interactive Streamlit dashboard.",
-            "Making customer insights accessible through visual reporting.",
+            "Separated past and future orders using a purchase-date cutoff.",
+            "Built customer features from the historical order period.",
+            "Created a retention label from customer activity in the future period.",
+            "Used customer-level feature alignment for dashboard predictions.",
+          ],
+        },
+        {
+          title: "Making Predictive Results Easier to Interpret",
+          description:
+            "Probability scores alone do not explain why a model produces a particular result. The application includes a SHAP explanation workflow to provide additional visibility into individual retention predictions.",
+          points: [
+            "Created a reusable SHAP explanation class.",
+            "Added preprocessing support for pipeline-based models.",
+            "Prepared feature names for explanation output.",
+            "Integrated a waterfall visualization into the retention dashboard.",
           ],
         },
       ],
@@ -633,23 +783,23 @@ export const projects: Project[] = [
     screenshots: [
       {
         src: "/images/projects/enterprise-predictive-analytics/01-dashboard.png",
-        alt: "Enterprise customer analytics dashboard",
-        caption: "Customer analytics dashboard",
+        alt: "InsightCore enterprise analytics command center",
+        caption: "Enterprise analytics command center",
       },
       {
         src: "/images/projects/enterprise-predictive-analytics/02-analytics.png",
-        alt: "Customer segmentation and revenue analytics",
-        caption: "Customer segmentation and revenue insights",
+        alt: "InsightCore customer segmentation and revenue analytics",
+        caption: "Customer segmentation and revenue intelligence",
       },
       {
         src: "/images/projects/enterprise-predictive-analytics/03-predictions.png",
-        alt: "Customer analytics results",
-        caption: "Customer analysis results",
+        alt: "InsightCore predictive analytics interface",
+        caption: "Predictive analytics and customer intelligence",
       },
       {
         src: "/images/projects/enterprise-predictive-analytics/04-reports.png",
-        alt: "Enterprise analytics reports",
-        caption: "Business analytics reporting",
+        alt: "InsightCore analytics reporting interface",
+        caption: "Business analytics and reporting",
       },
     ],
   },
