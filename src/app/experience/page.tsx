@@ -14,13 +14,10 @@ import {
   BrainCircuit,
   ChartNoAxesCombined,
   Monitor,
-  Workflow,
   Lightbulb,
-  Building2,
 } from "lucide-react";
 
 import { experience } from "@/data/experience";
-import { siteConfig } from "@/data/site";
 
 export const metadata: Metadata = {
   title: "Experience",
@@ -222,10 +219,7 @@ export default function ExperiencePage() {
 
                       <div className="space-y-4">
                         {item.highlights.map((highlight) => (
-                          <div
-                            key={highlight}
-                            className="flex gap-3"
-                          >
+                          <div key={highlight} className="flex gap-3">
                             <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-violet-300/70" />
                             <p className="text-sm leading-7 text-white/50">
                               {highlight}
@@ -320,10 +314,7 @@ export default function ExperiencePage() {
 
                           <div className="mt-6 space-y-4 border-t border-white/[0.07] pt-5">
                             {section.points.map((point) => (
-                              <div
-                                key={point}
-                                className="flex gap-3"
-                              >
+                              <div key={point} className="flex gap-3">
                                 <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-violet-300/70" />
                                 <p className="text-sm leading-7 text-white/50">
                                   {point}
@@ -377,10 +368,7 @@ export default function ExperiencePage() {
 
                   <div className="grid gap-4 sm:grid-cols-2">
                     {item.keyLearnings.map((learning) => (
-                      <div
-                        key={learning}
-                        className="flex gap-3"
-                      >
+                      <div key={learning} className="flex gap-3">
                         <CheckCircle2
                           size={16}
                           className="mt-1 shrink-0 text-violet-300/70"
@@ -431,21 +419,6 @@ export default function ExperiencePage() {
           </div>
         </div>
       </section>
-
-      {/* Footer */}
-      <footer className="border-t border-white/[0.08]">
-        <div className="mx-auto flex max-w-7xl flex-col gap-4 px-6 py-8 text-xs text-white/35 sm:flex-row sm:items-center sm:justify-between sm:px-10 lg:px-16">
-          <p>© 2026 {siteConfig.name}. All rights reserved.</p>
-
-          <Link
-            href="/projects"
-            className="inline-flex items-center gap-2 transition-colors hover:text-white"
-          >
-            Explore selected work
-            <Layers3 size={14} />
-          </Link>
-        </div>
-      </footer>
     </main>
   );
 }

@@ -1,14 +1,13 @@
+
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import {
   ArrowUpRight,
-  Code2,
   Layers3,
 } from "lucide-react";
 
 import { projects } from "@/data/projects";
-import { siteConfig } from "@/data/site";
 
 export const metadata: Metadata = {
   title: "Projects",
@@ -227,7 +226,6 @@ export default function ProjectsPage() {
                           rel="noopener noreferrer"
                           className="inline-flex items-center gap-2 text-sm text-zinc-500 transition-colors hover:text-white"
                         >
-                          <Code2 size={15} />
                           Source code
                           <ArrowUpRight size={13} />
                         </a>
@@ -274,26 +272,6 @@ export default function ProjectsPage() {
           </div>
         </div>
       </section>
-
-      {/* Footer */}
-      <footer className="border-t border-white/10">
-        <div className="portfolio-container flex flex-col gap-4 py-8 sm:flex-row sm:items-center sm:justify-between">
-          <p className="text-sm text-zinc-500">
-            © 2026 {siteConfig.name}. All rights reserved.
-          </p>
-
-          <a
-            href={siteConfig.social.github}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 text-sm text-zinc-400 transition-colors hover:text-white"
-          >
-            <Code2 size={15} />
-            GitHub
-            <ArrowUpRight size={14} />
-          </a>
-        </div>
-      </footer>
     </main>
   );
 }

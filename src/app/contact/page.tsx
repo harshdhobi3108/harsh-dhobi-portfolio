@@ -330,34 +330,6 @@ export default function ContactPage() {
           </div>
         </div>
       </section>
-
-      {/* Footer */}
-      <footer className="border-t border-white/[0.08]">
-        <div className="mx-auto flex max-w-7xl flex-col gap-4 px-6 py-8 text-xs text-white/35 sm:flex-row sm:items-center sm:justify-between sm:px-10 lg:px-16">
-          <p>© 2026 {siteConfig.name}. All rights reserved.</p>
-
-          <div className="flex flex-wrap items-center gap-5">
-            {socialLinks.map((social) => {
-              const Icon = social.icon;
-
-              return (
-                <a
-                  key={social.label}
-                  href={social.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={`${social.label} profile (opens in a new tab)`}
-                  className="inline-flex items-center gap-2 transition-colors hover:text-white focus-visible:outline-none focus-visible:text-white"
-                >
-                  <Icon size={15} />
-                  {social.label}
-                  <ArrowUpRight size={14} />
-                </a>
-              );
-            })}
-          </div>
-        </div>
-      </footer>
     </main>
   );
 }

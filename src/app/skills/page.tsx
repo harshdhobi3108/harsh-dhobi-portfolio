@@ -1,5 +1,6 @@
 
 import type { Metadata } from "next";
+import type { ComponentType } from "react";
 import Link from "next/link";
 import {
   ArrowLeft,
@@ -18,7 +19,6 @@ import {
   totalSkills,
   type SkillIcon,
 } from "@/data/skills";
-import { siteConfig } from "@/data/site";
 
 export const metadata: Metadata = {
   title: "Skills",
@@ -49,7 +49,7 @@ const categoryIcons = {
   database: Database,
   layers: Layers3,
   chart: ChartNoAxesCombined,
-} satisfies Record<SkillIcon, React.ElementType>;
+} satisfies Record<SkillIcon, ComponentType<{ size?: number }>>;
 
 export default function SkillsPage() {
   return (
@@ -73,7 +73,6 @@ export default function SkillsPage() {
             <div>
               <div className="mb-7 flex items-center gap-3">
                 <span className="h-px w-9 bg-violet-400" />
-
                 <span className="text-xs font-semibold uppercase tracking-[0.28em] text-violet-300">
                   Technical capabilities
                 </span>
@@ -129,7 +128,6 @@ export default function SkillsPage() {
         <div className="mb-16">
           <div className="mb-4 flex items-center gap-3">
             <span className="h-px w-8 bg-violet-400" />
-
             <span className="text-xs font-semibold uppercase tracking-[0.24em] text-violet-300">
               01 / Technical stack
             </span>
@@ -157,7 +155,6 @@ export default function SkillsPage() {
                 <div className="pointer-events-none absolute -right-20 -top-24 h-64 w-64 rounded-full bg-violet-500/[0.05] blur-[90px] transition-colors duration-500 group-hover:bg-violet-500/[0.10]" />
 
                 <div className="relative grid gap-8 lg:grid-cols-[0.8fr_1.2fr] lg:items-center">
-                  {/* Category information */}
                   <div>
                     <div className="flex items-center gap-4">
                       <div className="flex h-12 w-12 items-center justify-center rounded-2xl border border-violet-400/20 bg-violet-400/[0.08] text-violet-300">
@@ -183,7 +180,6 @@ export default function SkillsPage() {
                     </p>
                   </div>
 
-                  {/* Skills */}
                   <div className="flex flex-wrap gap-3 lg:justify-start">
                     {category.skills.map((skill) => (
                       <div
@@ -205,7 +201,7 @@ export default function SkillsPage() {
         </div>
       </section>
 
-      {/* Closing section */}
+      {/* Closing Section */}
       <section className="border-t border-white/[0.08] bg-[#0d0d13]">
         <div className="mx-auto max-w-7xl px-6 py-24 sm:px-10 lg:px-16 lg:py-28">
           <div className="relative overflow-hidden rounded-3xl border border-white/[0.09] bg-[#111018] px-7 py-12 sm:px-12 sm:py-16">
@@ -214,7 +210,6 @@ export default function SkillsPage() {
             <div className="relative max-w-3xl">
               <div className="mb-6 flex items-center gap-3 text-violet-300">
                 <Sparkles size={17} />
-
                 <span className="text-xs font-semibold uppercase tracking-[0.22em]">
                   Beyond the toolkit
                 </span>
@@ -244,21 +239,6 @@ export default function SkillsPage() {
           </div>
         </div>
       </section>
-
-      {/* Footer */}
-      <footer className="border-t border-white/[0.08]">
-        <div className="mx-auto flex max-w-7xl flex-col gap-4 px-6 py-8 text-xs text-white/35 sm:flex-row sm:items-center sm:justify-between sm:px-10 lg:px-16">
-          <p>© 2026 {siteConfig.name}. All rights reserved.</p>
-
-          <Link
-            href="/experience"
-            className="inline-flex items-center gap-2 transition-colors hover:text-white"
-          >
-            View experience
-            <ArrowUpRight size={14} />
-          </Link>
-        </div>
-      </footer>
     </main>
   );
 }

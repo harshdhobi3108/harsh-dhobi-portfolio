@@ -1,3 +1,4 @@
+
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -58,11 +59,9 @@ export async function generateMetadata({
   return {
     title: pageTitle,
     description: pageDescription,
-
     alternates: {
       canonical: pageUrl,
     },
-
     openGraph: {
       title: pageTitle,
       description: pageDescription,
@@ -70,7 +69,6 @@ export async function generateMetadata({
       type: "article",
       siteName: siteConfig.name,
     },
-
     twitter: {
       card: "summary_large_image",
       title: pageTitle,
@@ -170,10 +168,6 @@ async function ProjectDetailContent({
   const caseStudy = project.caseStudy;
   const hasDetailedCaseStudy = Boolean(caseStudy);
 
-  // ==========================================================
-  // PROJECT-SPECIFIC CONTENT
-  // ==========================================================
-
   const applicationType = isHotelLux
     ? "Full-Stack Hotel Management Application"
     : isCallBridge
@@ -262,10 +256,7 @@ async function ProjectDetailContent({
 
   return (
     <main className="min-h-screen">
-      {/* ======================================================
-          PROJECT INTRODUCTION
-      ====================================================== */}
-
+      {/* PROJECT INTRODUCTION */}
       <section className="section-spacing">
         <div className="portfolio-container">
           <div className="max-w-4xl">
@@ -291,13 +282,11 @@ async function ProjectDetailContent({
               {project.description}
             </p>
 
-            {/* Project Information */}
             <div className="mt-12 grid grid-cols-2 gap-8 border-y border-white/10 py-8 md:grid-cols-3">
               <div>
                 <p className="text-xs uppercase tracking-widest text-zinc-500">
                   Category
                 </p>
-
                 <p className="mt-3 text-sm font-medium text-white">
                   {project.category}
                 </p>
@@ -307,7 +296,6 @@ async function ProjectDetailContent({
                 <p className="text-xs uppercase tracking-widest text-zinc-500">
                   Year
                 </p>
-
                 <p className="mt-3 text-sm font-medium text-white">
                   {project.year}
                 </p>
@@ -317,14 +305,12 @@ async function ProjectDetailContent({
                 <p className="text-xs uppercase tracking-widest text-zinc-500">
                   Project Type
                 </p>
-
                 <p className="mt-3 text-sm font-medium text-white">
                   {projectType}
                 </p>
               </div>
             </div>
 
-            {/* Project Links */}
             <div className="mt-9 flex flex-wrap gap-4">
               {project.github && (
                 <a
@@ -364,23 +350,15 @@ async function ProjectDetailContent({
         </div>
       </section>
 
-      {/* ======================================================
-          PROJECT SCREENSHOT GALLERY
-      ====================================================== */}
-
+      {/* PROJECT SCREENSHOT GALLERY */}
       <ProjectGallery
         screenshots={project.screenshots}
         projectTitle={project.title}
       />
 
-      {/* ======================================================
-          DETAILED CASE STUDY
-      ====================================================== */}
-
+      {/* DETAILED CASE STUDY */}
       {hasDetailedCaseStudy && caseStudy ? (
         <>
-          {/* 01 - PROJECT OVERVIEW */}
-
           <section
             id="case-study"
             className="border-t border-white/10 py-20 md:py-28"
@@ -389,7 +367,6 @@ async function ProjectDetailContent({
               <div className="grid gap-12 md:grid-cols-[1fr_2fr]">
                 <div>
                   <p className="eyebrow">01 / Project Overview</p>
-
                   <h2 className="mt-5 text-3xl font-semibold tracking-tight text-white md:text-4xl">
                     {overviewHeading}
                   </h2>
@@ -405,7 +382,6 @@ async function ProjectDetailContent({
                       <p className="text-xs uppercase tracking-widest text-zinc-500">
                         My Role
                       </p>
-
                       <p className="mt-3 text-lg font-medium text-white">
                         {caseStudy.role}
                       </p>
@@ -415,7 +391,6 @@ async function ProjectDetailContent({
                       <p className="text-xs uppercase tracking-widest text-zinc-500">
                         Application Type
                       </p>
-
                       <p className="mt-3 text-lg font-medium text-white">
                         {applicationType}
                       </p>
@@ -429,7 +404,6 @@ async function ProjectDetailContent({
                           size={19}
                           className="text-violet-300"
                         />
-
                         <p className="text-sm font-medium text-white">
                           Dataset
                         </p>
@@ -448,13 +422,10 @@ async function ProjectDetailContent({
             </div>
           </section>
 
-          {/* 02 - PROBLEM AND OBJECTIVE */}
-
           <section className="border-t border-white/10 py-20 md:py-28">
             <div className="portfolio-container">
               <div className="mb-14 max-w-2xl">
                 <p className="eyebrow">02 / The Challenge</p>
-
                 <h2 className="mt-5 text-3xl font-semibold tracking-tight text-white md:text-4xl">
                   Understanding the problem before building the solution.
                 </h2>
@@ -465,11 +436,9 @@ async function ProjectDetailContent({
                   <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-violet-400/20 bg-violet-400/10 text-violet-300">
                     <Workflow size={20} />
                   </div>
-
                   <h3 className="mt-7 text-xl font-semibold text-white">
                     The Problem
                   </h3>
-
                   <p className="mt-4 text-sm leading-8 text-zinc-400 md:text-base">
                     {caseStudy.problem}
                   </p>
@@ -479,11 +448,9 @@ async function ProjectDetailContent({
                   <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-violet-400/20 bg-violet-400/10 text-violet-300">
                     <CheckCircle2 size={20} />
                   </div>
-
                   <h3 className="mt-7 text-xl font-semibold text-white">
                     The Objective
                   </h3>
-
                   <p className="mt-4 text-sm leading-8 text-zinc-400 md:text-base">
                     {caseStudy.objective}
                   </p>
@@ -492,13 +459,10 @@ async function ProjectDetailContent({
             </div>
           </section>
 
-          {/* 03 - SOLUTION */}
-
           <section className="border-t border-white/10 py-20 md:py-28">
             <div className="portfolio-container grid gap-12 md:grid-cols-[1fr_2fr]">
               <div>
                 <p className="eyebrow">03 / The Solution</p>
-
                 <h2 className="mt-5 text-3xl font-semibold tracking-tight text-white">
                   How I approached it.
                 </h2>
@@ -523,18 +487,14 @@ async function ProjectDetailContent({
             </div>
           </section>
 
-          {/* INSIGHTCORE - ANALYTICS WORKFLOW OVERVIEW */}
-
           {isInsightCore && (
             <section className="border-t border-white/10 py-20 md:py-24">
               <div className="portfolio-container">
                 <div className="mb-12 max-w-2xl">
                   <p className="eyebrow">Platform Architecture</p>
-
                   <h2 className="mt-5 text-3xl font-semibold tracking-tight text-white md:text-4xl">
                     From raw data to actionable intelligence.
                   </h2>
-
                   <p className="mt-5 text-base leading-8 text-zinc-400">
                     InsightCore organizes its analytical workflow into
                     connected stages, from loading source datasets to
@@ -584,17 +544,14 @@ async function ProjectDetailContent({
                           <span className="text-sm font-medium tracking-widest text-violet-300">
                             {step.number}
                           </span>
-
                           <Icon
                             size={20}
                             className="text-violet-300"
                           />
                         </div>
-
                         <h3 className="mt-8 text-lg font-semibold text-white">
                           {step.title}
                         </h3>
-
                         <p className="mt-3 text-sm leading-7 text-zinc-400">
                           {step.description}
                         </p>
@@ -606,17 +563,13 @@ async function ProjectDetailContent({
             </section>
           )}
 
-          {/* 04 - KEY FEATURES */}
-
           <section className="border-t border-white/10 py-20 md:py-28">
             <div className="portfolio-container">
               <div className="mb-14 max-w-2xl">
                 <p className="eyebrow">04 / Core Features</p>
-
                 <h2 className="mt-5 text-3xl font-semibold tracking-tight text-white md:text-4xl">
                   {featureHeading}
                 </h2>
-
                 <p className="mt-5 text-base leading-8 text-zinc-400">
                   {featureDescription}
                 </p>
@@ -632,7 +585,6 @@ async function ProjectDetailContent({
                       <span className="text-sm font-medium tracking-widest text-violet-300">
                         {String(index + 1).padStart(2, "0")}
                       </span>
-
                       <ArrowUpRight
                         size={18}
                         className="text-zinc-600 transition-colors group-hover:text-violet-300"
@@ -642,7 +594,6 @@ async function ProjectDetailContent({
                     <h3 className="mt-8 text-xl font-semibold text-white">
                       {feature.title}
                     </h3>
-
                     <p className="mt-4 text-sm leading-7 text-zinc-400">
                       {feature.description}
                     </p>
@@ -657,7 +608,6 @@ async function ProjectDetailContent({
                             size={15}
                             className="mt-1 shrink-0 text-violet-300"
                           />
-
                           {point}
                         </li>
                       ))}
@@ -668,15 +618,12 @@ async function ProjectDetailContent({
             </div>
           </section>
 
-          {/* INSIGHTCORE - CUSTOMER INTELLIGENCE SPOTLIGHT */}
-
           {isInsightCore && (
             <section className="border-t border-white/10 py-20 md:py-28">
               <div className="portfolio-container">
                 <div className="grid gap-12 md:grid-cols-[1fr_2fr]">
                   <div>
                     <p className="eyebrow">Customer Intelligence</p>
-
                     <h2 className="mt-5 text-3xl font-semibold tracking-tight text-white md:text-4xl">
                       Understanding customers beyond transactions.
                     </h2>
@@ -729,11 +676,9 @@ async function ProjectDetailContent({
                               size={19}
                               className="text-violet-300"
                             />
-
                             <h3 className="mt-5 font-semibold text-white">
                               {metric.title}
                             </h3>
-
                             <p className="mt-2 text-sm leading-7 text-zinc-400">
                               {metric.description}
                             </p>
@@ -747,19 +692,15 @@ async function ProjectDetailContent({
             </section>
           )}
 
-          {/* 05 - TECHNICAL HIGHLIGHTS */}
-
           <section className="border-t border-white/10 py-20 md:py-28">
             <div className="portfolio-container">
               <div className="mb-14 grid gap-8 md:grid-cols-[1fr_2fr]">
                 <div>
                   <p className="eyebrow">05 / Engineering</p>
-
                   <h2 className="mt-5 text-3xl font-semibold tracking-tight text-white">
                     Technical implementation.
                   </h2>
                 </div>
-
                 <p className="max-w-2xl text-base leading-8 text-zinc-400">
                   {engineeringDescription}
                 </p>
@@ -782,7 +723,6 @@ async function ProjectDetailContent({
                         <h3 className="text-lg font-semibold text-white">
                           {item.title}
                         </h3>
-
                         <p className="mt-3 text-sm leading-7 text-zinc-400">
                           {item.description}
                         </p>
@@ -798,7 +738,6 @@ async function ProjectDetailContent({
                               size={15}
                               className="mt-1 shrink-0 text-violet-300"
                             />
-
                             {point}
                           </li>
                         ))}
@@ -810,13 +749,10 @@ async function ProjectDetailContent({
             </div>
           </section>
 
-          {/* 06 - CHALLENGES */}
-
           <section className="border-t border-white/10 py-20 md:py-28">
             <div className="portfolio-container">
               <div className="mb-14 max-w-2xl">
                 <p className="eyebrow">06 / Problem Solving</p>
-
                 <h2 className="mt-5 text-3xl font-semibold tracking-tight text-white md:text-4xl">
                   Engineering decisions that matter.
                 </h2>
@@ -831,11 +767,9 @@ async function ProjectDetailContent({
                     <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-violet-400/20 bg-violet-400/10 text-violet-300">
                       <Wrench size={19} />
                     </div>
-
                     <h3 className="mt-7 text-xl font-semibold text-white">
                       {challenge.title}
                     </h3>
-
                     <p className="mt-4 text-sm leading-7 text-zinc-400">
                       {challenge.description}
                     </p>
@@ -850,7 +784,6 @@ async function ProjectDetailContent({
                             size={15}
                             className="mt-1 shrink-0 text-violet-300"
                           />
-
                           {point}
                         </li>
                       ))}
@@ -862,40 +795,30 @@ async function ProjectDetailContent({
           </section>
         </>
       ) : (
-        <>
-          {/* GENERIC PROJECT OVERVIEW */}
-
-          <section className="border-t border-white/10 py-20 md:py-28">
-            <div className="portfolio-container grid gap-12 md:grid-cols-[1fr_2fr]">
-              <div>
-                <p className="eyebrow">01 / Overview</p>
-
-                <h2 className="mt-5 text-3xl font-semibold tracking-tight text-white">
-                  About the project
-                </h2>
-              </div>
-
-              <div>
-                <p className="text-base leading-8 text-zinc-400 md:text-lg">
-                  {project.overview}
-                </p>
-              </div>
+        <section className="border-t border-white/10 py-20 md:py-28">
+          <div className="portfolio-container grid gap-12 md:grid-cols-[1fr_2fr]">
+            <div>
+              <p className="eyebrow">01 / Overview</p>
+              <h2 className="mt-5 text-3xl font-semibold tracking-tight text-white">
+                About the project
+              </h2>
             </div>
-          </section>
-        </>
+            <div>
+              <p className="text-base leading-8 text-zinc-400 md:text-lg">
+                {project.overview}
+              </p>
+            </div>
+          </div>
+        </section>
       )}
 
-      {/* ======================================================
-          TECHNOLOGIES
-      ====================================================== */}
-
+      {/* TECHNOLOGIES */}
       <section className="border-t border-white/10 py-20 md:py-28">
         <div className="portfolio-container grid gap-12 md:grid-cols-[1fr_2fr]">
           <div>
             <p className="eyebrow">
               {hasDetailedCaseStudy ? "07" : "02"} / Technology
             </p>
-
             <h2 className="mt-5 text-3xl font-semibold tracking-tight text-white">
               Built with
             </h2>
@@ -905,7 +828,6 @@ async function ProjectDetailContent({
             <p className="mb-7 max-w-xl text-base leading-7 text-zinc-400">
               Technologies and tools used in this project.
             </p>
-
             <div className="flex flex-wrap gap-3">
               {project.technologies.map((technology) => (
                 <span
@@ -920,16 +842,12 @@ async function ProjectDetailContent({
         </div>
       </section>
 
-      {/* ======================================================
-          MORE PROJECTS
-      ====================================================== */}
-
+      {/* MORE PROJECTS */}
       <section className="border-t border-white/10 py-20 md:py-28">
         <div className="portfolio-container">
           <div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
             <div>
               <p className="eyebrow">Explore More</p>
-
               <h2 className="mt-5 text-3xl font-semibold tracking-tight text-white md:text-4xl">
                 Other projects
               </h2>
@@ -955,7 +873,6 @@ async function ProjectDetailContent({
                   <span className="text-xs text-zinc-500">
                     {item.category}
                   </span>
-
                   <ArrowUpRight
                     size={18}
                     className="text-zinc-500 transition-colors group-hover:text-violet-300"
@@ -965,7 +882,6 @@ async function ProjectDetailContent({
                 <h3 className="mt-8 text-xl font-semibold text-white transition-colors group-hover:text-violet-300">
                   {item.title}
                 </h3>
-
                 <p className="mt-3 text-sm leading-7 text-zinc-400">
                   {item.description}
                 </p>
@@ -974,41 +890,6 @@ async function ProjectDetailContent({
           </div>
         </div>
       </section>
-
-      {/* ======================================================
-          FOOTER
-      ====================================================== */}
-
-      <footer className="border-t border-white/10">
-        <div className="portfolio-container flex flex-col gap-4 py-8 sm:flex-row sm:items-center sm:justify-between">
-          <p className="text-sm text-zinc-500">
-            © 2026 {siteConfig.name}. All rights reserved.
-          </p>
-
-          <div className="flex items-center gap-5">
-            <a
-              href={siteConfig.social.github}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 text-sm text-zinc-400 transition-colors hover:text-white"
-            >
-              <Code2 size={15} />
-              GitHub
-              <ArrowUpRight size={14} />
-            </a>
-
-            <a
-              href={siteConfig.social.linkedin}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 text-sm text-zinc-400 transition-colors hover:text-white"
-            >
-              LinkedIn
-              <ArrowUpRight size={14} />
-            </a>
-          </div>
-        </div>
-      </footer>
     </main>
   );
 }

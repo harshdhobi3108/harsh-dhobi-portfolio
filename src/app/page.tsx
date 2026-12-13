@@ -5,7 +5,6 @@ import Link from "next/link";
 import {
   ArrowDownRight,
   ArrowUpRight,
-  ArrowRight,
   Code2,
   Database,
   Layers3,
@@ -241,7 +240,8 @@ function Hero() {
               href={siteConfig.social.github}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex w-fit items-center gap-2 text-xs text-violet-300 transition-colors hover:text-white"
+              aria-label="Visit Harsh Dhobi on GitHub"
+              className="inline-flex w-fit items-center gap-2 text-xs text-violet-300 no-underline transition-colors hover:text-white"
             >
               <Code2 size={15} />
               GitHub profile
@@ -253,7 +253,7 @@ function Hero() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Visit Harsh Dhobi on LinkedIn"
-              className="inline-flex w-fit items-center gap-2 text-xs text-violet-300 transition-colors hover:text-white"
+              className="inline-flex w-fit items-center gap-2 text-xs text-violet-300 no-underline transition-colors hover:text-white"
             >
               <LinkedInIcon size={15} />
               LinkedIn profile
@@ -866,78 +866,16 @@ function Contact() {
   );
 }
 
-function Footer() {
-  return (
-    <footer className="border-t border-white/[0.08] bg-[#09090c]">
-      <div className="portfolio-container flex flex-col justify-between gap-5 py-8 sm:flex-row sm:items-center">
-        <Link
-          href="/"
-          className="text-sm font-semibold tracking-tight text-white"
-        >
-          HD<span className="text-violet-300">.</span>
-          <span className="ml-3 font-normal text-zinc-600">
-            Harsh Dhobi
-          </span>
-        </Link>
-
-        <p className="text-[10px] uppercase tracking-[0.13em] text-zinc-600">
-          © 2026 / All rights reserved
-        </p>
-
-        <div className="flex items-center gap-5">
-          <a
-            href={siteConfig.social.github}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-xs text-zinc-500 transition-colors hover:text-violet-300"
-          >
-            GitHub
-          </a>
-
-          <a
-            href={siteConfig.social.linkedin}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 text-xs text-zinc-500 transition-colors hover:text-violet-300"
-          >
-            <LinkedInIcon size={13} />
-            LinkedIn
-          </a>
-
-          <Link
-            href="/contact"
-            className="inline-flex items-center gap-1 text-xs text-zinc-500 transition-colors hover:text-violet-300"
-          >
-            Contact <ArrowRight size={12} />
-          </Link>
-
-          <Link
-            href="#home"
-            aria-label="Back to top"
-            className="text-zinc-500 transition-colors hover:text-violet-300"
-          >
-            <ArrowUpRight size={15} />
-          </Link>
-        </div>
-      </div>
-    </footer>
-  );
-}
-
 export default function Home() {
   return (
-    <>
-      <main className="flex-1 overflow-hidden">
-        <Hero />
-        <Introduction />
-        <Work />
-        <Toolkit />
-        <Background />
-        <Certifications />
-        <Contact />
-      </main>
-
-      <Footer />
-    </>
+    <main className="flex-1 overflow-hidden">
+      <Hero />
+      <Introduction />
+      <Work />
+      <Toolkit />
+      <Background />
+      <Certifications />
+      <Contact />
+    </main>
   );
 }

@@ -1,6 +1,7 @@
+
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ArrowUpRight, Menu, X } from "lucide-react";
@@ -25,11 +26,17 @@ function LinkedInIcon({ size = 17 }: { size?: number }) {
 export default function SiteHeader() {
   const [menuOpen, setMenuOpen] = useState(false);
   const pathname = usePathname();
+  const previousPathname = useRef(pathname);
 
+  // Close the mobile menu whenever the route changes.
   useEffect(() => {
-    setMenuOpen(false);
+    if (previousPathname.current !== pathname) {
+      previousPathname.current = pathname;
+      setMenuOpen(false);
+    }
   }, [pathname]);
 
+  // Close the mobile menu with Escape.
   useEffect(() => {
     if (!menuOpen) return;
 
@@ -46,8 +53,24 @@ export default function SiteHeader() {
     };
   }, [menuOpen]);
 
+  // Prevent background scrolling while the mobile menu is open.
+  useEffect(() => {
+    if (!menuOpen) return;
+
+    const previousOverflow = document.body.style.overflow;
+
+    document.body.style.overflow = "hidden";
+
+    return () => {
+      document.body.style.overflow = previousOverflow;
+    };
+  }, [menuOpen]);
+
   const isActive = (href: string) => {
+    if (href.includes("#")) return false;
+
     if (href === "/") return pathname === "/";
+
     return pathname === href || pathname.startsWith(`${href}/`);
   };
 
@@ -55,7 +78,6 @@ export default function SiteHeader() {
     <header className="sticky top-0 z-50 border-b border-white/[0.07] bg-[#09090d]/85 backdrop-blur-2xl">
       <div className="portfolio-container">
         <div className="flex h-[76px] items-center justify-between">
-
           {/* Brand */}
           <Link
             href="/"
@@ -63,8 +85,7 @@ export default function SiteHeader() {
             aria-label="Harsh Dhobi - Home"
             className="group flex items-center gap-3"
           >
-            <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-violet-400/20 bg-violet-400/[0.08] text-base font-bold tracking-tight text-white transition-all duration-300 group-hover:border-violet-400/50 group-hover:bg-violet-400/[0.14]"
-            >
+            <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-violet-400/20 bg-violet-400/[0.08] text-base font-bold tracking-tight text-white transition-all duration-300 group-hover:border-violet-400/50 group-hover:bg-violet-400/[0.14]">
               HD<span className="text-violet-400">.</span>
             </span>
 
@@ -111,21 +132,21 @@ export default function SiteHeader() {
 
           {/* Desktop Actions */}
           <div className="hidden items-center gap-3 md:flex">
-            <Link
+            <a
               href={siteConfig.social.linkedin}
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Visit Harsh Dhobi on LinkedIn"
-              className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-white/10 bg-white/[0.035] text-zinc-400 transition-all duration-300 hover:border-violet-400/40 hover:bg-violet-400/[0.08] hover:text-white"
+              className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-white/10 bg-white/[0.035] text-zinc-400 transition-all duration-300 hover:border-violet-400/40 hover:bg-violet-400/[0.08] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-400"
             >
               <LinkedInIcon size={17} />
-            </Link>
+            </a>
 
             <Link
               href="/contact"
-              className="hidden items-center gap-2 rounded-lg border border-white/10 bg-white/[0.035] px-4 py-2.5 text-[13px] font-medium text-white transition-all duration-300 hover:border-violet-400/40 hover:bg-violet-400/[0.08] md:inline-flex"
+              className="hidden items-center gap-2 rounded-lg border border-white/10 bg-white/[0.035] px-4 py-2.5 text-[13px] font-medium text-white transition-all duration-300 hover:border-violet-400/40 hover:bg-violet-400/[0.08] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-400 md:inline-flex"
             >
-              Let's talk
+              Let&apos;s talk
               <ArrowUpRight
                 size={15}
                 className="text-violet-400 transition-transform duration-300"
@@ -137,10 +158,12 @@ export default function SiteHeader() {
           <button
             type="button"
             onClick={() => setMenuOpen((previous) => !previous)}
-            aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
+            aria-label={
+              menuOpen ? "Close navigation menu" : "Open navigation menu"
+            }
             aria-expanded={menuOpen}
             aria-controls="mobile-navigation"
-            className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-white/10 bg-white/[0.03] text-zinc-300 transition-all duration-200 hover:border-violet-400/30 hover:bg-violet-400/[0.08] hover:text-white md:hidden"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-white/10 bg-white/[0.03] text-zinc-300 transition-all duration-200 hover:border-violet-400/30 hover:bg-violet-400/[0.08] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-400 md:hidden"
           >
             {menuOpen ? <X size={19} /> : <Menu size={19} />}
           </button>
@@ -150,6 +173,7 @@ export default function SiteHeader() {
         <div
           id="mobile-navigation"
           aria-hidden={!menuOpen}
+          inert={!menuOpen}
           className={`grid transition-[grid-template-rows,opacity] duration-300 ease-in-out md:hidden ${
             menuOpen
               ? "grid-rows-[1fr] opacity-100"
@@ -177,7 +201,7 @@ export default function SiteHeader() {
                       href={item.href}
                       onClick={() => setMenuOpen(false)}
                       aria-current={active ? "page" : undefined}
-                      className={`flex items-center justify-between rounded-lg px-3 py-3 text-sm transition-all duration-200 ${
+                      className={`flex items-center justify-between rounded-lg px-3 py-3 text-sm transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-400 ${
                         active
                           ? "bg-violet-400/[0.09] text-white"
                           : "text-zinc-400 hover:bg-white/[0.04] hover:text-white"
@@ -185,7 +209,7 @@ export default function SiteHeader() {
                     >
                       <span className="flex items-center gap-3">
                         <span className="font-mono text-[10px] text-zinc-600">
-                          0{index + 1}
+                          {String(index + 1).padStart(2, "0")}
                         </span>
                         {item.label}
                       </span>
@@ -199,23 +223,23 @@ export default function SiteHeader() {
               </div>
 
               <div className="mt-5 border-t border-white/[0.07] pt-5">
-                <Link
+                <a
                   href={siteConfig.social.linkedin}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="mb-3 flex items-center justify-center gap-2 rounded-lg border border-white/10 bg-white/[0.035] px-4 py-3 text-sm font-medium text-zinc-300 transition-colors hover:border-violet-400/40 hover:text-white"
+                  className="mb-3 flex items-center justify-center gap-2 rounded-lg border border-white/10 bg-white/[0.035] px-4 py-3 text-sm font-medium text-zinc-300 transition-colors hover:border-violet-400/40 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-400"
                 >
                   <LinkedInIcon size={16} />
                   Connect on LinkedIn
                   <ArrowUpRight size={15} />
-                </Link>
+                </a>
 
                 <Link
                   href="/contact"
                   onClick={() => setMenuOpen(false)}
-                  className="flex items-center justify-center gap-2 rounded-lg bg-violet-500 px-4 py-3 text-sm font-semibold text-white transition-colors hover:bg-violet-400"
+                  className="flex items-center justify-center gap-2 rounded-lg bg-violet-500 px-4 py-3 text-sm font-semibold text-white transition-colors hover:bg-violet-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-300"
                 >
-                  Let's talk
+                  Let&apos;s talk
                   <ArrowUpRight size={16} />
                 </Link>
               </div>

@@ -1,3 +1,4 @@
+
 import type { Metadata } from "next";
 import Link from "next/link";
 import {
@@ -27,7 +28,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "About Harsh Dhobi | Software Engineer",
     description:
-      "Discover Harsh Dhobi's academic background, technical interests, development approach, and journey in software engineering.",
+      "Discover Harsh Dhobi&apos;s academic background, technical interests, development approach, and journey in software engineering.",
     url: "/about",
     type: "website",
   },
@@ -36,7 +37,7 @@ export const metadata: Metadata = {
     card: "summary",
     title: "About Harsh Dhobi | Software Engineer",
     description:
-      "Learn about Harsh Dhobi's education, technical background, and software development journey.",
+      "Learn about Harsh Dhobi&apos;s education, technical background, and software development journey.",
   },
 };
 
@@ -64,14 +65,12 @@ const focusAreas = [
 export default function AboutPage() {
   return (
     <main className="min-h-screen bg-[#09090d] text-white">
-
       {/* Hero */}
       <section className="relative overflow-hidden border-b border-white/[0.07]">
         <div className="pointer-events-none absolute -right-40 top-0 h-[450px] w-[450px] rounded-full bg-violet-600/[0.09] blur-[140px]" />
 
         <div className="portfolio-container relative py-24 md:py-36">
           <div className="grid gap-16 lg:grid-cols-[1.5fr_0.7fr] lg:items-end">
-
             <div>
               <div className="eyebrow mb-8 flex items-center gap-2">
                 <UserRound size={15} />
@@ -83,16 +82,14 @@ export default function AboutPage() {
                 <br />
                 curiosity. Creating
                 <br />
-                <span className="accent-gradient-text">
-                  with purpose.
-                </span>
+                <span className="accent-gradient-text">with purpose.</span>
               </h1>
 
               <p className="mt-9 max-w-2xl text-base leading-8 text-zinc-400 md:text-lg md:leading-9">
-                I'm {siteConfig.name}, a Computer Engineering graduate from
-                CHARUSAT, Gujarat. I'm interested in software engineering,
-                full-stack development, and creating practical digital
-                products that solve real problems.
+                I&apos;m {siteConfig.name}, a Computer Engineering graduate
+                from CHARUSAT, Gujarat. I&apos;m interested in software
+                engineering, full-stack development, and creating practical
+                digital products that solve real problems.
               </p>
 
               <p className="mt-5 max-w-2xl text-sm leading-8 text-zinc-500 md:text-base">
@@ -119,7 +116,7 @@ export default function AboutPage() {
                   Get in touch
                   <ArrowUpRight size={16} />
                 </Link>
-                
+
                 <a
                   href="/resume.pdf"
                   download="Harsh-Dhobi-CV.pdf"
@@ -128,7 +125,6 @@ export default function AboutPage() {
                   <Download size={16} />
                   Download CV
                 </a>
-
               </div>
             </div>
 
@@ -172,7 +168,6 @@ export default function AboutPage() {
                 </div>
               </div>
             </aside>
-
           </div>
         </div>
       </section>
@@ -181,7 +176,6 @@ export default function AboutPage() {
       <section className="border-b border-white/[0.07] py-24 md:py-28">
         <div className="portfolio-container">
           <div className="grid gap-12 md:grid-cols-[0.8fr_1.5fr]">
-
             <div>
               <p className="eyebrow flex items-center gap-2">
                 <GraduationCap size={15} />
@@ -240,7 +234,6 @@ export default function AboutPage() {
                 </article>
               ))}
             </div>
-
           </div>
         </div>
       </section>
@@ -248,7 +241,6 @@ export default function AboutPage() {
       {/* Technical Background */}
       <section className="border-b border-white/[0.07] py-24 md:py-28">
         <div className="portfolio-container">
-
           <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
             <div>
               <p className="eyebrow flex items-center gap-2">
@@ -321,7 +313,6 @@ export default function AboutPage() {
               </article>
             ))}
           </div>
-
         </div>
       </section>
 
@@ -329,7 +320,6 @@ export default function AboutPage() {
       <section className="border-b border-white/[0.07] py-24 md:py-28">
         <div className="portfolio-container">
           <div className="grid gap-12 md:grid-cols-[0.8fr_1.5fr]">
-
             <div>
               <p className="eyebrow flex items-center gap-2">
                 <Layers3 size={15} />
@@ -370,7 +360,6 @@ export default function AboutPage() {
                 </article>
               ))}
             </div>
-
           </div>
         </div>
       </section>
@@ -447,10 +436,10 @@ export default function AboutPage() {
             <div className="pointer-events-none absolute left-1/2 top-0 h-56 w-56 -translate-x-1/2 rounded-full bg-violet-500/[0.10] blur-[100px]" />
 
             <div className="relative">
-              <p className="eyebrow">What's Next?</p>
+              <p className="eyebrow">What&apos;s Next?</p>
 
               <h2 className="mx-auto mt-6 max-w-2xl text-3xl font-semibold tracking-tight text-white md:text-5xl">
-                Let's create something
+                Let&apos;s create something
                 <br />
                 <span className="accent-gradient-text">
                   worth building.
@@ -458,7 +447,7 @@ export default function AboutPage() {
               </h2>
 
               <p className="mx-auto mt-6 max-w-xl text-sm leading-7 text-zinc-500 md:text-base">
-                I'm open to discussing software development opportunities,
+                I&apos;m open to discussing software development opportunities,
                 interesting projects, and professional collaborations.
               </p>
 
@@ -483,27 +472,6 @@ export default function AboutPage() {
           </div>
         </div>
       </section>
-
-      {/* Footer */}
-      <footer className="border-t border-white/[0.07]">
-        <div className="portfolio-container flex flex-col gap-4 py-8 sm:flex-row sm:items-center sm:justify-between">
-          <p className="text-sm text-zinc-600">
-            © 2026 {siteConfig.name}. All rights reserved.
-          </p>
-
-          <a
-            href={siteConfig.social.github}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 text-sm text-zinc-500 transition-colors hover:text-white"
-          >
-            <Code2 size={15} />
-            GitHub
-            <ArrowUpRight size={14} />
-          </a>
-        </div>
-      </footer>
-
     </main>
   );
 }

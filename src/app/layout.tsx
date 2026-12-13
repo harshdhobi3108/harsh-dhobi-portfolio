@@ -1,10 +1,14 @@
+
 import type { Metadata } from "next";
+import type { ReactNode } from "react";
 import { Geist, Geist_Mono } from "next/font/google";
+
 import "./globals.css";
 import SiteHeader from "@/components/site-header";
+import SiteFooter from "@/components/site-footer";
 
 const siteUrl =
-  process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
+  process.env.NEXT_PUBLIC_SITE_URL || "https://harshdhobi.vercel.app";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -33,10 +37,6 @@ export const metadata: Metadata = {
   authors: [{ name: "Harsh Dhobi" }],
   creator: "Harsh Dhobi",
   publisher: "Harsh Dhobi",
-
-  alternates: {
-    canonical: "/",
-  },
 
   keywords: [
     "Harsh Dhobi",
@@ -68,7 +68,6 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "en_IN",
-    url: "/",
     title: "Harsh Dhobi | Software Engineer",
     description:
       "Explore the software projects, technical skills, professional experience, and development work of Harsh Dhobi.",
@@ -104,15 +103,20 @@ export const metadata: Metadata = {
 
 export default function RootLayout({
   children,
-}: LayoutProps<"/">) {
+}: {
+  children: ReactNode;
+}) {
   return (
     <html
       lang="en"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <body className={`${geistSans.variable} ${geistMono.variable} antialiased`}>
+      <body className="min-h-full antialiased">
         <SiteHeader />
+
         {children}
+
+        <SiteFooter />
       </body>
     </html>
   );
