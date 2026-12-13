@@ -10,7 +10,6 @@ import {
   Database,
   Layers3,
   Monitor,
-  ShieldCheck,
   Workflow,
   Wrench,
   BrainCircuit,
@@ -80,6 +79,53 @@ export async function generateMetadata({
   };
 }
 
+function getTechnicalIcon(title: string) {
+  const normalizedTitle = title.toLowerCase();
+
+  if (
+    normalizedTitle.includes("data") ||
+    normalizedTitle.includes("database")
+  ) {
+    return Database;
+  }
+
+  if (
+    normalizedTitle.includes("feature") ||
+    normalizedTitle.includes("architecture") ||
+    normalizedTitle.includes("integration")
+  ) {
+    return Layers3;
+  }
+
+  if (
+    normalizedTitle.includes("machine learning") ||
+    normalizedTitle.includes("prediction") ||
+    normalizedTitle.includes("authentication") ||
+    normalizedTitle.includes("security")
+  ) {
+    return BrainCircuit;
+  }
+
+  if (
+    normalizedTitle.includes("analytics") ||
+    normalizedTitle.includes("visualization") ||
+    normalizedTitle.includes("recording") ||
+    normalizedTitle.includes("report")
+  ) {
+    return ChartNoAxesCombined;
+  }
+
+  if (
+    normalizedTitle.includes("workflow") ||
+    normalizedTitle.includes("process") ||
+    normalizedTitle.includes("communication")
+  ) {
+    return Workflow;
+  }
+
+  return Code2;
+}
+
 export default function ProjectDetailPage({
   params,
 }: ProjectPageProps) {
@@ -122,7 +168,6 @@ async function ProjectDetailContent({
     project.slug === "enterprise-predictive-analytics";
 
   const caseStudy = project.caseStudy;
-
   const hasDetailedCaseStudy = Boolean(caseStudy);
 
   // ==========================================================
@@ -138,6 +183,16 @@ async function ProjectDetailContent({
         : isInsightCore
           ? "Enterprise Data Analytics & Decision Support Platform"
           : "Web Application";
+
+  const projectType = isInsightCore
+    ? "Data Analytics & Machine Learning"
+    : isCallBridge
+      ? "Full-Stack Video Conferencing"
+      : isEcoSage
+        ? "Full-Stack E-commerce"
+        : isHotelLux
+          ? "Full-Stack Hotel Management"
+          : "Portfolio Project";
 
   const overviewHeading = isHotelLux
     ? "Building a connected hotel management experience."
@@ -264,27 +319,25 @@ async function ProjectDetailContent({
                 </p>
 
                 <p className="mt-3 text-sm font-medium text-white">
-                  {isInsightCore
-                    ? "Data Analytics & Machine Learning"
-                    : hasDetailedCaseStudy
-                      ? "Full-Stack Development"
-                      : "Portfolio Project"}
+                  {projectType}
                 </p>
               </div>
             </div>
 
             {/* Project Links */}
             <div className="mt-9 flex flex-wrap gap-4">
-              <a
-                href={project.github}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-lg bg-white px-5 py-3 text-sm font-medium text-black transition-colors hover:bg-zinc-200"
-              >
-                <Code2 size={17} />
-                View Source Code
-                <ArrowUpRight size={15} />
-              </a>
+              {project.github && (
+                <a
+                  href={project.github}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 rounded-lg bg-white px-5 py-3 text-sm font-medium text-black transition-colors hover:bg-zinc-200"
+                >
+                  <Code2 size={17} />
+                  View Source Code
+                  <ArrowUpRight size={15} />
+                </a>
+              )}
 
               {project.liveDemo && (
                 <a
@@ -713,50 +766,46 @@ async function ProjectDetailContent({
               </div>
 
               <div className="space-y-4">
-                {caseStudy.technicalHighlights.map((item, index) => (
-                  <article
-                    key={item.title}
-                    className="grid gap-6 rounded-xl border border-white/10 bg-white/[0.02] p-7 md:grid-cols-[72px_1fr_1.2fr] md:items-start md:p-8"
-                  >
-                    <div className="flex h-12 w-12 items-center justify-center rounded-xl border border-violet-400/20 bg-violet-400/[0.07] text-violet-300">
-                      {index === 0 ? (
-                        <Database size={20} />
-                      ) : index === 1 ? (
-                        <Layers3 size={20} />
-                      ) : index === 2 ? (
-                        <BrainCircuit size={20} />
-                      ) : (
-                        <ChartNoAxesCombined size={20} />
-                      )}
-                    </div>
+                {caseStudy.technicalHighlights.map((item) => {
+                  const Icon = getTechnicalIcon(item.title);
 
-                    <div>
-                      <h3 className="text-lg font-semibold text-white">
-                        {item.title}
-                      </h3>
+                  return (
+                    <article
+                      key={item.title}
+                      className="grid gap-6 rounded-xl border border-white/10 bg-white/[0.02] p-7 md:grid-cols-[72px_1fr_1.2fr] md:items-start md:p-8"
+                    >
+                      <div className="flex h-12 w-12 items-center justify-center rounded-xl border border-violet-400/20 bg-violet-400/[0.07] text-violet-300">
+                        <Icon size={20} />
+                      </div>
 
-                      <p className="mt-3 text-sm leading-7 text-zinc-400">
-                        {item.description}
-                      </p>
-                    </div>
+                      <div>
+                        <h3 className="text-lg font-semibold text-white">
+                          {item.title}
+                        </h3>
 
-                    <ul className="space-y-3">
-                      {item.points.map((point) => (
-                        <li
-                          key={point}
-                          className="flex items-start gap-3 text-sm leading-6 text-zinc-300"
-                        >
-                          <CheckCircle2
-                            size={15}
-                            className="mt-1 shrink-0 text-violet-300"
-                          />
+                        <p className="mt-3 text-sm leading-7 text-zinc-400">
+                          {item.description}
+                        </p>
+                      </div>
 
-                          {point}
-                        </li>
-                      ))}
-                    </ul>
-                  </article>
-                ))}
+                      <ul className="space-y-3">
+                        {item.points.map((point) => (
+                          <li
+                            key={point}
+                            className="flex items-start gap-3 text-sm leading-6 text-zinc-300"
+                          >
+                            <CheckCircle2
+                              size={15}
+                              className="mt-1 shrink-0 text-violet-300"
+                            />
+
+                            {point}
+                          </li>
+                        ))}
+                      </ul>
+                    </article>
+                  );
+                })}
               </div>
             </div>
           </section>

@@ -1,3 +1,4 @@
+
 import type { Metadata } from "next";
 import Link from "next/link";
 import {
@@ -9,6 +10,13 @@ import {
   Code2,
   Layers3,
   Sparkles,
+  Database,
+  BrainCircuit,
+  ChartNoAxesCombined,
+  Monitor,
+  Workflow,
+  Lightbulb,
+  Building2,
 } from "lucide-react";
 
 import { experience } from "@/data/experience";
@@ -17,14 +25,14 @@ import { siteConfig } from "@/data/site";
 export const metadata: Metadata = {
   title: "Experience",
   description:
-    "Explore the professional experience and internships of Harsh Dhobi, including web development, full-stack applications, AI integration, and predictive analytics projects.",
+    "Explore Harsh Dhobi's professional experience, including data science, predictive analytics, machine learning, and full-stack web development internships.",
   alternates: {
     canonical: "/experience",
   },
   openGraph: {
     title: "Professional Experience | Harsh Dhobi",
     description:
-      "Discover Harsh Dhobi's professional journey, internship experience, practical development work, and technical contributions.",
+      "Explore professional experience, technical responsibilities, projects, and technologies used by Harsh Dhobi.",
     url: "/experience",
     type: "website",
   },
@@ -32,31 +40,19 @@ export const metadata: Metadata = {
     card: "summary",
     title: "Professional Experience | Harsh Dhobi",
     description:
-      "Explore Harsh Dhobi's internships, development experience, and practical software engineering work.",
+      "Explore Harsh Dhobi's internship experience and practical software development contributions.",
   },
 };
 
-const appliedSkills = [
-  {
-    number: "01",
-    name: "Next.js",
-    description: "Building responsive and modern web interfaces.",
-  },
-  {
-    number: "02",
-    name: "MongoDB",
-    description: "Backend functionality and database integration.",
-  },
-  {
-    number: "03",
-    name: "Python & Streamlit",
-    description: "Developing interactive analytical applications.",
-  },
-  {
-    number: "04",
-    name: "AI Integration",
-    description: "Integrating AI-powered features into web applications.",
-  },
+const internshipCount = experience.filter((item) =>
+  item.type.toLowerCase().includes("internship")
+).length;
+
+const sectionIcons = [
+  Database,
+  BrainCircuit,
+  ChartNoAxesCombined,
+  Monitor,
 ];
 
 export default function ExperiencePage() {
@@ -94,8 +90,9 @@ export default function ExperiencePage() {
               </h1>
 
               <p className="mt-8 max-w-xl text-base leading-8 text-white/50 sm:text-lg">
-                A look at my professional experience, the systems I have
-                contributed to, and the technologies I have worked with.
+                An overview of my professional journey, technical
+                contributions, and the real-world projects I have
+                worked on across data science and web development.
               </p>
             </div>
 
@@ -106,7 +103,7 @@ export default function ExperiencePage() {
 
               <div className="mt-6 flex items-end gap-4">
                 <span className="text-7xl font-semibold tracking-[-0.07em] text-white">
-                  {String(experience.length).padStart(2, "0")}
+                  {String(internshipCount).padStart(2, "0")}
                 </span>
                 <span className="pb-2 text-sm text-white/45">
                   Internship
@@ -118,17 +115,18 @@ export default function ExperiencePage() {
               <div className="mt-7 h-px w-full bg-white/10" />
 
               <p className="mt-5 text-sm leading-7 text-white/40">
-                Focused on practical development, analytical applications,
-                and building useful software solutions.
+                Focused on building practical applications, exploring
+                analytical solutions, and applying technical knowledge
+                to real development challenges.
               </p>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Experience */}
+      {/* Experience Timeline */}
       <section className="mx-auto max-w-7xl px-6 py-24 sm:px-10 lg:px-16 lg:py-32">
-        <div className="mb-14 flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
+        <div className="mb-16 flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
           <div>
             <div className="mb-4 flex items-center gap-3">
               <span className="h-px w-8 bg-violet-400" />
@@ -143,164 +141,260 @@ export default function ExperiencePage() {
           </div>
 
           <p className="max-w-xs text-sm leading-7 text-white/40">
-            Practical exposure through development work, analytical projects,
-            and collaborative problem-solving.
+            Professional exposure through internships, collaborative
+            development, and hands-on technical contributions.
           </p>
         </div>
 
-        <div className="space-y-7">
+        <div className="space-y-16">
           {experience.map((item, index) => (
             <article
               key={`${item.company}-${item.role}`}
               className="group relative overflow-hidden rounded-3xl border border-white/[0.09] bg-[#101016] transition-colors duration-300 hover:border-violet-400/30"
             >
-              <div className="absolute right-0 top-0 h-72 w-72 rounded-full bg-violet-500/[0.07] blur-[100px] transition-opacity duration-500 group-hover:bg-violet-500/[0.12]" />
+              <div className="pointer-events-none absolute right-0 top-0 h-80 w-80 rounded-full bg-violet-500/[0.06] blur-[110px] transition-colors duration-500 group-hover:bg-violet-500/[0.1]" />
 
-              <div className="relative grid lg:grid-cols-[0.85fr_1.15fr]">
-                {/* Company panel */}
-                <div className="flex flex-col justify-between border-b border-white/[0.08] p-7 sm:p-10 lg:border-b-0 lg:border-r">
-                  <div>
-                    <div className="flex items-center gap-3">
-                      <div className="flex h-12 w-12 items-center justify-center rounded-2xl border border-violet-400/20 bg-violet-400/[0.09] text-violet-300">
-                        <BriefcaseBusiness size={21} />
+              <div className="relative">
+                {/* Company Header */}
+                <div className="grid lg:grid-cols-[0.85fr_1.15fr]">
+                  <div className="flex flex-col justify-between border-b border-white/[0.08] p-7 sm:p-10 lg:border-b-0 lg:border-r">
+                    <div>
+                      <div className="flex flex-wrap items-center gap-3">
+                        <div className="flex h-12 w-12 items-center justify-center rounded-2xl border border-violet-400/20 bg-violet-400/[0.09] text-violet-300">
+                          <BriefcaseBusiness size={21} />
+                        </div>
+
+                        <span className="rounded-full border border-violet-400/20 bg-violet-400/[0.08] px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[0.18em] text-violet-300">
+                          {item.type}
+                        </span>
                       </div>
 
-                      <span className="rounded-full border border-violet-400/20 bg-violet-400/[0.08] px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[0.18em] text-violet-300">
-                        {item.type}
+                      <div className="mt-12">
+                        <p className="text-xs font-medium uppercase tracking-[0.2em] text-white/35">
+                          Organization
+                        </p>
+
+                        <h3 className="mt-4 text-3xl font-semibold tracking-[-0.045em] sm:text-4xl">
+                          {item.company}
+                        </h3>
+
+                        <p className="mt-3 text-lg text-violet-300">
+                          {item.role}
+                        </p>
+                      </div>
+                    </div>
+
+                    <div className="mt-12 flex items-center gap-3 border-t border-white/[0.08] pt-6 text-sm text-white/45">
+                      <CalendarDays
+                        size={16}
+                        className="shrink-0 text-violet-300"
+                      />
+                      {item.period}
+                    </div>
+                  </div>
+
+                  {/* Role Overview */}
+                  <div className="p-7 sm:p-10">
+                    <div className="mb-8 flex items-center justify-between">
+                      <span className="text-xs font-semibold uppercase tracking-[0.2em] text-white/35">
+                        Professional overview
+                      </span>
+
+                      <span className="text-xs text-white/20">
+                        {String(index + 1).padStart(2, "0")}
                       </span>
                     </div>
 
-                    <div className="mt-12">
-                      <p className="text-xs font-medium uppercase tracking-[0.2em] text-white/35">
-                        Organization
-                      </p>
+                    <p className="max-w-2xl text-base leading-8 text-white/65">
+                      {item.description}
+                    </p>
 
-                      <h3 className="mt-4 text-3xl font-semibold tracking-[-0.045em] sm:text-4xl">
-                        {item.company}
-                      </h3>
+                    <div className="mt-9">
+                      <div className="mb-5 flex items-center gap-3">
+                        <CheckCircle2
+                          size={17}
+                          className="text-violet-300"
+                        />
+                        <h4 className="text-sm font-semibold text-white/85">
+                          Key contributions
+                        </h4>
+                      </div>
 
-                      <p className="mt-3 text-lg text-violet-300">
-                        {item.role}
-                      </p>
+                      <div className="space-y-4">
+                        {item.highlights.map((highlight) => (
+                          <div
+                            key={highlight}
+                            className="flex gap-3"
+                          >
+                            <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-violet-300/70" />
+                            <p className="text-sm leading-7 text-white/50">
+                              {highlight}
+                            </p>
+                          </div>
+                        ))}
+                      </div>
                     </div>
-                  </div>
-
-                  <div className="mt-12 flex items-center gap-3 border-t border-white/[0.08] pt-6 text-sm text-white/45">
-                    <CalendarDays size={16} className="text-violet-300" />
-                    {item.period}
                   </div>
                 </div>
 
-                {/* Responsibilities */}
-                <div className="p-7 sm:p-10">
-                  <div className="mb-8 flex items-center justify-between">
-                    <span className="text-xs font-semibold uppercase tracking-[0.2em] text-white/35">
-                      Role overview
-                    </span>
-                    <span className="text-xs text-white/20">
-                      {String(index + 1).padStart(2, "0")}
-                    </span>
+                {/* Project Overview */}
+                <div className="border-t border-white/[0.08] bg-white/[0.015] p-7 sm:p-10">
+                  <div className="flex items-center gap-3">
+                    <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-white/[0.08] bg-white/[0.04] text-violet-300">
+                      <Layers3 size={18} />
+                    </div>
+
+                    <div>
+                      <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-white/35">
+                        Project context
+                      </p>
+                      <h4 className="mt-1 text-lg font-semibold text-white">
+                        {item.projectTitle}
+                      </h4>
+                    </div>
                   </div>
 
-                  <p className="max-w-2xl text-base leading-8 text-white/65">
-                    {item.description}
+                  <p className="mt-6 max-w-4xl text-sm leading-8 text-white/50">
+                    {item.projectOverview}
                   </p>
 
-                  <div className="mt-10">
-                    <h4 className="mb-6 text-sm font-semibold text-white/85">
-                      Key contributions
+                  {item.projectSlug && (
+                    <Link
+                      href={`/projects/${item.projectSlug}`}
+                      className="mt-6 inline-flex items-center gap-2 text-sm font-medium text-violet-300 transition-colors hover:text-white"
+                    >
+                      Explore project case study
+                      <ArrowUpRight size={16} />
+                    </Link>
+                  )}
+                </div>
+
+                {/* Technical Responsibilities */}
+                <div className="border-t border-white/[0.08] p-7 sm:p-10">
+                  <div className="mb-9">
+                    <div className="mb-3 flex items-center gap-3">
+                      <span className="h-px w-7 bg-violet-400" />
+                      <span className="text-[10px] font-semibold uppercase tracking-[0.22em] text-violet-300">
+                        Technical contributions
+                      </span>
+                    </div>
+
+                    <h4 className="text-2xl font-semibold tracking-[-0.035em] sm:text-3xl">
+                      Areas of responsibility.
                     </h4>
 
-                    <div className="space-y-5">
-                      {item.highlights.map((highlight, highlightIndex) => (
+                    <p className="mt-3 max-w-xl text-sm leading-7 text-white/40">
+                      A closer look at the technical areas and
+                      application features I contributed to during
+                      this internship.
+                    </p>
+                  </div>
+
+                  <div className="grid gap-4 md:grid-cols-2">
+                    {item.responsibilities.map((section, sectionIndex) => {
+                      const Icon =
+                        sectionIcons[sectionIndex % sectionIcons.length];
+
+                      return (
                         <div
-                          key={highlightIndex}
-                          className="flex gap-4"
+                          key={section.title}
+                          className="rounded-2xl border border-white/[0.08] bg-[#0d0d13] p-6 transition-colors duration-300 hover:border-violet-400/20 sm:p-7"
                         >
-                          <CheckCircle2
-                            size={17}
-                            className="mt-1 shrink-0 text-violet-300"
-                          />
-                          <p className="text-sm leading-7 text-white/50">
-                            {highlight}
+                          <div className="flex items-center gap-3">
+                            <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-violet-400/15 bg-violet-400/[0.07] text-violet-300">
+                              <Icon size={18} />
+                            </div>
+
+                            <span className="text-xs font-medium tracking-widest text-white/25">
+                              {String(sectionIndex + 1).padStart(2, "0")}
+                            </span>
+                          </div>
+
+                          <h5 className="mt-7 text-lg font-semibold tracking-tight text-white">
+                            {section.title}
+                          </h5>
+
+                          <p className="mt-3 text-sm leading-7 text-white/45">
+                            {section.description}
                           </p>
+
+                          <div className="mt-6 space-y-4 border-t border-white/[0.07] pt-5">
+                            {section.points.map((point) => (
+                              <div
+                                key={point}
+                                className="flex gap-3"
+                              >
+                                <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-violet-300/70" />
+                                <p className="text-sm leading-7 text-white/50">
+                                  {point}
+                                </p>
+                              </div>
+                            ))}
+                          </div>
                         </div>
-                      ))}
+                      );
+                    })}
+                  </div>
+                </div>
+
+                {/* Technologies */}
+                <div className="border-t border-white/[0.08] bg-white/[0.015] p-7 sm:p-10">
+                  <div className="flex items-center gap-3">
+                    <Code2 size={18} className="text-violet-300" />
+                    <h4 className="text-sm font-semibold text-white/85">
+                      Technologies & tools
+                    </h4>
+                  </div>
+
+                  <div className="mt-6 flex flex-wrap gap-2.5">
+                    {item.technologies.map((technology) => (
+                      <span
+                        key={technology}
+                        className="rounded-full border border-white/[0.09] bg-white/[0.035] px-4 py-2 text-xs font-medium text-white/55 transition-colors hover:border-violet-400/30 hover:text-violet-200"
+                      >
+                        {technology}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+
+                {/* Key Learnings */}
+                <div className="border-t border-white/[0.08] p-7 sm:p-10">
+                  <div className="mb-7 flex items-center gap-3">
+                    <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-violet-400/15 bg-violet-400/[0.07] text-violet-300">
+                      <Lightbulb size={18} />
+                    </div>
+
+                    <div>
+                      <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-white/35">
+                        Professional development
+                      </p>
+                      <h4 className="mt-1 text-lg font-semibold">
+                        Key learnings.
+                      </h4>
                     </div>
                   </div>
 
-                  {item.projectSlug && item.projectTitle && (
-                    <div className="mt-10 border-t border-white/[0.08] pt-7">
-                      <Link
-                        href={`/projects/${item.projectSlug}`}
-                        className="inline-flex items-center gap-2 text-sm font-medium text-violet-300 transition-colors hover:text-white"
+                  <div className="grid gap-4 sm:grid-cols-2">
+                    {item.keyLearnings.map((learning) => (
+                      <div
+                        key={learning}
+                        className="flex gap-3"
                       >
-                        Explore {item.projectTitle}
-                        <ArrowUpRight
+                        <CheckCircle2
                           size={16}
-                          className="transition-transform group-hover:translate-x-1 group-hover:-translate-y-1"
+                          className="mt-1 shrink-0 text-violet-300/70"
                         />
-                      </Link>
-                    </div>
-                  )}
+                        <p className="text-sm leading-7 text-white/50">
+                          {learning}
+                        </p>
+                      </div>
+                    ))}
+                  </div>
                 </div>
               </div>
             </article>
           ))}
-        </div>
-      </section>
-
-      {/* Skills */}
-      <section className="border-y border-white/[0.08] bg-[#0d0d13]">
-        <div className="mx-auto max-w-7xl px-6 py-24 sm:px-10 lg:px-16 lg:py-28">
-          <div className="mb-14 grid gap-8 lg:grid-cols-[1fr_0.7fr] lg:items-end">
-            <div>
-              <div className="mb-4 flex items-center gap-3">
-                <span className="h-px w-8 bg-violet-400" />
-                <span className="text-xs font-semibold uppercase tracking-[0.24em] text-violet-300">
-                  02 / Applied skills
-                </span>
-              </div>
-
-              <h2 className="text-3xl font-semibold tracking-[-0.045em] sm:text-5xl">
-                Tools behind
-                <br />
-                the work.
-              </h2>
-            </div>
-
-            <p className="max-w-md text-sm leading-7 text-white/40">
-              Technologies and concepts connected to my internship work and
-              practical development experience.
-            </p>
-          </div>
-
-          <div className="grid gap-px overflow-hidden rounded-2xl border border-white/[0.08] bg-white/[0.08] sm:grid-cols-2">
-            {appliedSkills.map((skill) => (
-              <div
-                key={skill.number}
-                className="group bg-[#101016] p-7 transition-colors duration-300 hover:bg-[#15141e] sm:p-9"
-              >
-                <div className="flex items-center justify-between">
-                  <span className="text-xs font-medium tracking-widest text-white/25">
-                    {skill.number}
-                  </span>
-                  <Code2
-                    size={18}
-                    className="text-violet-300/60 transition-colors group-hover:text-violet-300"
-                  />
-                </div>
-
-                <h3 className="mt-9 text-xl font-semibold tracking-tight">
-                  {skill.name}
-                </h3>
-
-                <p className="mt-3 max-w-xs text-sm leading-7 text-white/40">
-                  {skill.description}
-                </p>
-              </div>
-            ))}
-          </div>
         </div>
       </section>
 

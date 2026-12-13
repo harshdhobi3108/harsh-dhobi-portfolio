@@ -36,6 +36,12 @@ export const metadata: Metadata = {
 };
 
 export default function ProjectsPage() {
+  const projectCount = projects.length;
+
+  const categoryCount = new Set(
+    projects.map((project) => project.category)
+  ).size;
+
   return (
     <main className="min-h-screen">
       {/* Projects Hero */}
@@ -65,11 +71,13 @@ export default function ProjectsPage() {
               </p>
             </div>
 
+            {/* Project Statistics */}
             <div className="grid grid-cols-2 gap-8 border-t border-white/10 pt-6 lg:min-w-[230px] lg:border-l lg:border-t-0 lg:pl-8 lg:pt-0">
               <div>
                 <p className="text-3xl font-semibold tracking-tight text-white">
-                  {String(projects.length).padStart(2, "0")}
+                  {String(projectCount).padStart(2, "0")}
                 </p>
+
                 <p className="mt-2 text-xs uppercase tracking-widest text-zinc-500">
                   Projects
                 </p>
@@ -77,8 +85,9 @@ export default function ProjectsPage() {
 
               <div>
                 <p className="text-3xl font-semibold tracking-tight text-white">
-                  04
+                  {String(categoryCount).padStart(2, "0")}
                 </p>
+
                 <p className="mt-2 text-xs uppercase tracking-widest text-zinc-500">
                   Areas explored
                 </p>
@@ -92,6 +101,7 @@ export default function ProjectsPage() {
               <p className="text-sm font-medium text-white">
                 Selected Projects
               </p>
+
               <p className="mt-1 text-xs text-zinc-500">
                 A closer look at my development work
               </p>
@@ -122,7 +132,10 @@ export default function ProjectsPage() {
                       {preview ? (
                         <Image
                           src={preview.src}
-                          alt={preview.alt}
+                          alt={
+                            preview.alt ||
+                            `${project.title} project screenshot`
+                          }
                           fill
                           sizes="(max-width: 768px) 100vw, 50vw"
                           className="object-contain p-1 transition-transform duration-500 ease-out group-hover:scale-[1.02]"
@@ -132,6 +145,7 @@ export default function ProjectsPage() {
                           <Layers3
                             size={42}
                             className="text-violet-400/50"
+                            strokeWidth={1.3}
                           />
                         </div>
                       )}
@@ -166,7 +180,7 @@ export default function ProjectsPage() {
 
                       <span className="text-xs text-zinc-600">
                         {String(index + 1).padStart(2, "0")} /{" "}
-                        {String(projects.length).padStart(2, "0")}
+                        {String(projectCount).padStart(2, "0")}
                       </span>
                     </div>
 
@@ -206,15 +220,18 @@ export default function ProjectsPage() {
                         <ArrowUpRight size={16} />
                       </Link>
 
-                      <a
-                        href={project.github}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-2 text-sm text-zinc-500 transition-colors hover:text-white"
-                      >
-                        <Code2 size={15} />
-                        Source code
-                      </a>
+                      {project.github && (
+                        <a
+                          href={project.github}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-2 text-sm text-zinc-500 transition-colors hover:text-white"
+                        >
+                          <Code2 size={15} />
+                          Source code
+                          <ArrowUpRight size={13} />
+                        </a>
+                      )}
 
                       {project.liveDemo && (
                         <a
@@ -250,7 +267,7 @@ export default function ProjectsPage() {
                 href="/contact"
                 className="inline-flex shrink-0 items-center gap-2 text-sm font-medium text-violet-300 transition-colors hover:text-white"
               >
-                Let's connect
+                Let&apos;s connect
                 <ArrowUpRight size={17} />
               </Link>
             </div>
