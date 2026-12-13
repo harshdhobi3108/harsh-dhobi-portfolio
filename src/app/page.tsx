@@ -1,3 +1,4 @@
+
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -10,6 +11,7 @@ import {
   Layers3,
   Monitor,
   Terminal,
+  ChartNoAxesCombined,
   GraduationCap,
   BriefcaseBusiness,
   Download,
@@ -21,6 +23,11 @@ import { projects } from "@/data/projects";
 import { siteConfig } from "@/data/site";
 import { education } from "@/data/education";
 import { experience } from "@/data/experience";
+import {
+  homeSkillGroups,
+  totalSkills,
+  technologyMarks,
+} from "@/data/skills";
 
 export const metadata: Metadata = {
   title: {
@@ -56,72 +63,7 @@ export const metadata: Metadata = {
   },
 };
 
-const skills = [
-  {
-    number: "01",
-    title: "Programming",
-    subtitle: "Languages & problem solving",
-    icon: Code2,
-    technologies: ["C++", "JavaScript", "TypeScript", "Python", "PHP"],
-  },
-  {
-    number: "02",
-    title: "Frontend",
-    subtitle: "Interface development",
-    icon: Monitor,
-    technologies: ["HTML", "CSS", "React", "Next.js", "Tailwind CSS"],
-  },
-  {
-    number: "03",
-    title: "Backend",
-    subtitle: "Application development",
-    icon: Terminal,
-    technologies: ["Node.js", "REST APIs"],
-  },
-  {
-    number: "04",
-    title: "Data",
-    subtitle: "Databases & analytics",
-    icon: Database,
-    technologies: ["MySQL", "MongoDB", "Streamlit"],
-  },
-  {
-    number: "05",
-    title: "Workflow",
-    subtitle: "Tools & platforms",
-    icon: Layers3,
-    technologies: ["Git", "GitHub", "VS Code", "Vercel"],
-  },
-];
-
-const technologyMarks: Record<string, string> = {
-  "C++": "C++",
-  React: "Re",
-  "Next.js": "N",
-  TypeScript: "TS",
-  JavaScript: "JS",
-  HTML: "5",
-  CSS: "3",
-  "Tailwind CSS": "TW",
-  PHP: "PHP",
-  "Node.js": "JS",
-  "REST APIs": "API",
-  MySQL: "SQL",
-  MongoDB: "MDB",
-  Python: "Py",
-  Streamlit: "ST",
-  Git: "Git",
-  GitHub: "GH",
-  "VS Code": "VS",
-  Vercel: "V",
-};
-
 const featuredProjects = projects.filter((project) => project.featured);
-
-const technologyCount = skills.reduce(
-  (total, category) => total + category.technologies.length,
-  0
-);
 
 const certifications = [
   {
@@ -488,6 +430,15 @@ function Work() {
 }
 
 function Toolkit() {
+  const iconMap = {
+    code: Code2,
+    monitor: Monitor,
+    terminal: Terminal,
+    database: Database,
+    layers: Layers3,
+    chart: ChartNoAxesCombined,
+  } as const;
+
   return (
     <section id="toolkit" className="section-spacing scroll-mt-24">
       <div className="portfolio-container">
@@ -527,12 +478,12 @@ function Toolkit() {
           </div>
 
           <div className="grid gap-3 sm:grid-cols-2">
-            {skills.map((skill) => {
-              const Icon = skill.icon;
+            {homeSkillGroups.map((skill) => {
+              const Icon = iconMap[skill.icon];
 
               return (
                 <article
-                  key={skill.number}
+                  key={skill.id}
                   className="group relative overflow-hidden border border-white/[0.09] bg-[#101014] p-5 transition-all duration-300 hover:-translate-y-1 hover:border-violet-300/35 hover:bg-[#15121b] sm:p-6"
                 >
                   <div className="pointer-events-none absolute -right-10 -top-10 h-32 w-32 rounded-full bg-violet-400/[0.04] blur-2xl transition-colors duration-500 group-hover:bg-violet-400/[0.10]" />
@@ -565,7 +516,8 @@ function Toolkit() {
                           className="flex min-h-[48px] items-center gap-2.5 border border-white/[0.07] bg-white/[0.02] px-2.5 py-2 transition-all duration-300 hover:border-violet-300/30 hover:bg-violet-300/[0.06]"
                         >
                           <span className="flex h-7 w-7 shrink-0 items-center justify-center border border-violet-300/15 bg-violet-300/[0.06] font-mono text-[9px] font-semibold text-violet-200">
-                            {technologyMarks[technology] ?? technology.slice(0, 2)}
+                            {technologyMarks[technology] ??
+                              technology.slice(0, 2)}
                           </span>
 
                           <span className="text-[10px] leading-tight text-zinc-400">
@@ -587,7 +539,7 @@ function Toolkit() {
           </p>
 
           <span className="font-mono text-[10px] text-zinc-600">
-            {technologyCount} TECHNOLOGIES
+            {totalSkills} TECHNOLOGIES
           </span>
         </div>
       </div>
@@ -711,7 +663,6 @@ function Certifications() {
       className="section-spacing scroll-mt-24 border-y border-white/[0.08] bg-[#09090d]"
     >
       <div className="portfolio-container">
-        {/* Section heading */}
         <div className="flex flex-col justify-between gap-8 md:flex-row md:items-end">
           <div>
             <Eyebrow number="05">Credentials & learning</Eyebrow>
@@ -741,7 +692,6 @@ function Certifications() {
           </div>
         </div>
 
-        {/* Certificate cards */}
         <div className="mt-16 grid gap-5 lg:grid-cols-2">
           {certifications.map((certificate) => (
             <article
@@ -751,7 +701,6 @@ function Certifications() {
               <div className="pointer-events-none absolute right-0 top-0 h-56 w-56 rounded-full bg-violet-500/[0.055] blur-[85px] transition-all duration-500 group-hover:bg-violet-500/[0.11]" />
 
               <div className="relative flex flex-1 flex-col p-6 sm:p-8">
-                {/* Issuer identity */}
                 <div className="flex items-start justify-between gap-4">
                   <div className="flex min-w-0 items-center gap-4">
                     <div className="flex h-14 w-14 shrink-0 items-center justify-center border border-violet-300/25 bg-violet-300/[0.07] font-mono text-sm font-semibold tracking-wider text-violet-200">
@@ -778,7 +727,6 @@ function Certifications() {
 
                 <div className="my-8 h-px bg-white/[0.08]" />
 
-                {/* Certificate details */}
                 <div className="flex flex-1 flex-col">
                   <div className="flex items-center gap-2">
                     <span className="h-1.5 w-1.5 rounded-full bg-violet-300" />
@@ -802,7 +750,6 @@ function Certifications() {
                     </div>
                   </div>
 
-                  {/* Skills */}
                   <div className="mt-7">
                     <p className="mb-3 text-[9px] font-medium uppercase tracking-[0.16em] text-zinc-600">
                       Areas covered
@@ -821,7 +768,6 @@ function Certifications() {
                   </div>
                 </div>
 
-                {/* Credential reference */}
                 <div className="mt-9 border-t border-white/[0.08] pt-5">
                   <div className="flex flex-wrap items-center justify-between gap-3">
                     <div className="min-w-0">
@@ -839,7 +785,6 @@ function Certifications() {
                     </div>
                   </div>
 
-                  {/* Verification action */}
                   <a
                     href={certificate.verificationUrl}
                     target="_blank"
@@ -863,7 +808,6 @@ function Certifications() {
           ))}
         </div>
 
-        {/* Supporting note */}
         <div className="mt-8 flex flex-col gap-3 border-t border-white/[0.08] pt-6 sm:flex-row sm:items-center sm:justify-between">
           <p className="max-w-2xl text-[10px] leading-6 text-zinc-600">
             These are online non-credit course certificates. Credential

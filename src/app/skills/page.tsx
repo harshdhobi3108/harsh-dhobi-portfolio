@@ -1,18 +1,23 @@
+
 import type { Metadata } from "next";
 import Link from "next/link";
 import {
   ArrowLeft,
   ArrowUpRight,
-  Braces,
   Code2,
   Database,
   Layers3,
+  Monitor,
   Terminal,
-  Workflow,
+  ChartNoAxesCombined,
   Sparkles,
 } from "lucide-react";
 
-import { skillCategories } from "@/data/skills";
+import {
+  skillCategories,
+  totalSkills,
+  type SkillIcon,
+} from "@/data/skills";
 import { siteConfig } from "@/data/site";
 
 export const metadata: Metadata = {
@@ -37,21 +42,16 @@ export const metadata: Metadata = {
   },
 };
 
-const categoryIcons = [
-  Terminal,
-  Braces,
-  Code2,
-  Database,
-  Layers3,
-  Workflow,
-];
+const categoryIcons = {
+  code: Code2,
+  monitor: Monitor,
+  terminal: Terminal,
+  database: Database,
+  layers: Layers3,
+  chart: ChartNoAxesCombined,
+} satisfies Record<SkillIcon, React.ElementType>;
 
 export default function SkillsPage() {
-  const totalSkills = skillCategories.reduce(
-    (total, category) => total + category.skills.length,
-    0
-  );
-
   return (
     <main className="min-h-screen bg-[#09090d] text-white">
       {/* Hero */}
@@ -147,11 +147,11 @@ export default function SkillsPage() {
 
         <div className="space-y-5">
           {skillCategories.map((category, index) => {
-            const Icon = categoryIcons[index] ?? Code2;
+            const Icon = categoryIcons[category.icon];
 
             return (
               <article
-                key={category.title}
+                key={category.id}
                 className="group relative overflow-hidden rounded-3xl border border-white/[0.08] bg-[#101016] p-7 transition-colors duration-300 hover:border-violet-400/30 sm:p-9 lg:p-10"
               >
                 <div className="pointer-events-none absolute -right-20 -top-24 h-64 w-64 rounded-full bg-violet-500/[0.05] blur-[90px] transition-colors duration-500 group-hover:bg-violet-500/[0.10]" />
