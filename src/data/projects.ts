@@ -227,10 +227,7 @@ export const projects: Project[] = [
         },
       ],
     },
-
-    // HotelLux: 4 original hotel screenshots + 6 restaurant screenshots
     screenshots: [
-      // Original Hotel Management Screenshots (01–04)
       {
         src: "/images/projects/hotellux/01-homepage.png",
         alt: "HotelLux hotel homepage showing the customer-facing hotel website",
@@ -251,8 +248,6 @@ export const projects: Project[] = [
         alt: "HotelLux administrative dashboard for hotel management",
         caption: "04 — Admin Dashboard",
       },
-
-      // Restaurant QR Ordering Screenshots (05–10)
       {
         src: "/images/projects/hotellux/05-restaurant-qr.png",
         alt: "HotelLux restaurant table QR code for accessing digital food ordering",
@@ -507,18 +502,23 @@ export const projects: Project[] = [
   {
     slug: "ecosage",
     title: "EcoSage",
-    category: "AI-Powered Sustainable E-commerce",
+    category: "Full-Stack Sustainable E-commerce Platform",
     description:
-      "An AI-powered sustainable e-commerce platform that combines product discovery, eco-friendly lifestyle tracking, location-based features, and personalized environmental assistance.",
+      "A full-stack sustainable e-commerce platform featuring product discovery, secure authentication, Razorpay payments, customer order management, and downloadable PDF invoices.",
     overview:
-      "EcoSage is a full-stack sustainable e-commerce web application developed during a web development internship at Tech Micra. The platform combines a shopping-oriented experience with sustainability-focused features, including product cards, an AI assistant, an eco calendar, location integration, and automated email reminders. Built with Next.js, React, and MongoDB, EcoSage explores how modern web technologies can make environmentally conscious digital experiences more accessible.",
+      "EcoSage is a full-stack sustainable e-commerce platform developed during a web development internship at Tech Micra. It combines a modern shopping experience with customer authentication, product browsing, cart and checkout workflows, Razorpay payment integration, order tracking, and downloadable PDF invoices. Customers can manage their orders through a dedicated account area, review payment and delivery details, and download invoices for eligible paid orders. The platform also includes sustainability-focused features such as an Eco Calendar, location-based functionality, and environmental reminders.",
     technologies: [
       "Next.js",
       "React",
       "TypeScript",
+      "Node.js",
+      "Express.js",
       "MongoDB",
+      "Mongoose",
       "Tailwind CSS",
       "Clerk",
+      "Razorpay",
+      "PDFKit",
       "Geoapify API",
       "OpenStreetMap",
       "Nodemailer",
@@ -531,183 +531,254 @@ export const projects: Project[] = [
     caseStudy: {
       role: "Full-Stack Web Developer",
       problem:
-        "Online shopping platforms primarily focus on product discovery and convenience, while environmental awareness is often treated separately. Users may find it difficult to organize sustainable shopping activities, track product-related dates, access relevant environmental information, and receive timely reminders in one place.",
+        "Building a reliable e-commerce experience involves more than displaying products. Customers need a connected journey covering product discovery, cart management, secure checkout, payment confirmation, order history, delivery information, and access to purchase documents. These workflows must work together while maintaining authenticated access to customer-specific information.",
       objective:
-        "Develop a sustainability-focused e-commerce web application that brings product discovery, user-specific eco activities, AI-powered assistance, location-based functionality, and environmental reminders together in a unified digital experience.",
+        "Develop a sustainability-focused e-commerce platform that combines convenient online shopping with secure customer accounts, payment processing, order management, and professional invoice generation, while retaining sustainability-focused functionality.",
       solution:
-        "Developed EcoSage as a full-stack web application using Next.js, React, and MongoDB. The platform combines a product browsing experience with user authentication, an eco calendar, an AI assistant, interactive maps, and an email reminder system. The application is designed to make sustainability-related activities easier to access and manage through a modern, responsive interface.",
+        "Developed EcoSage using Next.js, React, TypeScript, Node.js, Express.js, and MongoDB. Clerk handles customer authentication, while Razorpay supports online payments. The customer account area provides searchable and filterable order history, pagination, detailed order information, and PDF invoice downloads. The backend manages order data, payment references, invoice metadata, and authenticated invoice access. Sustainability-oriented features complement the core shopping experience.",
       features: [
         {
-          title: "Sustainable Product Cards",
+          title: "Sustainable Product Discovery",
           description:
-            "A shopping-oriented product display experience designed to present sustainable products through structured product cards.",
+            "A shopping experience designed to help customers browse and explore products through a clean, responsive storefront.",
           points: [
-            "Product cards for displaying sustainable products.",
-            "Organized product information in a visual browsing layout.",
-            "Product-focused interface for exploring eco-conscious options.",
-            "Reusable frontend components for consistent product presentation.",
+            "Product browsing and discovery.",
+            "Structured product cards and product information.",
+            "Product-focused shopping interface.",
+            "Responsive layouts for different screen sizes.",
           ],
         },
         {
-          title: "AI-Powered Eco Assistant",
+          title: "Shopping Cart and Checkout",
           description:
-            "An AI-oriented assistant experience designed to help users interact with the platform and access sustainability-related assistance.",
+            "A connected shopping workflow that allows customers to manage selected products and proceed through checkout.",
           points: [
-            "AI assistant integrated into the application experience.",
-            "Interactive user assistance interface.",
-            "Sustainability-focused digital assistance concept.",
+            "Add products to the shopping cart.",
+            "Manage selected products and quantities.",
+            "Review cart items before checkout.",
+            "Checkout workflow with order information.",
+            "Integration with the customer purchasing journey.",
           ],
         },
         {
-          title: "Eco Calendar",
+          title: "Online Payment Integration",
           description:
-            "A calendar-based feature that helps users organize eco-related activities and keep track of important dates.",
+            "Razorpay integration supports the online payment workflow and connects payment information with customer orders.",
           points: [
-            "Track purchase-related activities.",
-            "Keep track of product expiry dates.",
-            "Organize important dates through a calendar interface.",
-            "Support better management of sustainability-related activities.",
+            "Razorpay payment gateway integration.",
+            "Payment order and transaction references.",
+            "Payment status associated with customer orders.",
+            "Order and payment information available in the customer account.",
           ],
         },
         {
-          title: "Location-Based Features and Interactive Maps",
+          title: "Customer Order Management",
           description:
-            "Location integration and map functionality provide a geographic component to the platform.",
+            "A dedicated customer order area provides access to previous purchases and order-related information.",
           points: [
-            "Geoapify API integration for location-related functionality.",
-            "Interactive map powered by OpenStreetMap.",
-            "Location-aware application experience.",
-            "Map-based visual interaction.",
+            "Authenticated customer order history.",
+            "Order search using order identifiers.",
+            "Order status and payment status filters.",
+            "Paginated order listing.",
+            "Individual order details.",
+            "Delivery address and purchased product information.",
+            "Order totals and payment breakdown.",
           ],
         },
         {
-          title: "EcoDay Email Reminders",
+          title: "Digital Invoice Generation",
           description:
-            "An email reminder system designed to keep users informed about relevant dates and activities.",
+            "Customers can access professional PDF invoices for eligible paid orders directly from their order history.",
           points: [
-            "Automated email reminder functionality.",
-            "Nodemailer integration for email delivery.",
-            "Reminder-oriented user experience.",
-            "Helps users stay aware of important eco-calendar dates.",
+            "Persistent invoice numbers and issue dates.",
+            "Automatic invoice metadata creation for eligible paid orders.",
+            "PDF invoice generation using PDFKit.",
+            "Order-specific invoice download endpoint.",
+            "Invoice details including seller, customer, order, payment, and purchased items.",
+            "Subtotal, shipping, discount, and total paid breakdown.",
+            "Authenticated access with order ownership verification.",
           ],
         },
         {
-          title: "Authentication and User Profiles",
+          title: "Authentication and Customer Security",
           description:
-            "User authentication and protected profile functionality provide a personalized application experience.",
+            "Clerk authentication connects customer identity with protected shopping and account workflows.",
           points: [
-            "Clerk-based user authentication.",
-            "Protected user-specific pages.",
-            "Authorized user profile experience.",
-            "Session-based authentication management.",
+            "Clerk-based customer authentication.",
+            "Authenticated API requests using user tokens.",
+            "Protected customer account functionality.",
+            "Customer-specific order access.",
+            "Backend verification of invoice ownership.",
+          ],
+        },
+        {
+          title: "Sustainability Features",
+          description:
+            "Additional features extend the shopping experience with tools focused on environmentally conscious activities.",
+          points: [
+            "Eco Calendar for organizing important dates.",
+            "Product-related expiry and activity tracking.",
+            "Location-related functionality using Geoapify.",
+            "Interactive maps powered by OpenStreetMap.",
+            "Email reminders using Nodemailer.",
+          ],
+        },
+        {
+          title: "AI-Powered Assistance",
+          description:
+            "An additional assistant experience provides sustainability-oriented assistance within the platform.",
+          points: [
+            "AI assistant interface.",
+            "Interactive user assistance experience.",
+            "Sustainability-focused assistance functionality.",
           ],
         },
       ],
       technicalHighlights: [
         {
-          title: "Next.js and React Application Architecture",
+          title: "Full-Stack Application Architecture",
           description:
-            "Built the application using the Next.js framework and React component-based development approach.",
+            "The application separates the customer-facing frontend from backend APIs and persistent data management.",
           points: [
-            "Next.js application framework.",
-            "Reusable React components.",
-            "Structured frontend application development.",
-            "Responsive interface using Tailwind CSS.",
+            "Next.js, React, and TypeScript frontend.",
+            "Node.js and Express.js backend.",
+            "MongoDB database with Mongoose.",
+            "API-based communication between frontend and backend.",
+            "Environment-based application configuration.",
           ],
         },
         {
-          title: "MongoDB Database Integration",
+          title: "Authentication and Authorization",
           description:
-            "Integrated MongoDB as the database layer to support the application's data-driven functionality.",
-          points: [
-            "MongoDB-backed application architecture.",
-            "Database integration for application data.",
-            "Backend data management.",
-            "Connection between frontend functionality and persistent data.",
-          ],
-        },
-        {
-          title: "Authentication and Route Protection",
-          description:
-            "Used Clerk to manage user authentication and access to protected application areas.",
+            "Clerk provides customer identity and authentication, while backend authorization checks protect customer-specific resources.",
           points: [
             "Clerk authentication integration.",
-            "User session management.",
-            "Protected application routes.",
-            "Authorized user profile access.",
+            "Bearer-token-based authenticated API requests.",
+            "Backend authentication middleware.",
+            "Order ownership verification.",
+            "Protected invoice download functionality.",
           ],
         },
         {
-          title: "Location and Map Integration",
+          title: "Payment and Order Management",
           description:
-            "Integrated external location services and map technology to introduce geographic functionality.",
+            "The backend connects payment information with persistent order records and customer-facing order workflows.",
           points: [
-            "Geoapify API integration.",
-            "OpenStreetMap integration.",
-            "Location-related application functionality.",
-            "Interactive map experience.",
+            "Razorpay payment integration.",
+            "Order and payment reference management.",
+            "Stored order and payment status.",
+            "Customer-specific order retrieval.",
+            "Search, filters, and paginated order history.",
+            "Detailed order information retrieval.",
           ],
         },
         {
-          title: "Email Reminder Architecture",
+          title: "Invoice Lifecycle and PDF Generation",
           description:
-            "Integrated an email delivery workflow to support the EcoDay reminder functionality.",
+            "The invoice workflow maintains persistent invoice metadata and generates downloadable documents from stored order information.",
           points: [
-            "Nodemailer integration.",
-            "Email-based reminder functionality.",
-            "Calendar-related reminder experience.",
+            "Invoice number and issue date stored with order records.",
+            "Automatic issuance of missing invoice metadata for eligible paid orders.",
+            "Year-based invoice numbering with a generated unique suffix.",
+            "PDFKit-based PDF generation.",
+            "Clerk-authenticated invoice requests.",
+            "MongoDB order ownership validation.",
+            "Paid-order eligibility checks.",
+            "Invoice downloads reuse stored invoice metadata rather than issuing new numbers.",
           ],
         },
         {
-          title: "Deployment and Web Application Delivery",
+          title: "Database and Backend Integration",
           description:
-            "Prepared and deployed the application as a publicly accessible web experience.",
+            "MongoDB and Mongoose support persistent application records and backend data workflows.",
           points: [
-            "Vercel deployment.",
-            "Production web application environment.",
-            "Responsive browser-based interface.",
+            "MongoDB database integration.",
+            "Mongoose-based data modelling.",
+            "Persistent customer order records.",
+            "Stored payment and invoice metadata.",
+            "Backend API integration with the frontend.",
+          ],
+        },
+        {
+          title: "External Service Integrations",
+          description:
+            "The platform integrates external services for payments, authentication, maps, location functionality, and email delivery.",
+          points: [
+            "Clerk for authentication.",
+            "Razorpay for online payments.",
+            "Geoapify for location-related functionality.",
+            "OpenStreetMap for interactive maps.",
+            "Nodemailer for email delivery.",
           ],
         },
       ],
       challenges: [
         {
-          title: "Combining E-commerce with Sustainability",
+          title: "Connecting the Complete E-commerce Journey",
           description:
-            "Creating a product-focused experience while keeping environmental awareness central to the application's purpose required a balance between familiar shopping patterns and sustainability-oriented functionality.",
+            "A shopping application needs to maintain consistency between product selection, cart contents, checkout, payment, and order creation.",
           points: [
-            "Designing a sustainable shopping-oriented application.",
-            "Organizing product information into clear product cards.",
-            "Connecting product discovery with the broader sustainability concept.",
+            "Organizing the customer shopping journey.",
+            "Connecting cart and checkout workflows.",
+            "Integrating Razorpay into the purchasing process.",
+            "Associating payment information with order records.",
           ],
         },
         {
-          title: "Managing Multiple Application Features",
+          title: "Building Secure Customer Order Access",
           description:
-            "The application combines product browsing, authentication, calendar functionality, maps, AI assistance, and email reminders. Bringing these independent features into one consistent experience required structured application development.",
+            "Customer order information must remain accessible only to the authenticated customer who owns the order.",
           points: [
-            "Organizing different application modules.",
-            "Maintaining consistency across user-facing features.",
-            "Integrating multiple technologies into one application.",
+            "Integrating Clerk authentication with backend APIs.",
+            "Passing authenticated user tokens from the frontend.",
+            "Verifying customer identity on protected endpoints.",
+            "Restricting order details to their authorized owner.",
           ],
         },
         {
-          title: "Integrating External Services",
+          title: "Implementing Reliable Invoice Management",
           description:
-            "The application depends on external services for authentication, location functionality, mapping, and email delivery. Integrating these services required coordinating different APIs and application workflows.",
+            "Invoice generation requires persistent identification and consistent document information. Generating a new invoice number on every download would make invoice records unreliable.",
           points: [
-            "Integrating Clerk authentication.",
-            "Working with Geoapify and OpenStreetMap.",
-            "Configuring email functionality with Nodemailer.",
+            "Storing invoice numbers and issue dates with order records.",
+            "Automatically issuing missing invoice metadata for eligible paid orders.",
+            "Keeping invoice numbering consistent across downloads.",
+            "Restricting invoice generation to eligible paid orders.",
+            "Verifying order ownership before providing PDF documents.",
+            "Generating structured PDF invoices using PDFKit.",
           ],
         },
         {
-          title: "Database-Driven Application Functionality",
+          title: "Managing Order History at Scale",
           description:
-            "Building a full-stack application requires reliable communication between the frontend and database. Maintaining consistent data availability is important for features that depend on stored application records.",
+            "Customer order history becomes difficult to navigate when multiple purchases and different order or payment states are involved.",
           points: [
-            "Connecting application functionality with MongoDB.",
-            "Managing database-dependent application data.",
-            "Understanding the importance of production database configuration and availability.",
+            "Implementing paginated order retrieval.",
+            "Adding order identifier search.",
+            "Providing order status and payment status filters.",
+            "Creating a dedicated order details experience.",
+          ],
+        },
+        {
+          title: "Integrating Multiple External Services",
+          description:
+            "The platform combines multiple third-party services, each with its own authentication, configuration, and integration requirements.",
+          points: [
+            "Integrating Clerk and Razorpay.",
+            "Connecting location and map services.",
+            "Configuring Nodemailer for email delivery.",
+            "Managing service configuration through environment variables.",
+          ],
+        },
+        {
+          title: "Balancing Shopping with Sustainability",
+          description:
+            "The application needed to retain its sustainability-focused identity while expanding into a more complete e-commerce experience.",
+          points: [
+            "Maintaining sustainability-oriented product presentation.",
+            "Organizing shopping and eco-related modules.",
+            "Keeping the customer experience consistent.",
+            "Integrating supporting features into the wider platform.",
           ],
         },
       ],
@@ -715,23 +786,43 @@ export const projects: Project[] = [
     screenshots: [
       {
         src: "/images/projects/ecosage/01-homepage.png",
-        alt: "EcoSage homepage",
-        caption: "Sustainable e-commerce platform",
+        alt: "EcoSage sustainable e-commerce homepage",
+        caption: "01 — Sustainable E-commerce Homepage",
       },
       {
-        src: "/images/projects/ecosage/02-dashboard.png",
-        alt: "EcoSage dashboard",
-        caption: "Personalized EcoSage dashboard",
+        src: "/images/projects/ecosage/02-shop.png",
+        alt: "EcoSage shop page displaying sustainable products",
+        caption: "02 — Product Discovery and Shopping",
       },
       {
-        src: "/images/projects/ecosage/03-feature.png",
-        alt: "EcoSage feature interface",
-        caption: "Platform features and functionality",
+        src: "/images/projects/ecosage/03-product-details.png",
+        alt: "EcoSage product details and shopping interface",
+        caption: "03 — Product Details",
       },
       {
-        src: "/images/projects/ecosage/04-results.png",
-        alt: "EcoSage application interface",
-        caption: "EcoSage application experience",
+        src: "/images/projects/ecosage/04-cart-checkout.png",
+        alt: "EcoSage shopping cart and checkout experience",
+        caption: "04 — Shopping Cart and Checkout",
+      },
+      {
+        src: "/images/projects/ecosage/05-orders.png",
+        alt: "EcoSage customer order history with search and filters",
+        caption: "05 — Customer Order Management",
+      },
+      {
+        src: "/images/projects/ecosage/06-order-details.png",
+        alt: "EcoSage customer order details showing purchased products and payment information",
+        caption: "06 — Order Details and Payment Information",
+      },
+      {
+        src: "/images/projects/ecosage/07-invoice.png",
+        alt: "EcoSage downloadable PDF invoice showing order and payment details",
+        caption: "07 — Professional PDF Invoice",
+      },
+      {
+        src: "/images/projects/ecosage/08-ai-assistant.png",
+        alt: "EcoSage AI assistant interface providing sustainability-focused assistance",
+        caption: "08 — AI-Powered Eco Assistant",
       },
     ],
   },
