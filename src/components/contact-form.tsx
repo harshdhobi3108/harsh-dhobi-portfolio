@@ -58,6 +58,7 @@ const fields: {
   placeholder: string;
   autoComplete: string;
   maxLength: number;
+  type: "text" | "email";
 }[] = [
   {
     name: "name",
@@ -65,6 +66,7 @@ const fields: {
     placeholder: "Enter your name",
     autoComplete: "name",
     maxLength: 80,
+    type: "text",
   },
   {
     name: "email",
@@ -72,6 +74,7 @@ const fields: {
     placeholder: "you@example.com",
     autoComplete: "email",
     maxLength: 254,
+    type: "email",
   },
   {
     name: "subject",
@@ -79,6 +82,7 @@ const fields: {
     placeholder: "What would you like to discuss?",
     autoComplete: "off",
     maxLength: 120,
+    type: "text",
   },
 ];
 
@@ -188,27 +192,41 @@ export default function ContactForm() {
     }
   }
 
+  const inputClass = (field: FormField) =>
+    `w-full rounded-xl border bg-white/[0.025] px-4 py-4 text-sm text-white outline-none transition-all duration-300 placeholder:text-white/20 hover:border-white/[0.18] focus:border-violet-400/60 focus:bg-violet-400/[0.025] focus:ring-4 focus:ring-violet-400/[0.07] disabled:cursor-not-allowed disabled:opacity-50 ${
+      errors[field]
+        ? "border-red-400/50 focus:border-red-400/70 focus:ring-red-400/[0.07]"
+        : "border-white/[0.09]"
+    }`;
+
   return (
     <form
       onSubmit={handleSubmit}
       noValidate
       aria-busy={isSubmitting}
-      className="space-y-6"
+      className="space-y-7"
     >
       {/* Text Fields */}
-      {fields.map((field) => (
+      {fields.map((field, index) => (
         <div key={field.name}>
-          <label
-            htmlFor={field.name}
-            className="mb-2 block text-sm font-medium text-zinc-300"
-          >
-            {field.label}
-          </label>
+          <div className="mb-3 flex items-center justify-between gap-3">
+            <label
+              htmlFor={field.name}
+              className="text-[13px] font-medium text-white/75"
+            >
+              {field.label}
+              <span className="ml-1 text-violet-300">*</span>
+            </label>
+
+            <span className="text-[10px] font-medium uppercase tracking-[0.16em] text-white/20">
+              0{index + 1}
+            </span>
+          </div>
 
           <input
             id={field.name}
             name={field.name}
-            type={field.name === "email" ? "email" : "text"}
+            type={field.type}
             autoComplete={field.autoComplete}
             required
             maxLength={field.maxLength}
@@ -224,18 +242,15 @@ export default function ContactForm() {
                 ? `${field.name}-error`
                 : undefined
             }
-            className={`w-full rounded-lg border bg-white/[0.03] px-4 py-3.5 text-sm text-white outline-none transition-colors placeholder:text-zinc-600 focus:border-violet-400/60 focus:ring-2 focus:ring-violet-400/10 disabled:cursor-not-allowed disabled:opacity-60 ${
-              errors[field.name]
-                ? "border-red-400/60"
-                : "border-white/10"
-            }`}
+            className={inputClass(field.name)}
           />
 
           {errors[field.name] && (
             <p
               id={`${field.name}-error`}
-              className="mt-2 text-xs text-red-400"
+              className="mt-2 flex items-center gap-2 text-xs text-red-400"
             >
+              <AlertCircle size={13} />
               {errors[field.name]}
             </p>
           )}
@@ -244,16 +259,17 @@ export default function ContactForm() {
 
       {/* Message */}
       <div>
-        <div className="mb-2 flex items-center justify-between gap-3">
+        <div className="mb-3 flex items-center justify-between gap-3">
           <label
             htmlFor="message"
-            className="block text-sm font-medium text-zinc-300"
+            className="text-[13px] font-medium text-white/75"
           >
             Your message
+            <span className="ml-1 text-violet-300">*</span>
           </label>
 
-          <span className="text-xs tabular-nums text-zinc-500">
-            {form.message.length}/5000
+          <span className="text-[10px] font-medium uppercase tracking-[0.16em] text-white/25">
+            04
           </span>
         </div>
 
@@ -271,47 +287,67 @@ export default function ContactForm() {
           placeholder="Tell me a little about your project, opportunity, or idea..."
           aria-invalid={Boolean(errors.message)}
           aria-describedby={
-            errors.message ? "message-error" : undefined
-          }
-          className={`w-full resize-y rounded-lg border bg-white/[0.03] px-4 py-3.5 text-sm leading-7 text-white outline-none transition-colors placeholder:text-zinc-600 focus:border-violet-400/60 focus:ring-2 focus:ring-violet-400/10 disabled:cursor-not-allowed disabled:opacity-60 ${
             errors.message
-              ? "border-red-400/60"
-              : "border-white/10"
-          }`}
+              ? "message-error message-count"
+              : "message-count"
+          }
+          className={`${inputClass("message")} min-h-40 resize-y leading-7`}
         />
 
-        {errors.message && (
-          <p
-            id="message-error"
-            className="mt-2 text-xs text-red-400"
+        <div className="mt-2 flex items-start justify-between gap-3">
+          {errors.message ? (
+            <p
+              id="message-error"
+              className="flex items-center gap-2 text-xs text-red-400"
+            >
+              <AlertCircle size={13} />
+              {errors.message}
+            </p>
+          ) : (
+            <span className="text-xs text-white/25">
+              Minimum 10 characters
+            </span>
+          )}
+
+          <span
+            id="message-count"
+            className="shrink-0 text-xs tabular-nums text-white/25"
           >
-            {errors.message}
-          </p>
-        )}
+            {form.message.length.toLocaleString("en-US")}/5,000
+          </span>
+        </div>
       </div>
 
       {/* Submit */}
-      <button
-        type="submit"
-        disabled={isSubmitting}
-        className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-white px-6 py-4 text-sm font-semibold text-black transition-colors hover:bg-zinc-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-400 focus-visible:ring-offset-4 focus-visible:ring-offset-[#101016] disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
-      >
-        {isSubmitting ? (
-          <>
-            <span
-              className="h-4 w-4 animate-spin rounded-full border-2 border-black/30 border-t-black motion-reduce:animate-none"
-              aria-hidden="true"
-            />
-            Sending...
-          </>
-        ) : (
-          <>
-            <Send size={16} />
-            Send message
-            <ArrowUpRight size={16} />
-          </>
-        )}
-      </button>
+      <div className="pt-1">
+        <button
+          type="submit"
+          disabled={isSubmitting}
+          className="group relative inline-flex w-full items-center justify-center gap-3 overflow-hidden rounded-xl bg-white px-6 py-4 text-sm font-semibold text-[#09090d] transition-all duration-300 hover:bg-violet-200 hover:shadow-[0_8px_35px_rgba(139,92,246,0.16)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-400 focus-visible:ring-offset-4 focus-visible:ring-offset-[#101014] disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto sm:min-w-48"
+        >
+          {isSubmitting ? (
+            <>
+              <span
+                className="h-4 w-4 animate-spin rounded-full border-2 border-black/25 border-t-black motion-reduce:animate-none"
+                aria-hidden="true"
+              />
+              Sending...
+            </>
+          ) : (
+            <>
+              <Send
+                size={15}
+                className="transition-transform duration-300 group-hover:translate-x-0.5"
+              />
+              Send message
+              <ArrowUpRight
+                size={16}
+                className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+              />
+            </>
+          )}
+        </button>
+      </div>
 
       {/* Submission Status */}
       {status && (
@@ -321,7 +357,7 @@ export default function ContactForm() {
           className={`flex items-start gap-3 rounded-xl border p-4 text-sm leading-6 ${
             statusType === "error"
               ? "border-red-400/20 bg-red-400/[0.06] text-red-300"
-              : "border-emerald-400/20 bg-emerald-400/[0.06] text-emerald-300"
+              : "border-violet-400/20 bg-violet-400/[0.06] text-violet-200"
           }`}
         >
           {statusType === "success" ? (
@@ -341,10 +377,14 @@ export default function ContactForm() {
       )}
 
       {/* Privacy Note */}
-      <p className="text-xs leading-6 text-zinc-500">
-        Your message is sent securely. Your contact details are used
-        to respond to your enquiry.
-      </p>
+      <div className="flex items-start gap-3 border-t border-white/[0.07] pt-5">
+        <div className="mt-0.5 h-1.5 w-1.5 shrink-0 rounded-full bg-violet-400/70" />
+
+        <p className="text-xs leading-6 text-white/30">
+          Your message is sent securely. Your contact details are
+          used only to respond to your enquiry.
+        </p>
+      </div>
     </form>
   );
 }

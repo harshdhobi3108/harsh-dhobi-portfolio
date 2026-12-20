@@ -13,6 +13,11 @@ import {
 
 import { siteConfig } from "@/data/site";
 import ContactForm from "@/components/contact-form";
+import {
+  Reveal,
+  StaggerChildren,
+  StaggerItem,
+} from "@/components/reveal";
 
 export const metadata: Metadata = {
   title: "Contact",
@@ -69,99 +74,151 @@ const socialLinks = [
 
 export default function ContactPage() {
   return (
-    <main className="min-h-screen bg-[#09090d] text-white">
+    <main className="min-h-screen overflow-hidden bg-[#09090d] text-white">
       {/* Hero */}
-      <section className="relative overflow-hidden border-b border-white/[0.08]">
+      <section className="relative isolate overflow-hidden border-b border-white/[0.08]">
         <div className="pointer-events-none absolute -right-40 -top-40 h-[520px] w-[520px] rounded-full bg-violet-600/[0.12] blur-[140px]" />
 
         <div className="pointer-events-none absolute -bottom-48 left-[-100px] h-[420px] w-[420px] rounded-full bg-indigo-500/[0.08] blur-[130px]" />
 
-        <div className="relative mx-auto max-w-7xl px-6 pb-20 pt-24 sm:px-10 sm:pb-28 sm:pt-32 lg:px-16">
-          <Link
-            href="/"
-            className="mb-16 inline-flex items-center gap-2 text-sm text-white/45 transition-colors hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-400 focus-visible:ring-offset-4 focus-visible:ring-offset-[#09090d]"
-          >
-            <ArrowLeft size={15} />
-            Back to home
-          </Link>
+        <div className="relative mx-auto max-w-7xl px-6 pb-24 pt-24 sm:px-10 sm:pb-32 sm:pt-32 lg:px-16">
+          <Reveal>
+            <Link
+              href="/"
+              className="mb-16 inline-flex items-center gap-2 text-sm text-white/40 transition-colors duration-300 hover:text-violet-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-400 focus-visible:ring-offset-4 focus-visible:ring-offset-[#09090d]"
+            >
+              <ArrowLeft size={15} />
+              Back to home
+            </Link>
+          </Reveal>
 
-          <div className="grid gap-14 lg:grid-cols-[1.2fr_0.8fr] lg:items-end">
+          <div className="grid gap-16 lg:grid-cols-[1.2fr_0.8fr] lg:items-end">
             <div>
-              <div className="mb-7 flex items-center gap-3">
-                <span className="h-px w-9 bg-violet-400" />
+              <Reveal delay={0.08}>
+                <div className="mb-8 flex items-center gap-3">
+                  <span className="h-px w-9 bg-violet-400" />
 
-                <span className="text-xs font-semibold uppercase tracking-[0.28em] text-violet-300">
-                  Get in touch
+                  <span className="text-xs font-semibold uppercase tracking-[0.28em] text-violet-300">
+                    Get in touch
+                  </span>
+                </div>
+              </Reveal>
+
+              <Reveal delay={0.16}>
+                <h1 className="max-w-4xl text-5xl font-semibold leading-[1.04] tracking-[-0.065em] sm:text-6xl md:text-7xl lg:text-[88px]">
+                  Let&apos;s start
+                  <br />
+                  <span className="text-white/30">a meaningful</span>
+                  <br />
+                  conversation.
+                </h1>
+              </Reveal>
+
+              <Reveal delay={0.24}>
+                <p className="mt-9 max-w-xl text-base leading-8 text-white/45 sm:text-lg">
+                  Have a project idea, professional opportunity, or
+                  something interesting to discuss? I&apos;d be glad
+                  to hear from you.
+                </p>
+              </Reveal>
+            </div>
+
+            <Reveal direction="left" delay={0.2}>
+              <div className="relative border-l border-white/10 pl-7 lg:ml-auto lg:max-w-sm">
+                <span className="text-xs font-medium uppercase tracking-[0.22em] text-white/35">
+                  Start a conversation
                 </span>
+
+                <div className="mt-7 flex h-16 w-16 items-center justify-center rounded-2xl border border-violet-400/20 bg-violet-400/[0.08] text-violet-300 transition-all duration-500 hover:border-violet-400/40 hover:bg-violet-400/[0.13]">
+                  <MessageCircle size={27} />
+                </div>
+
+                <p className="mt-7 text-lg font-medium text-white">
+                  Have something in mind?
+                </p>
+
+                <p className="mt-3 text-sm leading-7 text-white/40">
+                  Share your thoughts, ask a question, or reach out
+                  about working together.
+                </p>
+
+                {siteConfig.email && (
+                  <a
+                    href={`mailto:${siteConfig.email}`}
+                    className="mt-7 inline-flex items-center gap-2 text-sm font-medium text-violet-300 transition-colors hover:text-white"
+                  >
+                    Send an email
+                    <ArrowUpRight size={15} />
+                  </a>
+                )}
               </div>
-
-              <h1 className="max-w-4xl text-5xl font-semibold leading-[1.08] tracking-[-0.055em] sm:text-6xl lg:text-7xl">
-                Let&apos;s build
-                <br />
-                <span className="text-white/35">something</span>
-                <br />
-                meaningful.
-              </h1>
-
-              <p className="mt-8 max-w-xl text-base leading-8 text-white/50 sm:text-lg">
-                Have a project idea, professional opportunity, or something
-                interesting to discuss? I&apos;d be glad to hear from you.
-              </p>
-            </div>
-
-            <div className="relative border-l border-white/10 pl-7 lg:ml-auto lg:w-full lg:max-w-sm">
-              <span className="text-xs font-medium uppercase tracking-[0.22em] text-white/35">
-                Start a conversation
-              </span>
-
-              <div className="mt-6 flex h-16 w-16 items-center justify-center rounded-2xl border border-violet-400/20 bg-violet-400/[0.08] text-violet-300">
-                <MessageCircle size={28} />
-              </div>
-
-              <p className="mt-7 text-lg font-medium text-white">
-                Have something in mind?
-              </p>
-
-              <p className="mt-3 text-sm leading-7 text-white/40">
-                Share your thoughts, ask a question, or reach out about
-                working together.
-              </p>
-            </div>
+            </Reveal>
           </div>
+
+          <Reveal delay={0.32}>
+            <div className="mt-20 flex flex-wrap items-center gap-4 border-t border-white/[0.08] pt-6">
+              <span className="text-[10px] font-medium uppercase tracking-[0.24em] text-white/30">
+                Get in touch
+              </span>
+              <span className="h-px w-12 bg-violet-400/50" />
+              <span className="text-[10px] uppercase tracking-[0.2em] text-white/25">
+                Opportunities / Collaboration / Ideas
+              </span>
+            </div>
+          </Reveal>
         </div>
       </section>
 
       {/* Contact Content */}
-      <section className="mx-auto max-w-7xl px-6 py-24 sm:px-10 lg:px-16 lg:py-32">
-        <div className="mb-14">
-          <div className="mb-4 flex items-center gap-3">
-            <span className="h-px w-8 bg-violet-400" />
+      <section className="mx-auto max-w-7xl px-6 py-24 sm:px-10 sm:py-28 lg:px-16 lg:py-36">
+        <div className="mb-16 grid gap-8 md:grid-cols-[1fr_0.7fr] md:items-end">
+          <div>
+            <Reveal>
+              <div className="mb-5 flex items-center gap-3">
+                <span className="h-px w-8 bg-violet-400" />
+                <span className="text-xs font-semibold uppercase tracking-[0.24em] text-violet-300">
+                  01 / Contact
+                </span>
+              </div>
+            </Reveal>
 
-            <span className="text-xs font-semibold uppercase tracking-[0.24em] text-violet-300">
-              01 / Contact
-            </span>
+            <Reveal delay={0.08}>
+              <h2 className="text-4xl font-semibold tracking-[-0.055em] sm:text-5xl lg:text-6xl">
+                Let&apos;s connect.
+              </h2>
+            </Reveal>
           </div>
 
-          <h2 className="text-3xl font-semibold tracking-[-0.045em] sm:text-5xl">
-            Let&apos;s connect.
-          </h2>
+          <Reveal direction="left" delay={0.12}>
+            <p className="max-w-md text-sm leading-8 text-white/40 md:ml-auto">
+              Whether it&apos;s a new opportunity, a technical discussion,
+              or a project collaboration, my inbox is open.
+            </p>
+          </Reveal>
         </div>
 
-        <div className="grid gap-8 lg:grid-cols-[0.8fr_1.2fr] lg:gap-12">
+        <div className="grid items-start gap-12 lg:grid-cols-[0.78fr_1.22fr] lg:gap-16">
           {/* Contact Information */}
           <div className="flex flex-col">
-            <div>
-              <p className="max-w-md text-sm leading-8 text-white/45">
-                I&apos;m interested in connecting with developers,
-                professionals, recruiters, and people working on meaningful
-                technology projects.
-              </p>
+            <Reveal>
+              <div>
+                <p className="max-w-md text-sm leading-8 text-white/45">
+                  I&apos;m interested in connecting with developers,
+                  professionals, recruiters, and people working on
+                  meaningful technology projects.
+                </p>
+              </div>
+            </Reveal>
 
-              <div className="mt-12 space-y-8">
-                {/* Email */}
-                {siteConfig.email && (
-                  <div className="flex items-start gap-4">
-                    <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-white/[0.09] bg-white/[0.03] text-violet-300">
+            <StaggerChildren
+              className="mt-12 space-y-8"
+              stagger={0.1}
+            >
+              {/* Email */}
+              {siteConfig.email && (
+                <StaggerItem>
+                  <div className="group flex items-start gap-4">
+                    <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-white/[0.09] bg-white/[0.03] text-violet-300 transition-all duration-300 group-hover:border-violet-400/30 group-hover:bg-violet-400/[0.08]">
                       <Mail size={19} />
                     </div>
 
@@ -179,12 +236,14 @@ export default function ContactPage() {
                       </a>
                     </div>
                   </div>
-                )}
+                </StaggerItem>
+              )}
 
-                {/* Location */}
-                {siteConfig.location && (
-                  <div className="flex items-start gap-4">
-                    <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-white/[0.09] bg-white/[0.03] text-violet-300">
+              {/* Location */}
+              {siteConfig.location && (
+                <StaggerItem>
+                  <div className="group flex items-start gap-4">
+                    <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-white/[0.09] bg-white/[0.03] text-violet-300 transition-all duration-300 group-hover:border-violet-400/30 group-hover:bg-violet-400/[0.08]">
                       <MapPin size={19} />
                     </div>
 
@@ -198,18 +257,17 @@ export default function ContactPage() {
                       </p>
                     </div>
                   </div>
-                )}
+                </StaggerItem>
+              )}
 
-                {/* Social Profiles */}
-                {socialLinks.map((social) => {
-                  const Icon = social.icon;
+              {/* Social Profiles */}
+              {socialLinks.map((social) => {
+                const Icon = social.icon;
 
-                  return (
-                    <div
-                      key={social.label}
-                      className="flex items-start gap-4"
-                    >
-                      <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-white/[0.09] bg-white/[0.03] text-violet-300">
+                return (
+                  <StaggerItem key={social.label}>
+                    <div className="group flex items-start gap-4">
+                      <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-white/[0.09] bg-white/[0.03] text-violet-300 transition-all duration-300 group-hover:border-violet-400/30 group-hover:bg-violet-400/[0.08]">
                         <Icon size={19} />
                       </div>
 
@@ -223,111 +281,143 @@ export default function ContactPage() {
                           target="_blank"
                           rel="noopener noreferrer"
                           aria-label={`${social.description} (opens in a new tab)`}
-                          className="mt-2 inline-flex items-center gap-2 text-sm text-white transition-colors hover:text-violet-300 focus-visible:outline-none focus-visible:text-violet-300"
+                          className="group/link mt-2 inline-flex items-center gap-2 text-sm text-white transition-colors hover:text-violet-300 focus-visible:outline-none focus-visible:text-violet-300"
                         >
                           {social.description}
-                          <ArrowUpRight size={14} />
+                          <ArrowUpRight
+                            size={14}
+                            className="transition-transform duration-300 group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5"
+                          />
                         </a>
                       </div>
                     </div>
-                  );
-                })}
-              </div>
-            </div>
+                  </StaggerItem>
+                );
+              })}
+            </StaggerChildren>
 
             {/* Availability */}
             {siteConfig.availability && (
-              <div className="mt-12 rounded-2xl border border-violet-400/15 bg-violet-400/[0.04] p-6 sm:p-7">
-                <div className="flex items-center gap-3">
-                  <span className="relative flex h-2.5 w-2.5">
-                    <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-violet-400 opacity-40 motion-reduce:animate-none" />
-                    <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-violet-400" />
-                  </span>
+              <Reveal delay={0.15}>
+                <div className="mt-14 border-t border-white/[0.08] pt-7">
+                  <div className="flex items-center gap-3">
+                    <span className="relative flex h-2.5 w-2.5">
+                      <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-violet-400 opacity-40 motion-reduce:animate-none" />
+                      <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-violet-400" />
+                    </span>
 
-                  <span className="text-xs font-semibold uppercase tracking-[0.18em] text-violet-300">
-                    Availability
-                  </span>
+                    <span className="text-[10px] font-semibold uppercase tracking-[0.2em] text-violet-300">
+                      Availability
+                    </span>
+                  </div>
+
+                  <p className="mt-5 text-base font-medium text-white">
+                    {siteConfig.availability}
+                  </p>
+
+                  <p className="mt-3 text-sm leading-7 text-white/45">
+                    Open to discussing software development roles,
+                    internships, collaborations, and interesting
+                    technical opportunities.
+                  </p>
                 </div>
-
-                <p className="mt-5 text-base font-medium text-white">
-                  {siteConfig.availability}
-                </p>
-
-                <p className="mt-3 text-sm leading-7 text-white/45">
-                  Open to discussing software development roles, internships,
-                  collaborations, and interesting technical opportunities.
-                </p>
-              </div>
+              </Reveal>
             )}
           </div>
 
           {/* Contact Form */}
-          <div className="relative overflow-hidden rounded-3xl border border-white/[0.09] bg-[#101016] p-6 sm:p-9 lg:p-10">
-            <div className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-violet-500/[0.07] blur-[100px]" />
+          <Reveal direction="left" delay={0.12}>
+            <div
+              id="contact-form"
+              className="relative overflow-hidden rounded-2xl border border-white/[0.09] bg-[#101014] p-6 sm:p-9 lg:p-10"
+            >
+              <div className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-violet-500/[0.07] blur-[100px]" />
 
-            <div className="relative">
-              <div className="mb-9">
-                <div className="mb-5 flex items-center gap-3">
-                  <span className="h-px w-7 bg-violet-400" />
+              <div className="relative">
+                <div className="mb-9">
+                  <div className="mb-5 flex items-center gap-3">
+                    <span className="h-px w-7 bg-violet-400" />
+                    <span className="text-xs font-semibold uppercase tracking-[0.22em] text-violet-300">
+                      Send an enquiry
+                    </span>
+                  </div>
 
-                  <span className="text-xs font-semibold uppercase tracking-[0.22em] text-violet-300">
-                    Send an enquiry
-                  </span>
+                  <h3 className="text-2xl font-semibold tracking-[-0.04em] text-white sm:text-3xl">
+                    Send me a message.
+                  </h3>
+
+                  <p className="mt-4 text-sm leading-7 text-white/40">
+                    Tell me a little about what you have in mind.
+                    I&apos;ll be glad to hear from you.
+                  </p>
                 </div>
 
-                <h3 className="text-2xl font-semibold tracking-[-0.035em] text-white sm:text-3xl">
-                  Send me a message.
-                </h3>
-
-                <p className="mt-4 text-sm leading-7 text-white/40">
-                  Tell me a little about what you have in mind. I&apos;ll be
-                  glad to hear from you.
-                </p>
+                {/* Existing form and Resend integration preserved */}
+                <ContactForm />
               </div>
-
-              <ContactForm />
             </div>
-          </div>
+          </Reveal>
         </div>
       </section>
 
-      {/* Closing CTA */}
-      <section className="border-t border-white/[0.08] bg-[#0d0d13]">
-        <div className="mx-auto max-w-7xl px-6 py-24 sm:px-10 lg:px-16 lg:py-28">
-          <div className="relative overflow-hidden rounded-3xl border border-white/[0.09] bg-[#111018] px-7 py-12 sm:px-12 sm:py-16">
-            <div className="pointer-events-none absolute -right-20 -top-32 h-80 w-80 rounded-full bg-violet-500/[0.13] blur-[100px]" />
+      {/* Closing section */}
+      <section className="relative overflow-hidden border-t border-white/[0.08] bg-[#0d0d13]">
+        <div className="pointer-events-none absolute -right-40 top-0 h-[400px] w-[400px] rounded-full bg-violet-600/[0.09] blur-[130px]" />
 
-            <div className="relative max-w-3xl">
-              <div className="mb-6 flex items-center gap-3 text-violet-300">
-                <Sparkles size={17} />
+        <div className="relative mx-auto max-w-7xl px-6 py-24 sm:px-10 sm:py-28 lg:px-16 lg:py-32">
+          <div className="grid gap-12 lg:grid-cols-[1fr_auto] lg:items-end">
+            <div className="max-w-3xl">
+              <Reveal>
+                <div className="mb-7 flex items-center gap-3 text-violet-300">
+                  <Sparkles size={17} />
+                  <span className="text-xs font-semibold uppercase tracking-[0.22em]">
+                    Explore my work
+                  </span>
+                </div>
+              </Reveal>
 
-                <span className="text-xs font-semibold uppercase tracking-[0.22em]">
-                  Explore my work
-                </span>
-              </div>
+              <Reveal delay={0.08}>
+                <h2 className="text-4xl font-semibold leading-[1.08] tracking-[-0.055em] sm:text-5xl lg:text-6xl">
+                  Good conversations
+                  <br />
+                  <span className="text-white/30">
+                    can lead to great projects.
+                  </span>
+                </h2>
+              </Reveal>
 
-              <h2 className="text-3xl font-semibold leading-tight tracking-[-0.045em] sm:text-5xl">
-                Good conversations
-                <span className="text-white/35">
-                  {" "}
-                  can lead to great projects.
-                </span>
-              </h2>
+              <Reveal delay={0.16}>
+                <p className="mt-7 max-w-xl text-sm leading-8 text-white/45 sm:text-base">
+                  Take a look at my projects to explore my development
+                  work, technical interests, and the solutions I&apos;ve built.
+                </p>
+              </Reveal>
+            </div>
 
-              <p className="mt-6 max-w-xl text-sm leading-8 text-white/45 sm:text-base">
-                Take a look at my projects to explore my development work,
-                technical interests, and the solutions I&apos;ve built.
-              </p>
-
+            <Reveal direction="left" delay={0.2}>
               <Link
                 href="/projects"
-                className="mt-9 inline-flex items-center gap-3 rounded-full bg-white px-6 py-3.5 text-sm font-semibold text-black transition-colors hover:bg-violet-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-400 focus-visible:ring-offset-4 focus-visible:ring-offset-[#111018]"
+                className="group inline-flex w-fit items-center gap-4 border-b border-violet-400/40 pb-3 text-sm font-medium text-white transition-colors duration-300 hover:border-violet-300"
               >
-                Explore Projects
-                <ArrowUpRight size={17} />
+                Explore projects
+                <ArrowUpRight
+                  size={18}
+                  className="text-violet-300 transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1"
+                />
               </Link>
-            </div>
+            </Reveal>
           </div>
+
+          <Reveal delay={0.25}>
+            <div className="mt-20 flex flex-wrap items-center justify-between gap-4 border-t border-white/[0.08] pt-6">
+              <span className="text-[10px] uppercase tracking-[0.22em] text-white/25">
+                Ideas start with conversations.
+              </span>
+              <span className="text-[10px] uppercase tracking-[0.22em] text-white/25">
+                Harsh Dhobi — Contact
+              </span>
+            </div>
+          </Reveal>
         </div>
       </section>
     </main>
