@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
+
 import {
   ArrowDown,
   ArrowUpRight,
@@ -17,11 +18,19 @@ import {
   ChartNoAxesCombined,
   Users,
   Target,
+  Sparkles,
+  ExternalLink,
 } from "lucide-react";
 
 import { projects } from "@/data/projects";
 import { siteConfig } from "@/data/site";
 import ProjectGallery from "@/components/project-gallery";
+
+import {
+  Reveal,
+  StaggerChildren,
+  StaggerItem,
+} from "@/components/reveal";
 
 type ProjectPageProps = {
   params: Promise<{
@@ -59,9 +68,11 @@ export async function generateMetadata({
   return {
     title: pageTitle,
     description: pageDescription,
+
     alternates: {
       canonical: pageUrl,
     },
+
     openGraph: {
       title: pageTitle,
       description: pageDescription,
@@ -69,6 +80,7 @@ export async function generateMetadata({
       type: "article",
       siteName: siteConfig.name,
     },
+
     twitter: {
       card: "summary_large_image",
       title: pageTitle,
@@ -124,13 +136,29 @@ function getTechnicalIcon(title: string) {
   return Code2;
 }
 
+function SectionLabel({
+  number,
+  label,
+}: {
+  number: string;
+  label: string;
+}) {
+  return (
+    <p className="flex items-center gap-3 text-[10px] font-semibold uppercase tracking-[0.23em] text-violet-300">
+      <span className="font-mono text-zinc-600">{number}</span>
+      <span className="h-px w-7 bg-violet-400/60" />
+      {label}
+    </p>
+  );
+}
+
 export default function ProjectDetailPage({
   params,
 }: ProjectPageProps) {
   return (
     <Suspense
       fallback={
-        <main className="min-h-screen">
+        <main className="min-h-screen bg-[#09090d]">
           <div className="portfolio-container py-32">
             <div className="h-10 w-2/3 animate-pulse rounded-lg bg-white/[0.05]" />
             <div className="mt-8 h-5 w-1/2 animate-pulse rounded bg-white/[0.05]" />
@@ -162,6 +190,7 @@ async function ProjectDetailContent({
   const isHotelLux = project.slug === "hotellux";
   const isCallBridge = project.slug === "callbridge";
   const isEcoSage = project.slug === "ecosage";
+
   const isInsightCore =
     project.slug === "enterprise-predictive-analytics";
 
@@ -255,254 +284,410 @@ async function ProjectDetailContent({
           : "The application uses a structured technical implementation to support its main features.";
 
   return (
-    <main className="min-h-screen">
+    <main className="min-h-screen overflow-hidden bg-[#09090d] text-white">
+
+      {/* ================================================== */}
       {/* PROJECT INTRODUCTION */}
-      <section className="section-spacing">
-        <div className="portfolio-container">
-          <div className="max-w-4xl">
+      {/* ================================================== */}
+
+      <section className="relative border-b border-white/[0.07]">
+
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -right-40 -top-32 h-[500px] w-[500px] rounded-full bg-violet-600/[0.10] blur-[150px]"
+        />
+
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -bottom-32 left-0 h-[350px] w-[350px] rounded-full bg-purple-600/[0.06] blur-[130px]"
+        />
+
+        <div className="portfolio-container relative pb-20 pt-24 md:pb-28 md:pt-36">
+
+          <Reveal>
             <Link
               href="/projects"
-              className="mb-9 inline-flex items-center gap-2 text-sm text-zinc-500 transition-colors hover:text-white"
+              className="group mb-14 inline-flex items-center gap-3 text-xs font-medium uppercase tracking-[0.17em] text-zinc-500 transition-colors hover:text-violet-300"
             >
-              <ArrowDown size={14} className="rotate-90" />
+              <ArrowDown
+                size={14}
+                className="rotate-90 transition-transform duration-300 group-hover:-translate-x-1"
+              />
               Back to projects
             </Link>
+          </Reveal>
 
-            <div className="eyebrow mb-7 flex items-center gap-2">
-              <Layers3 size={15} />
-              Project / {project.category}
+          <div className="grid gap-12 lg:grid-cols-[1fr_230px] lg:items-end">
+
+            <div className="max-w-4xl">
+
+              <Reveal delay={0.08}>
+                <div className="mb-8 flex items-center gap-3">
+                  <Layers3 size={15} className="text-violet-300" />
+
+                  <span className="text-[10px] font-semibold uppercase tracking-[0.25em] text-violet-300">
+                    Project / {project.category}
+                  </span>
+                </div>
+              </Reveal>
+
+              <Reveal delay={0.14}>
+                <h1 className="text-[clamp(3.5rem,8vw,7.5rem)] font-semibold leading-[0.92] tracking-[-0.08em]">
+                  {project.title}
+                  <span className="text-violet-400">.</span>
+                </h1>
+              </Reveal>
+
+              <Reveal delay={0.22}>
+                <p className="mt-9 max-w-3xl text-base leading-8 text-zinc-400 md:text-xl md:leading-9">
+                  {project.description}
+                </p>
+              </Reveal>
+
+              <Reveal delay={0.3}>
+                <div className="mt-12 flex flex-wrap gap-3">
+
+                  {project.github && (
+                    <a
+                      href={project.github}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="group inline-flex items-center gap-3 border border-white/15 bg-white px-5 py-3.5 text-sm font-semibold text-black transition-all duration-300 hover:border-violet-300 hover:bg-violet-300"
+                    >
+                      <Code2 size={17} />
+                      View Source Code
+                      <ArrowUpRight
+                        size={15}
+                        className="transition-transform duration-300 group-hover:-translate-y-1 group-hover:translate-x-1"
+                      />
+                    </a>
+                  )}
+
+                  {project.liveDemo && (
+                    <a
+                      href={project.liveDemo}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="group inline-flex items-center gap-3 border border-white/15 px-5 py-3.5 text-sm font-medium text-white transition-all duration-300 hover:border-violet-400/50 hover:bg-violet-400/[0.07]"
+                    >
+                      <Monitor size={17} />
+                      Live Demo
+                      <ArrowUpRight
+                        size={15}
+                        className="transition-transform duration-300 group-hover:-translate-y-1 group-hover:translate-x-1"
+                      />
+                    </a>
+                  )}
+
+                </div>
+              </Reveal>
+
             </div>
 
-            <h1 className="text-5xl font-semibold tracking-tight text-white md:text-7xl">
-              {project.title}
-              <span className="text-violet-400">.</span>
-            </h1>
+            {/* PROJECT DETAILS */}
 
-            <p className="mt-8 max-w-3xl text-lg leading-8 text-zinc-400 md:text-xl">
-              {project.description}
-            </p>
+            <Reveal direction="right" delay={0.2}>
+              <div className="grid grid-cols-2 gap-x-7 gap-y-7 border-t border-white/10 pt-7 lg:grid-cols-1 lg:border-l lg:border-t-0 lg:pl-8 lg:pt-0">
 
-            <div className="mt-12 grid grid-cols-2 gap-8 border-y border-white/10 py-8 md:grid-cols-3">
-              <div>
-                <p className="text-xs uppercase tracking-widest text-zinc-500">
-                  Category
-                </p>
-                <p className="mt-3 text-sm font-medium text-white">
-                  {project.category}
-                </p>
+                <div>
+                  <p className="text-[10px] uppercase tracking-[0.2em] text-zinc-600">
+                    Category
+                  </p>
+                  <p className="mt-3 text-sm font-medium text-white">
+                    {project.category}
+                  </p>
+                </div>
+
+                <div>
+                  <p className="text-[10px] uppercase tracking-[0.2em] text-zinc-600">
+                    Year
+                  </p>
+                  <p className="mt-3 text-sm font-medium text-white">
+                    {project.year}
+                  </p>
+                </div>
+
+                <div className="col-span-2 border-t border-white/[0.08] pt-5 lg:col-span-1">
+                  <p className="text-[10px] uppercase tracking-[0.2em] text-zinc-600">
+                    Project Type
+                  </p>
+                  <p className="mt-3 text-sm font-medium leading-6 text-white">
+                    {projectType}
+                  </p>
+                </div>
+
               </div>
+            </Reveal>
 
-              <div>
-                <p className="text-xs uppercase tracking-widest text-zinc-500">
-                  Year
-                </p>
-                <p className="mt-3 text-sm font-medium text-white">
-                  {project.year}
-                </p>
-              </div>
+          </div>
 
-              <div className="col-span-2 md:col-span-1">
-                <p className="text-xs uppercase tracking-widest text-zinc-500">
-                  Project Type
-                </p>
-                <p className="mt-3 text-sm font-medium text-white">
-                  {projectType}
-                </p>
-              </div>
-            </div>
-
-            <div className="mt-9 flex flex-wrap gap-4">
-              {project.github && (
-                <a
-                  href={project.github}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-lg bg-white px-5 py-3 text-sm font-medium text-black transition-colors hover:bg-zinc-200"
-                >
-                  <Code2 size={17} />
-                  View Source Code
-                  <ArrowUpRight size={15} />
-                </a>
-              )}
-
-              {project.liveDemo && (
-                <a
-                  href={project.liveDemo}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-lg border border-white/15 px-5 py-3 text-sm font-medium text-white transition-colors hover:border-violet-400/50 hover:bg-white/[0.05]"
-                >
-                  <Monitor size={17} />
-                  Live Demo
-                  <ArrowUpRight size={15} />
-                </a>
-              )}
-            </div>
-
-            {hasDetailedCaseStudy && (
-              <div className="mt-14 flex items-center gap-3 text-xs uppercase tracking-[0.18em] text-zinc-500">
-                <span className="h-px w-10 bg-violet-400/60" />
+          {hasDetailedCaseStudy && (
+            <Reveal delay={0.38}>
+              <a
+                href="#case-study"
+                className="mt-20 inline-flex items-center gap-3 border-t border-white/[0.08] pt-6 text-[10px] font-semibold uppercase tracking-[0.2em] text-zinc-500 transition-colors hover:text-violet-300"
+              >
+                <span className="h-px w-8 bg-violet-400/60" />
                 Explore the case study
                 <ArrowDown size={14} />
-              </div>
-            )}
-          </div>
+              </a>
+            </Reveal>
+          )}
+
         </div>
       </section>
 
-      {/* PROJECT SCREENSHOT GALLERY */}
-      <ProjectGallery
-        screenshots={project.screenshots}
-        projectTitle={project.title}
-      />
 
+      {/* ================================================== */}
+      {/* PROJECT SCREENSHOT GALLERY */}
+      {/* ================================================== */}
+
+      <section className="border-b border-white/[0.07] py-16 md:py-24">
+        <div className="portfolio-container">
+
+          <Reveal>
+            <div className="mb-8 flex items-center justify-between gap-4">
+              <div>
+                <SectionLabel number="00" label="Visual showcase" />
+                <h2 className="mt-5 text-2xl font-semibold tracking-tight text-white md:text-3xl">
+                  Inside the project.
+                </h2>
+              </div>
+
+              <span className="hidden text-[10px] uppercase tracking-[0.18em] text-zinc-600 sm:block">
+                Screenshots / Interface
+              </span>
+            </div>
+          </Reveal>
+
+          <Reveal delay={0.12}>
+            <div className="overflow-hidden border border-white/[0.08] bg-[#101014] p-2 sm:p-3">
+              <ProjectGallery
+                screenshots={project.screenshots}
+                projectTitle={project.title}
+              />
+            </div>
+          </Reveal>
+
+        </div>
+      </section>
+
+
+      {/* ================================================== */}
       {/* DETAILED CASE STUDY */}
+      {/* ================================================== */}
+
       {hasDetailedCaseStudy && caseStudy ? (
         <>
+
+          {/* PROJECT OVERVIEW */}
+
           <section
             id="case-study"
-            className="border-t border-white/10 py-20 md:py-28"
+            className="border-b border-white/[0.07] py-20 md:py-28"
           >
             <div className="portfolio-container">
-              <div className="grid gap-12 md:grid-cols-[1fr_2fr]">
-                <div>
-                  <p className="eyebrow">01 / Project Overview</p>
-                  <h2 className="mt-5 text-3xl font-semibold tracking-tight text-white md:text-4xl">
-                    {overviewHeading}
-                  </h2>
-                </div>
 
-                <div>
-                  <p className="text-base leading-8 text-zinc-400 md:text-lg">
-                    {project.overview}
-                  </p>
+              <div className="grid gap-12 md:grid-cols-[0.8fr_1.5fr]">
 
-                  <div className="mt-10 grid gap-6 sm:grid-cols-2">
-                    <div className="rounded-xl border border-white/10 bg-white/[0.025] p-6">
-                      <p className="text-xs uppercase tracking-widest text-zinc-500">
-                        My Role
-                      </p>
-                      <p className="mt-3 text-lg font-medium text-white">
-                        {caseStudy.role}
-                      </p>
-                    </div>
+                <Reveal>
+                  <div>
+                    <SectionLabel number="01" label="Project Overview" />
 
-                    <div className="rounded-xl border border-white/10 bg-white/[0.025] p-6">
-                      <p className="text-xs uppercase tracking-widest text-zinc-500">
-                        Application Type
-                      </p>
-                      <p className="mt-3 text-lg font-medium text-white">
-                        {applicationType}
-                      </p>
-                    </div>
+                    <h2 className="mt-7 text-3xl font-semibold leading-tight tracking-[-0.055em] text-white md:text-4xl">
+                      {overviewHeading}
+                    </h2>
                   </div>
+                </Reveal>
 
-                  {isInsightCore && (
-                    <div className="mt-6 rounded-xl border border-violet-400/15 bg-violet-400/[0.04] p-6">
-                      <div className="flex items-center gap-3">
-                        <Database
-                          size={19}
-                          className="text-violet-300"
-                        />
-                        <p className="text-sm font-medium text-white">
-                          Dataset
+                <Reveal direction="right" delay={0.12}>
+                  <div>
+                    <p className="text-base leading-8 text-zinc-400 md:text-lg">
+                      {project.overview}
+                    </p>
+
+                    <div className="mt-10 grid gap-4 sm:grid-cols-2">
+
+                      <div className="group border border-white/[0.09] bg-white/[0.02] p-6 transition-colors duration-300 hover:border-violet-400/30">
+                        <p className="text-[10px] uppercase tracking-[0.2em] text-zinc-600">
+                          My Role
+                        </p>
+                        <p className="mt-4 text-lg font-semibold text-white">
+                          {caseStudy.role}
                         </p>
                       </div>
 
-                      <p className="mt-3 text-sm leading-7 text-zinc-400">
-                        Olist Brazilian E-commerce Dataset — a collection
-                        of related order, customer, payment, review,
-                        product, seller, and order-item records used for
-                        analytical and machine-learning workflows.
-                      </p>
+                      <div className="group border border-white/[0.09] bg-white/[0.02] p-6 transition-colors duration-300 hover:border-violet-400/30">
+                        <p className="text-[10px] uppercase tracking-[0.2em] text-zinc-600">
+                          Application Type
+                        </p>
+                        <p className="mt-4 text-lg font-semibold leading-7 text-white">
+                          {applicationType}
+                        </p>
+                      </div>
+
+                    </div>
+
+                    {isInsightCore && (
+                      <div className="mt-5 border border-violet-400/15 bg-violet-400/[0.035] p-6">
+                        <div className="flex items-center gap-3">
+                          <Database
+                            size={19}
+                            className="text-violet-300"
+                          />
+                          <p className="text-sm font-semibold text-white">
+                            Dataset
+                          </p>
+                        </div>
+
+                        <p className="mt-4 text-sm leading-7 text-zinc-400">
+                          Olist Brazilian E-commerce Dataset — a collection
+                          of related order, customer, payment, review,
+                          product, seller, and order-item records used for
+                          analytical and machine-learning workflows.
+                        </p>
+                      </div>
+                    )}
+
+                  </div>
+                </Reveal>
+
+              </div>
+            </div>
+          </section>
+
+
+          {/* THE CHALLENGE */}
+
+          <section className="border-b border-white/[0.07] py-20 md:py-28">
+            <div className="portfolio-container">
+
+              <Reveal>
+                <div className="mb-12 max-w-2xl">
+                  <SectionLabel number="02" label="The Challenge" />
+
+                  <h2 className="mt-7 text-3xl font-semibold leading-tight tracking-[-0.055em] text-white md:text-4xl">
+                    Understanding the problem before building the solution.
+                  </h2>
+                </div>
+              </Reveal>
+
+              <StaggerChildren
+                className="grid gap-5 md:grid-cols-2"
+                stagger={0.15}
+              >
+
+                <StaggerItem>
+                  <article className="group h-full border border-white/[0.09] bg-white/[0.02] p-8 transition-all duration-500 hover:-translate-y-1 hover:border-violet-400/30 md:p-10">
+
+                    <div className="flex h-12 w-12 items-center justify-center border border-violet-400/20 bg-violet-400/[0.07] text-violet-300 transition-colors group-hover:bg-violet-400/15">
+                      <Workflow size={21} />
+                    </div>
+
+                    <h3 className="mt-8 text-xl font-semibold text-white">
+                      The Problem
+                    </h3>
+
+                    <p className="mt-4 text-sm leading-8 text-zinc-400 md:text-base">
+                      {caseStudy.problem}
+                    </p>
+
+                  </article>
+                </StaggerItem>
+
+                <StaggerItem>
+                  <article className="group h-full border border-white/[0.09] bg-white/[0.02] p-8 transition-all duration-500 hover:-translate-y-1 hover:border-violet-400/30 md:p-10">
+
+                    <div className="flex h-12 w-12 items-center justify-center border border-violet-400/20 bg-violet-400/[0.07] text-violet-300 transition-colors group-hover:bg-violet-400/15">
+                      <CheckCircle2 size={21} />
+                    </div>
+
+                    <h3 className="mt-8 text-xl font-semibold text-white">
+                      The Objective
+                    </h3>
+
+                    <p className="mt-4 text-sm leading-8 text-zinc-400 md:text-base">
+                      {caseStudy.objective}
+                    </p>
+
+                  </article>
+                </StaggerItem>
+
+              </StaggerChildren>
+
+            </div>
+          </section>
+
+
+          {/* THE SOLUTION */}
+
+          <section className="border-b border-white/[0.07] py-20 md:py-28">
+            <div className="portfolio-container grid gap-10 md:grid-cols-[0.8fr_1.5fr]">
+
+              <Reveal>
+                <div>
+                  <SectionLabel number="03" label="The Solution" />
+
+                  <h2 className="mt-7 text-3xl font-semibold leading-tight tracking-[-0.055em] text-white md:text-4xl">
+                    How I approached it.
+                  </h2>
+                </div>
+              </Reveal>
+
+              <Reveal direction="right" delay={0.12}>
+                <div>
+                  <p className="text-base leading-8 text-zinc-400 md:text-lg">
+                    {caseStudy.solution}
+                  </p>
+
+                  {solutionTags.length > 0 && (
+                    <div className="mt-9 flex flex-wrap gap-3">
+                      {solutionTags.map((tag) => (
+                        <span
+                          key={tag}
+                          className="border border-violet-400/20 bg-violet-400/[0.05] px-4 py-3 text-xs font-medium text-violet-200 transition-colors hover:border-violet-300/50 hover:bg-violet-400/[0.10]"
+                        >
+                          {tag}
+                        </span>
+                      ))}
                     </div>
                   )}
                 </div>
-              </div>
+              </Reveal>
+
             </div>
           </section>
 
-          <section className="border-t border-white/10 py-20 md:py-28">
-            <div className="portfolio-container">
-              <div className="mb-14 max-w-2xl">
-                <p className="eyebrow">02 / The Challenge</p>
-                <h2 className="mt-5 text-3xl font-semibold tracking-tight text-white md:text-4xl">
-                  Understanding the problem before building the solution.
-                </h2>
-              </div>
 
-              <div className="grid gap-5 md:grid-cols-2">
-                <div className="rounded-2xl border border-white/10 bg-white/[0.025] p-8 md:p-10">
-                  <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-violet-400/20 bg-violet-400/10 text-violet-300">
-                    <Workflow size={20} />
-                  </div>
-                  <h3 className="mt-7 text-xl font-semibold text-white">
-                    The Problem
-                  </h3>
-                  <p className="mt-4 text-sm leading-8 text-zinc-400 md:text-base">
-                    {caseStudy.problem}
-                  </p>
-                </div>
-
-                <div className="rounded-2xl border border-white/10 bg-white/[0.025] p-8 md:p-10">
-                  <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-violet-400/20 bg-violet-400/10 text-violet-300">
-                    <CheckCircle2 size={20} />
-                  </div>
-                  <h3 className="mt-7 text-xl font-semibold text-white">
-                    The Objective
-                  </h3>
-                  <p className="mt-4 text-sm leading-8 text-zinc-400 md:text-base">
-                    {caseStudy.objective}
-                  </p>
-                </div>
-              </div>
-            </div>
-          </section>
-
-          <section className="border-t border-white/10 py-20 md:py-28">
-            <div className="portfolio-container grid gap-12 md:grid-cols-[1fr_2fr]">
-              <div>
-                <p className="eyebrow">03 / The Solution</p>
-                <h2 className="mt-5 text-3xl font-semibold tracking-tight text-white">
-                  How I approached it.
-                </h2>
-              </div>
-
-              <div>
-                <p className="text-base leading-8 text-zinc-400 md:text-lg">
-                  {caseStudy.solution}
-                </p>
-
-                <div className="mt-9 flex flex-wrap gap-3">
-                  {solutionTags.map((tag) => (
-                    <span
-                      key={tag}
-                      className="rounded-lg border border-violet-400/20 bg-violet-400/[0.06] px-4 py-3 text-sm text-violet-200"
-                    >
-                      {tag}
-                    </span>
-                  ))}
-                </div>
-              </div>
-            </div>
-          </section>
+          {/* INSIGHTCORE ARCHITECTURE */}
 
           {isInsightCore && (
-            <section className="border-t border-white/10 py-20 md:py-24">
+            <section className="border-b border-white/[0.07] py-20 md:py-28">
               <div className="portfolio-container">
-                <div className="mb-12 max-w-2xl">
-                  <p className="eyebrow">Platform Architecture</p>
-                  <h2 className="mt-5 text-3xl font-semibold tracking-tight text-white md:text-4xl">
-                    From raw data to actionable intelligence.
-                  </h2>
-                  <p className="mt-5 text-base leading-8 text-zinc-400">
-                    InsightCore organizes its analytical workflow into
-                    connected stages, from loading source datasets to
-                    presenting customer and operational insights.
-                  </p>
-                </div>
 
-                <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+                <Reveal>
+                  <div className="mb-12 max-w-2xl">
+                    <SectionLabel
+                      number="04"
+                      label="Platform Architecture"
+                    />
+
+                    <h2 className="mt-7 text-3xl font-semibold leading-tight tracking-[-0.055em] text-white md:text-4xl">
+                      From raw data to actionable intelligence.
+                    </h2>
+
+                    <p className="mt-5 text-base leading-8 text-zinc-400">
+                      InsightCore organizes its analytical workflow into
+                      connected stages, from loading source datasets to
+                      presenting customer and operational insights.
+                    </p>
+                  </div>
+                </Reveal>
+
+                <StaggerChildren
+                  className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4"
+                  stagger={0.12}
+                >
                   {[
                     {
                       number: "01",
@@ -536,109 +721,147 @@ async function ProjectDetailContent({
                     const Icon = step.icon;
 
                     return (
-                      <article
-                        key={step.number}
-                        className="rounded-2xl border border-white/10 bg-white/[0.025] p-7"
-                      >
-                        <div className="flex items-center justify-between">
-                          <span className="text-sm font-medium tracking-widest text-violet-300">
-                            {step.number}
-                          </span>
-                          <Icon
-                            size={20}
-                            className="text-violet-300"
-                          />
-                        </div>
-                        <h3 className="mt-8 text-lg font-semibold text-white">
-                          {step.title}
-                        </h3>
-                        <p className="mt-3 text-sm leading-7 text-zinc-400">
-                          {step.description}
-                        </p>
-                      </article>
+                      <StaggerItem key={step.number}>
+                        <article className="group h-full border border-white/[0.09] bg-white/[0.02] p-6 transition-all duration-500 hover:-translate-y-1 hover:border-violet-400/35">
+
+                          <div className="flex items-center justify-between">
+                            <span className="font-mono text-sm text-violet-300">
+                              {step.number}
+                            </span>
+                            <Icon
+                              size={20}
+                              className="text-zinc-500 transition-colors group-hover:text-violet-300"
+                            />
+                          </div>
+
+                          <h3 className="mt-9 text-lg font-semibold text-white">
+                            {step.title}
+                          </h3>
+
+                          <p className="mt-3 text-sm leading-7 text-zinc-400">
+                            {step.description}
+                          </p>
+
+                        </article>
+                      </StaggerItem>
                     );
                   })}
-                </div>
+                </StaggerChildren>
+
               </div>
             </section>
           )}
 
-          <section className="border-t border-white/10 py-20 md:py-28">
+
+          {/* CORE FEATURES */}
+
+          <section className="border-b border-white/[0.07] py-20 md:py-28">
             <div className="portfolio-container">
-              <div className="mb-14 max-w-2xl">
-                <p className="eyebrow">04 / Core Features</p>
-                <h2 className="mt-5 text-3xl font-semibold tracking-tight text-white md:text-4xl">
-                  {featureHeading}
-                </h2>
-                <p className="mt-5 text-base leading-8 text-zinc-400">
-                  {featureDescription}
-                </p>
-              </div>
 
-              <div className="grid gap-4 md:grid-cols-2">
+              <Reveal>
+                <div className="mb-12 max-w-2xl">
+                  <SectionLabel
+                    number={isInsightCore ? "05" : "04"}
+                    label="Core Features"
+                  />
+
+                  <h2 className="mt-7 text-3xl font-semibold leading-tight tracking-[-0.055em] text-white md:text-4xl">
+                    {featureHeading}
+                  </h2>
+
+                  <p className="mt-5 text-base leading-8 text-zinc-400">
+                    {featureDescription}
+                  </p>
+                </div>
+              </Reveal>
+
+              <StaggerChildren
+                className="grid gap-4 md:grid-cols-2"
+                stagger={0.12}
+              >
                 {caseStudy.features.map((feature, index) => (
-                  <article
-                    key={feature.title}
-                    className="group rounded-2xl border border-white/10 bg-white/[0.02] p-7 transition-colors hover:border-violet-400/30 md:p-9"
-                  >
-                    <div className="flex items-center justify-between">
-                      <span className="text-sm font-medium tracking-widest text-violet-300">
-                        {String(index + 1).padStart(2, "0")}
-                      </span>
-                      <ArrowUpRight
-                        size={18}
-                        className="text-zinc-600 transition-colors group-hover:text-violet-300"
-                      />
-                    </div>
+                  <StaggerItem key={feature.title}>
+                    <article className="group h-full border border-white/[0.09] bg-white/[0.02] p-7 transition-all duration-500 hover:-translate-y-1 hover:border-violet-400/35 md:p-9">
 
-                    <h3 className="mt-8 text-xl font-semibold text-white">
-                      {feature.title}
-                    </h3>
-                    <p className="mt-4 text-sm leading-7 text-zinc-400">
-                      {feature.description}
-                    </p>
+                      <div className="flex items-center justify-between">
+                        <span className="font-mono text-sm text-violet-300">
+                          {String(index + 1).padStart(2, "0")}
+                        </span>
 
-                    <ul className="mt-7 space-y-3">
-                      {feature.points.map((point) => (
-                        <li
-                          key={point}
-                          className="flex items-start gap-3 text-sm leading-6 text-zinc-300"
-                        >
-                          <CheckCircle2
-                            size={15}
-                            className="mt-1 shrink-0 text-violet-300"
-                          />
-                          {point}
-                        </li>
-                      ))}
-                    </ul>
-                  </article>
+                        <ArrowUpRight
+                          size={18}
+                          className="text-zinc-600 transition-all duration-300 group-hover:-translate-y-1 group-hover:translate-x-1 group-hover:text-violet-300"
+                        />
+                      </div>
+
+                      <h3 className="mt-8 text-xl font-semibold text-white">
+                        {feature.title}
+                      </h3>
+
+                      <p className="mt-4 text-sm leading-7 text-zinc-400">
+                        {feature.description}
+                      </p>
+
+                      <ul className="mt-7 space-y-3">
+                        {feature.points.map((point) => (
+                          <li
+                            key={point}
+                            className="flex items-start gap-3 text-sm leading-6 text-zinc-300"
+                          >
+                            <CheckCircle2
+                              size={15}
+                              className="mt-1 shrink-0 text-violet-300"
+                            />
+                            {point}
+                          </li>
+                        ))}
+                      </ul>
+
+                    </article>
+                  </StaggerItem>
                 ))}
-              </div>
+              </StaggerChildren>
+
             </div>
           </section>
 
+
+          {/* INSIGHTCORE CUSTOMER INTELLIGENCE */}
+
           {isInsightCore && (
-            <section className="border-t border-white/10 py-20 md:py-28">
+            <section className="border-b border-white/[0.07] py-20 md:py-28">
               <div className="portfolio-container">
-                <div className="grid gap-12 md:grid-cols-[1fr_2fr]">
-                  <div>
-                    <p className="eyebrow">Customer Intelligence</p>
-                    <h2 className="mt-5 text-3xl font-semibold tracking-tight text-white md:text-4xl">
-                      Understanding customers beyond transactions.
-                    </h2>
-                  </div>
+
+                <div className="grid gap-12 md:grid-cols-[0.8fr_1.5fr]">
+
+                  <Reveal>
+                    <div>
+                      <SectionLabel
+                        number="06"
+                        label="Customer Intelligence"
+                      />
+
+                      <h2 className="mt-7 text-3xl font-semibold leading-tight tracking-[-0.055em] text-white md:text-4xl">
+                        Understanding customers beyond transactions.
+                      </h2>
+                    </div>
+                  </Reveal>
 
                   <div>
-                    <p className="text-base leading-8 text-zinc-400 md:text-lg">
-                      InsightCore uses customer-level purchase history
-                      to calculate behavioral metrics and organize
-                      customers into business-oriented segments.
-                      This provides a structured view of customer
-                      engagement and revenue contribution.
-                    </p>
+                    <Reveal direction="right">
+                      <p className="text-base leading-8 text-zinc-400 md:text-lg">
+                        InsightCore uses customer-level purchase history
+                        to calculate behavioral metrics and organize
+                        customers into business-oriented segments.
+                        This provides a structured view of customer
+                        engagement and revenue contribution.
+                      </p>
+                    </Reveal>
 
-                    <div className="mt-8 grid gap-4 sm:grid-cols-2">
+                    <StaggerChildren
+                      className="mt-8 grid gap-4 sm:grid-cols-2"
+                      stagger={0.1}
+                    >
                       {[
                         {
                           title: "Recency",
@@ -668,68 +891,153 @@ async function ProjectDetailContent({
                         const Icon = metric.icon;
 
                         return (
-                          <div
-                            key={metric.title}
-                            className="rounded-xl border border-white/10 bg-white/[0.025] p-6"
-                          >
-                            <Icon
-                              size={19}
-                              className="text-violet-300"
-                            />
-                            <h3 className="mt-5 font-semibold text-white">
-                              {metric.title}
-                            </h3>
-                            <p className="mt-2 text-sm leading-7 text-zinc-400">
-                              {metric.description}
-                            </p>
-                          </div>
+                          <StaggerItem key={metric.title}>
+                            <article className="group h-full border border-white/[0.09] bg-white/[0.02] p-6 transition-all duration-300 hover:border-violet-400/30">
+
+                              <Icon
+                                size={20}
+                                className="text-violet-300"
+                              />
+
+                              <h3 className="mt-6 font-semibold text-white">
+                                {metric.title}
+                              </h3>
+
+                              <p className="mt-3 text-sm leading-7 text-zinc-400">
+                                {metric.description}
+                              </p>
+
+                            </article>
+                          </StaggerItem>
                         );
                       })}
-                    </div>
+                    </StaggerChildren>
                   </div>
+
                 </div>
               </div>
             </section>
           )}
 
-          <section className="border-t border-white/10 py-20 md:py-28">
+
+          {/* TECHNICAL IMPLEMENTATION */}
+
+          <section className="border-b border-white/[0.07] py-20 md:py-28">
             <div className="portfolio-container">
-              <div className="mb-14 grid gap-8 md:grid-cols-[1fr_2fr]">
-                <div>
-                  <p className="eyebrow">05 / Engineering</p>
-                  <h2 className="mt-5 text-3xl font-semibold tracking-tight text-white">
-                    Technical implementation.
-                  </h2>
-                </div>
-                <p className="max-w-2xl text-base leading-8 text-zinc-400">
-                  {engineeringDescription}
-                </p>
+
+              <div className="mb-12 grid gap-8 md:grid-cols-[0.8fr_1.5fr]">
+
+                <Reveal>
+                  <div>
+                    <SectionLabel
+                      number={isInsightCore ? "07" : "06"}
+                      label="Engineering"
+                    />
+
+                    <h2 className="mt-7 text-3xl font-semibold leading-tight tracking-[-0.055em] text-white">
+                      Technical implementation.
+                    </h2>
+                  </div>
+                </Reveal>
+
+                <Reveal direction="right" delay={0.12}>
+                  <p className="max-w-2xl text-base leading-8 text-zinc-400">
+                    {engineeringDescription}
+                  </p>
+                </Reveal>
+
               </div>
 
-              <div className="space-y-4">
+              <StaggerChildren
+                className="space-y-4"
+                stagger={0.1}
+              >
                 {caseStudy.technicalHighlights.map((item) => {
                   const Icon = getTechnicalIcon(item.title);
 
                   return (
-                    <article
-                      key={item.title}
-                      className="grid gap-6 rounded-xl border border-white/10 bg-white/[0.02] p-7 md:grid-cols-[72px_1fr_1.2fr] md:items-start md:p-8"
-                    >
-                      <div className="flex h-12 w-12 items-center justify-center rounded-xl border border-violet-400/20 bg-violet-400/[0.07] text-violet-300">
-                        <Icon size={20} />
+                    <StaggerItem key={item.title}>
+                      <article className="group grid gap-6 border border-white/[0.09] bg-white/[0.02] p-7 transition-all duration-300 hover:border-violet-400/30 md:grid-cols-[64px_1fr_1.2fr] md:items-start md:p-8">
+
+                        <div className="flex h-12 w-12 items-center justify-center border border-violet-400/20 bg-violet-400/[0.06] text-violet-300 transition-colors group-hover:bg-violet-400/[0.12]">
+                          <Icon size={20} />
+                        </div>
+
+                        <div>
+                          <h3 className="text-lg font-semibold text-white">
+                            {item.title}
+                          </h3>
+
+                          <p className="mt-3 text-sm leading-7 text-zinc-400">
+                            {item.description}
+                          </p>
+                        </div>
+
+                        <ul className="space-y-3">
+                          {item.points.map((point) => (
+                            <li
+                              key={point}
+                              className="flex items-start gap-3 text-sm leading-6 text-zinc-300"
+                            >
+                              <CheckCircle2
+                                size={15}
+                                className="mt-1 shrink-0 text-violet-300"
+                              />
+                              {point}
+                            </li>
+                          ))}
+                        </ul>
+
+                      </article>
+                    </StaggerItem>
+                  );
+                })}
+              </StaggerChildren>
+
+            </div>
+          </section>
+
+
+          {/* CHALLENGES */}
+
+          <section className="border-b border-white/[0.07] py-20 md:py-28">
+            <div className="portfolio-container">
+
+              <Reveal>
+                <div className="mb-12 max-w-2xl">
+                  <SectionLabel
+                    number={isInsightCore ? "08" : "07"}
+                    label="Problem Solving"
+                  />
+
+                  <h2 className="mt-7 text-3xl font-semibold leading-tight tracking-[-0.055em] text-white md:text-4xl">
+                    Engineering decisions that matter.
+                  </h2>
+                </div>
+              </Reveal>
+
+              <StaggerChildren
+                className="grid gap-5 md:grid-cols-2"
+                stagger={0.13}
+              >
+                {caseStudy.challenges.map((challenge) => (
+                  <StaggerItem key={challenge.title}>
+                    <article className="group h-full border border-white/[0.09] bg-white/[0.02] p-8 transition-all duration-500 hover:-translate-y-1 hover:border-violet-400/30 md:p-9">
+
+                      <div className="flex h-12 w-12 items-center justify-center border border-violet-400/20 bg-violet-400/[0.07] text-violet-300">
+                        <Wrench size={20} />
                       </div>
 
-                      <div>
-                        <h3 className="text-lg font-semibold text-white">
-                          {item.title}
-                        </h3>
-                        <p className="mt-3 text-sm leading-7 text-zinc-400">
-                          {item.description}
-                        </p>
-                      </div>
+                      <h3 className="mt-8 text-xl font-semibold text-white">
+                        {challenge.title}
+                      </h3>
 
-                      <ul className="space-y-3">
-                        {item.points.map((point) => (
+                      <p className="mt-4 text-sm leading-7 text-zinc-400">
+                        {challenge.description}
+                      </p>
+
+                      <ul className="mt-7 space-y-3">
+                        {challenge.points.map((point) => (
                           <li
                             key={point}
                             className="flex items-start gap-3 text-sm leading-6 text-zinc-300"
@@ -742,154 +1050,172 @@ async function ProjectDetailContent({
                           </li>
                         ))}
                       </ul>
+
                     </article>
-                  );
-                })}
-              </div>
-            </div>
-          </section>
-
-          <section className="border-t border-white/10 py-20 md:py-28">
-            <div className="portfolio-container">
-              <div className="mb-14 max-w-2xl">
-                <p className="eyebrow">06 / Problem Solving</p>
-                <h2 className="mt-5 text-3xl font-semibold tracking-tight text-white md:text-4xl">
-                  Engineering decisions that matter.
-                </h2>
-              </div>
-
-              <div className="grid gap-5 md:grid-cols-2">
-                {caseStudy.challenges.map((challenge) => (
-                  <article
-                    key={challenge.title}
-                    className="rounded-2xl border border-white/10 bg-white/[0.02] p-8 md:p-9"
-                  >
-                    <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-violet-400/20 bg-violet-400/10 text-violet-300">
-                      <Wrench size={19} />
-                    </div>
-                    <h3 className="mt-7 text-xl font-semibold text-white">
-                      {challenge.title}
-                    </h3>
-                    <p className="mt-4 text-sm leading-7 text-zinc-400">
-                      {challenge.description}
-                    </p>
-
-                    <ul className="mt-7 space-y-3">
-                      {challenge.points.map((point) => (
-                        <li
-                          key={point}
-                          className="flex items-start gap-3 text-sm leading-6 text-zinc-300"
-                        >
-                          <CheckCircle2
-                            size={15}
-                            className="mt-1 shrink-0 text-violet-300"
-                          />
-                          {point}
-                        </li>
-                      ))}
-                    </ul>
-                  </article>
+                  </StaggerItem>
                 ))}
-              </div>
+              </StaggerChildren>
+
             </div>
           </section>
+
         </>
       ) : (
-        <section className="border-t border-white/10 py-20 md:py-28">
-          <div className="portfolio-container grid gap-12 md:grid-cols-[1fr_2fr]">
-            <div>
-              <p className="eyebrow">01 / Overview</p>
-              <h2 className="mt-5 text-3xl font-semibold tracking-tight text-white">
-                About the project
-              </h2>
-            </div>
-            <div>
+
+        /* FALLBACK OVERVIEW */
+
+        <section className="border-b border-white/[0.07] py-20 md:py-28">
+          <div className="portfolio-container grid gap-12 md:grid-cols-[0.8fr_1.5fr]">
+
+            <Reveal>
+              <div>
+                <SectionLabel number="01" label="Overview" />
+
+                <h2 className="mt-7 text-3xl font-semibold tracking-tight text-white">
+                  About the project
+                </h2>
+              </div>
+            </Reveal>
+
+            <Reveal direction="right" delay={0.12}>
               <p className="text-base leading-8 text-zinc-400 md:text-lg">
                 {project.overview}
               </p>
-            </div>
+            </Reveal>
+
           </div>
         </section>
       )}
 
+
+      {/* ================================================== */}
       {/* TECHNOLOGIES */}
-      <section className="border-t border-white/10 py-20 md:py-28">
-        <div className="portfolio-container grid gap-12 md:grid-cols-[1fr_2fr]">
-          <div>
-            <p className="eyebrow">
-              {hasDetailedCaseStudy ? "07" : "02"} / Technology
-            </p>
-            <h2 className="mt-5 text-3xl font-semibold tracking-tight text-white">
-              Built with
-            </h2>
-          </div>
+      {/* ================================================== */}
 
-          <div>
-            <p className="mb-7 max-w-xl text-base leading-7 text-zinc-400">
-              Technologies and tools used in this project.
-            </p>
-            <div className="flex flex-wrap gap-3">
-              {project.technologies.map((technology) => (
-                <span
-                  key={technology}
-                  className="rounded-lg border border-white/10 bg-white/[0.03] px-4 py-3 text-sm text-zinc-300 transition-colors hover:border-violet-400/40 hover:text-white"
-                >
-                  {technology}
-                </span>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
+      <section className="border-b border-white/[0.07] py-20 md:py-28">
+        <div className="portfolio-container grid gap-12 md:grid-cols-[0.8fr_1.5fr]">
 
-      {/* MORE PROJECTS */}
-      <section className="border-t border-white/10 py-20 md:py-28">
-        <div className="portfolio-container">
-          <div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
+          <Reveal>
             <div>
-              <p className="eyebrow">Explore More</p>
-              <h2 className="mt-5 text-3xl font-semibold tracking-tight text-white md:text-4xl">
-                Other projects
+              <SectionLabel
+                number={hasDetailedCaseStudy ? "09" : "02"}
+                label="Technology"
+              />
+
+              <h2 className="mt-7 text-3xl font-semibold tracking-tight text-white md:text-4xl">
+                Built with.
               </h2>
             </div>
+          </Reveal>
 
-            <Link
-              href="/projects"
-              className="inline-flex items-center gap-2 text-sm text-zinc-400 transition-colors hover:text-white"
+          <div>
+            <Reveal direction="right">
+              <p className="mb-7 max-w-xl text-base leading-7 text-zinc-400">
+                Technologies and tools used to bring this project to life.
+              </p>
+            </Reveal>
+
+            <StaggerChildren
+              className="flex flex-wrap gap-3"
+              stagger={0.045}
             >
-              View all projects
-              <ArrowUpRight size={16} />
-            </Link>
-          </div>
-
-          <div className="mt-10 grid gap-4 md:grid-cols-2">
-            {otherProjects.map((item) => (
-              <Link
-                key={item.slug}
-                href={`/projects/${item.slug}`}
-                className="group rounded-xl border border-white/10 bg-white/[0.02] p-7 transition-all hover:border-violet-400/40 hover:bg-white/[0.04]"
-              >
-                <div className="flex items-center justify-between">
-                  <span className="text-xs text-zinc-500">
-                    {item.category}
+              {project.technologies.map((technology) => (
+                <StaggerItem key={technology}>
+                  <span className="inline-flex border border-white/[0.09] bg-white/[0.025] px-4 py-3 text-xs text-zinc-300 transition-all duration-300 hover:border-violet-400/40 hover:bg-violet-400/[0.06] hover:text-white">
+                    {technology}
                   </span>
-                  <ArrowUpRight
-                    size={18}
-                    className="text-zinc-500 transition-colors group-hover:text-violet-300"
-                  />
-                </div>
-
-                <h3 className="mt-8 text-xl font-semibold text-white transition-colors group-hover:text-violet-300">
-                  {item.title}
-                </h3>
-                <p className="mt-3 text-sm leading-7 text-zinc-400">
-                  {item.description}
-                </p>
-              </Link>
-            ))}
+                </StaggerItem>
+              ))}
+            </StaggerChildren>
           </div>
+
         </div>
       </section>
+
+
+      {/* ================================================== */}
+      {/* MORE PROJECTS */}
+      {/* ================================================== */}
+
+      <section className="relative overflow-hidden py-20 md:py-28">
+
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -right-40 bottom-0 h-[400px] w-[400px] rounded-full bg-violet-600/[0.06] blur-[140px]"
+        />
+
+        <div className="portfolio-container relative">
+
+          <Reveal>
+            <div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
+
+              <div>
+                <SectionLabel number="10" label="Explore More" />
+
+                <h2 className="mt-7 text-3xl font-semibold tracking-[-0.055em] text-white md:text-5xl">
+                  Other projects.
+                </h2>
+              </div>
+
+              <Link
+                href="/projects"
+                className="group inline-flex items-center gap-3 border-b border-white/15 pb-2 text-sm font-medium text-zinc-400 transition-colors hover:border-violet-400 hover:text-violet-300"
+              >
+                View all projects
+
+                <ArrowUpRight
+                  size={17}
+                  className="transition-transform duration-300 group-hover:-translate-y-1 group-hover:translate-x-1"
+                />
+              </Link>
+
+            </div>
+          </Reveal>
+
+          <StaggerChildren
+            className="mt-12 grid gap-5 md:grid-cols-2"
+            stagger={0.14}
+          >
+            {otherProjects.map((item) => (
+              <StaggerItem key={item.slug}>
+                <Link
+                  href={`/projects/${item.slug}`}
+                  className="group block h-full border border-white/[0.09] bg-white/[0.02] p-7 transition-all duration-500 hover:-translate-y-1 hover:border-violet-400/40 hover:bg-white/[0.04] md:p-9"
+                >
+
+                  <div className="flex items-center justify-between">
+                    <span className="text-[10px] font-semibold uppercase tracking-[0.18em] text-violet-300">
+                      {item.category}
+                    </span>
+
+                    <ArrowUpRight
+                      size={18}
+                      className="text-zinc-500 transition-all duration-300 group-hover:-translate-y-1 group-hover:translate-x-1 group-hover:text-violet-300"
+                    />
+                  </div>
+
+                  <h3 className="mt-9 text-2xl font-semibold tracking-[-0.045em] text-white transition-colors group-hover:text-violet-300">
+                    {item.title}
+                    <span className="text-violet-400">.</span>
+                  </h3>
+
+                  <p className="mt-4 text-sm leading-7 text-zinc-400">
+                    {item.description}
+                  </p>
+
+                  <div className="mt-8 flex items-center gap-2 text-xs font-medium text-zinc-500 transition-colors group-hover:text-violet-300">
+                    Explore project
+                    <ArrowUpRight size={14} />
+                  </div>
+
+                </Link>
+              </StaggerItem>
+            ))}
+          </StaggerChildren>
+
+        </div>
+      </section>
+
     </main>
   );
 }

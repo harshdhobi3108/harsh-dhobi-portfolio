@@ -1,3 +1,4 @@
+
 @import "tailwindcss";
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
@@ -286,6 +287,208 @@
 }
 
 /* -------------------------------------------------------
+   EDITORIAL MOTION — MARQUEE
+------------------------------------------------------- */
+
+.motion-marquee {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.motion-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: portfolio-marquee 34s linear infinite;
+  will-change: transform;
+}
+
+.motion-marquee-group {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: clamp(1.5rem, 4vw, 4rem);
+  padding-inline: clamp(1.5rem, 4vw, 4rem);
+  color: rgba(228, 222, 242, 0.72);
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  white-space: nowrap;
+}
+
+.motion-marquee-group i {
+  width: 6px;
+  height: 6px;
+  flex: none;
+  border: 1px solid var(--accent-violet);
+  border-radius: 50%;
+  background: rgba(161, 138, 232, 0.28);
+  box-shadow: 0 0 14px rgba(161, 138, 232, 0.35);
+}
+
+.motion-marquee:hover .motion-marquee-track {
+  animation-play-state: paused;
+}
+
+@keyframes portfolio-marquee {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* -------------------------------------------------------
+   INTERACTIVE PROJECT HOVER
+------------------------------------------------------- */
+
+.project-card {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.project-card img {
+  transition:
+    transform 900ms cubic-bezier(0.22, 1, 0.36, 1),
+    filter 700ms ease;
+  will-change: transform;
+}
+
+.project-card:hover img {
+  transform: scale(1.045);
+}
+
+.project-card .project-arrow {
+  transition:
+    transform 350ms cubic-bezier(0.22, 1, 0.36, 1),
+    color 350ms ease;
+}
+
+.project-card:hover .project-arrow {
+  transform: translate(4px, -4px);
+  color: var(--accent-violet);
+}
+
+.project-card .project-number {
+  transition:
+    color 350ms ease,
+    transform 350ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.project-card:hover .project-number {
+  color: var(--accent-violet);
+  transform: translateX(4px);
+}
+
+/* -------------------------------------------------------
+   INTERACTIVE LINKS
+------------------------------------------------------- */
+
+.interactive-link {
+  transition:
+    color 250ms ease,
+    opacity 250ms ease;
+}
+
+.interactive-link:hover {
+  color: var(--accent-violet);
+}
+
+.interactive-link .link-arrow {
+  display: inline-block;
+  transition: transform 250ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.interactive-link:hover .link-arrow {
+  transform: translate(3px, -3px);
+}
+
+/* -------------------------------------------------------
+   IMAGE INTERACTION
+------------------------------------------------------- */
+
+.image-reveal {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.image-reveal img {
+  transition:
+    transform 1s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 600ms ease;
+}
+
+.image-reveal:hover img {
+  transform: scale(1.035);
+}
+
+/* -------------------------------------------------------
+   DECORATIVE AMBIENT EFFECTS
+------------------------------------------------------- */
+
+.ambient-glow {
+  position: absolute;
+  pointer-events: none;
+  border-radius: 999px;
+  background: var(--accent-violet);
+  opacity: 0.1;
+  filter: blur(100px);
+  will-change: opacity;
+}
+
+.ambient-glow-slow {
+  animation: ambient-pulse 8s ease-in-out infinite alternate;
+}
+
+@keyframes ambient-pulse {
+  from {
+    opacity: 0.06;
+    transform: scale(0.95);
+  }
+
+  to {
+    opacity: 0.13;
+    transform: scale(1.08);
+  }
+}
+
+/* -------------------------------------------------------
+   PAGE / SECTION TRANSITIONS
+------------------------------------------------------- */
+
+.motion-safe-fade {
+  animation: portfolio-fade-in 800ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes portfolio-fade-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0);
+  }
+
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+/* -------------------------------------------------------
+   SELECTION / POLISH
+------------------------------------------------------- */
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 350ms;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* -------------------------------------------------------
    MOTION ACCESSIBILITY
 ------------------------------------------------------- */
 
@@ -297,6 +500,17 @@
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+    scroll-timeline: none !important;
+  }
+
+  .motion-marquee-track {
+    animation: none !important;
+    transform: none !important;
+  }
+
+  .project-card img,
+  .image-reveal img {
+    transform: none !important;
   }
 }
 
@@ -307,5 +521,65 @@
 @media (max-width: 640px) {
   .portfolio-container {
     width: min(calc(100% - 2rem), var(--container-width));
+  }
+
+  .motion-marquee-group {
+    gap: 1.5rem;
+    font-size: 9px;
+  }
+
+  .project-card:hover img,
+  .image-reveal:hover img {
+    transform: none;
+  }
+}
+
+/* -------------------------------------------------------
+   TOUCH DEVICES
+------------------------------------------------------- */
+
+@media (hover: none) {
+  .motion-marquee:hover .motion-marquee-track {
+    animation-play-state: running;
+  }
+
+  .project-card:hover img,
+  .image-reveal:hover img {
+    transform: none;
+  }
+}
+
+
+@keyframes navReveal {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes brandGlow {
+  0%,
+  100% {
+    box-shadow: 0 0 12px rgba(139, 92, 246, 0.04);
+  }
+
+  50% {
+    box-shadow: 0 0 24px rgba(139, 92, 246, 0.17);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }

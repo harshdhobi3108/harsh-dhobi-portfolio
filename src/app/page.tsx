@@ -1,21 +1,24 @@
 
 import type { Metadata } from "next";
+import type { ReactNode } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import {
+  ArrowDown,
   ArrowDownRight,
   ArrowUpRight,
+  BriefcaseBusiness,
+  CalendarDays,
+  ChartNoAxesCombined,
   Code2,
   Database,
-  Layers3,
-  Monitor,
-  Terminal,
-  ChartNoAxesCombined,
-  GraduationCap,
-  BriefcaseBusiness,
   Download,
-  CalendarDays,
+  GraduationCap,
+  Layers3,
+  MapPin,
+  Monitor,
   ShieldCheck,
+  Terminal,
 } from "lucide-react";
 
 import { projects } from "@/data/projects";
@@ -25,39 +28,44 @@ import { experience } from "@/data/experience";
 import {
   homeSkillGroups,
   totalSkills,
-  technologyMarks,
 } from "@/data/skills";
+
+import {
+  Reveal,
+  StaggerChildren,
+  StaggerItem,
+} from "@/components/reveal";
 
 export const metadata: Metadata = {
   title: {
-    absolute: "Harsh Dhobi | Software Engineer & Full-Stack Developer",
+    absolute: "Harsh Dhobi — Software Engineer & Full-Stack Developer",
   },
   description:
-    "Explore the portfolio of Harsh Dhobi, a Computer Engineering graduate and software developer from Gujarat, India. Discover full-stack web applications, software projects, technical skills, certifications, and professional experience.",
+    "I'm Harsh Dhobi, a software engineer from Gujarat, India. Explore my work in full-stack development, application engineering, and data-driven software.",
   alternates: {
     canonical: "/",
   },
   openGraph: {
-    title: "Harsh Dhobi | Software Engineer & Full-Stack Developer",
+    title: "Harsh Dhobi — Software Engineer",
     description:
-      "Discover Harsh Dhobi's software development portfolio, featuring full-stack applications, practical software projects, technical skills, certifications, and professional experience.",
+      "Selected software projects, engineering experience, and the ideas behind my work.",
     url: "/",
     type: "website",
-    siteName: "Harsh Dhobi Portfolio",
+    siteName: "Harsh Dhobi",
     images: [
       {
         url: "/profile.jpg",
         width: 1200,
         height: 630,
-        alt: "Harsh Dhobi - Software Engineer Portfolio",
+        alt: "Harsh Dhobi",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Harsh Dhobi | Software Engineer & Full-Stack Developer",
+    title: "Harsh Dhobi — Software Engineer",
     description:
-      "Explore software projects, technical skills, certifications, and professional experience by Harsh Dhobi.",
+      "Selected software projects, engineering experience, and the ideas behind my work.",
     images: ["/profile.jpg"],
   },
 };
@@ -74,8 +82,6 @@ const certifications = [
     focus: ["Java", "Object-Oriented Programming"],
     verificationUrl: "https://coursera.org/verify/8GWYXDVLKAUT",
     credentialId: "8GWYXDVLKAUT",
-    initials: "UP",
-    category: "Programming",
   },
   {
     number: "02",
@@ -86,38 +92,62 @@ const certifications = [
     focus: ["Node.js", "MongoDB", "Backend Development"],
     verificationUrl: "https://coursera.org/verify/J7N8VJIBSJR4",
     credentialId: "J7N8VJIBSJR4",
-    initials: "IBM",
-    category: "Backend Development",
   },
 ];
 
-function LinkedInIcon({ size = 15 }: { size?: number }) {
-  return (
-    <svg
-      xmlns="http://www.w3.org/2000/svg"
-      width={size}
-      height={size}
-      viewBox="0 0 24 24"
-      fill="currentColor"
-      aria-hidden="true"
-    >
-      <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.049c.476-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286ZM5.337 7.433a2.062 2.062 0 1 1 0-4.124 2.062 2.062 0 0 1 0 4.124ZM7.119 20.452H3.555V9h3.564v11.452ZM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003Z" />
-    </svg>
-  );
-}
+const iconMap = {
+  code: Code2,
+  monitor: Monitor,
+  terminal: Terminal,
+  database: Database,
+  layers: Layers3,
+  chart: ChartNoAxesCombined,
+};
 
-function Eyebrow({
+function SectionLabel({
+  index,
   children,
-  number,
 }: {
-  children: React.ReactNode;
-  number?: string;
+  index: string;
+  children: ReactNode;
 }) {
   return (
     <div className="flex items-center gap-3 text-[10px] font-medium uppercase tracking-[0.2em] text-zinc-500">
-      {number && <span className="font-mono text-violet-300">{number}</span>}
-      <span className="h-px w-7 bg-violet-400/60" />
-      {children}
+      <span className="font-mono text-violet-300">{index}</span>
+      <span className="h-px w-8 bg-violet-300/50" />
+      <span>{children}</span>
+    </div>
+  );
+}
+
+function Marquee() {
+  const items = [
+    "BUILD WITH INTENT",
+    "ENGINEER WITH CURIOSITY",
+    "DESIGN FOR PEOPLE",
+    "SHIP REAL PRODUCTS",
+  ];
+
+  return (
+    <div
+      className="motion-marquee border-y border-white/[0.08] bg-[#100f14] py-4"
+      aria-label="Software engineering, product development, and digital experiences"
+    >
+      <div className="motion-marquee-track" aria-hidden="true">
+        {[0, 1].map((group) => (
+          <div className="motion-marquee-group" key={group}>
+            {items.map((item) => (
+              <span
+                key={`${group}-${item}`}
+                className="inline-flex items-center gap-[clamp(1.5rem,4vw,4rem)]"
+              >
+                <span>{item}</span>
+                <i />
+              </span>
+            ))}
+          </div>
+        ))}
+      </div>
     </div>
   );
 }
@@ -126,157 +156,181 @@ function Hero() {
   return (
     <section
       id="home"
-      className="relative overflow-hidden border-b border-white/[0.08] bg-[#09090d]"
+      className="relative isolate overflow-hidden bg-[#0b0a0f]"
     >
-      <div className="pointer-events-none absolute right-[-15%] top-[-25%] h-[700px] w-[700px] rounded-full border border-violet-300/[0.055]" />
-      <div className="pointer-events-none absolute right-[-7%] top-[-12%] h-[520px] w-[520px] rounded-full border border-violet-300/[0.055]" />
-      <div className="pointer-events-none absolute right-[4%] top-0 h-[350px] w-[350px] rounded-full bg-violet-600/[0.07] blur-[130px]" />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 opacity-[0.16]"
+        style={{
+          backgroundImage:
+            "linear-gradient(rgba(255,255,255,.07) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.07) 1px, transparent 1px)",
+          backgroundSize: "76px 76px",
+          maskImage: "linear-gradient(to bottom, black, transparent 85%)",
+        }}
+      />
 
-      <div className="portfolio-container relative grid min-h-[720px] items-center gap-14 pb-20 pt-24 lg:grid-cols-[1fr_270px] lg:gap-16 lg:py-28">
-        <div>
-          <div className="flex flex-wrap items-center gap-4">
-            <Eyebrow>Software engineering portfolio</Eyebrow>
-            <span className="h-1 w-1 rounded-full bg-zinc-700" />
-            <span className="text-[10px] uppercase tracking-[0.15em] text-zinc-500">
-              India
-            </span>
+      <div
+        aria-hidden="true"
+        className="ambient-glow ambient-glow-slow -right-40 top-10 h-[550px] w-[550px]"
+      />
+
+      <div className="portfolio-container relative pb-16 pt-20 sm:pb-20 sm:pt-28 lg:pb-24 lg:pt-32">
+        <div className="grid items-center gap-14 lg:grid-cols-[1fr_340px] lg:gap-20">
+          <div className="min-w-0">
+            <Reveal delay={0.05}>
+              <div className="flex flex-wrap items-center gap-3">
+                <span className="inline-flex items-center gap-2 rounded-full border border-violet-300/20 bg-violet-300/[0.07] px-3 py-2 text-[10px] font-medium uppercase tracking-[0.15em] text-violet-200">
+                  <span className="h-1.5 w-1.5 rounded-full bg-violet-300" />
+                  {siteConfig.availability}
+                </span>
+
+                <span className="text-[10px] uppercase tracking-[0.16em] text-zinc-600">
+                  Based in {siteConfig.location}
+                </span>
+              </div>
+            </Reveal>
+
+            <Reveal delay={0.15}>
+              <p className="mt-12 font-mono text-xs tracking-[0.12em] text-zinc-500 sm:mt-16">
+                SOFTWARE ENGINEER / FULL-STACK DEVELOPER
+              </p>
+            </Reveal>
+
+            <Reveal delay={0.22}>
+              <h1 className="mt-5 text-[clamp(4.4rem,10.5vw,9.7rem)] font-semibold leading-[0.82] tracking-[-0.095em] text-[#f1eff4]">
+                Harsh
+                <br />
+                <span className="relative inline-block pl-[0.13em] text-violet-300">
+                  Dhobi
+                  <span className="text-zinc-600">.</span>
+                </span>
+              </h1>
+            </Reveal>
+
+            <Reveal delay={0.32}>
+              <div className="mt-12 grid gap-8 border-t border-white/[0.12] pt-7 sm:mt-16 sm:grid-cols-[1fr_auto] sm:items-end">
+                <div className="max-w-xl">
+                  <p className="text-xl font-medium leading-[1.45] tracking-[-0.045em] text-zinc-100 sm:text-2xl lg:text-[27px]">
+                    I turn complex ideas into{" "}
+                    <span className="text-violet-300">
+                      software people can actually use.
+                    </span>
+                  </p>
+
+                  <p className="mt-5 max-w-lg text-sm leading-8 text-zinc-500">
+                    I build full-stack applications, connect systems,
+                    work with data, and care about the details that
+                    make a digital product useful beyond the demo.
+                  </p>
+                </div>
+
+                <div className="flex flex-wrap gap-5 sm:flex-col sm:items-start">
+                  <Link
+                    href="#selected-work"
+                    className="group inline-flex items-center gap-3 border-b border-violet-300/60 pb-2 text-[11px] font-semibold uppercase tracking-[0.13em] text-white transition-colors hover:text-violet-300"
+                  >
+                    Explore my work
+                    <ArrowDownRight
+                      size={15}
+                      className="transition-transform group-hover:translate-x-1 group-hover:translate-y-1"
+                    />
+                  </Link>
+
+                  <a
+                    href="/resume.pdf"
+                    download="Harsh-Dhobi-CV.pdf"
+                    className="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.13em] text-zinc-500 transition-colors hover:text-white"
+                  >
+                    <Download size={14} />
+                    Download CV
+                  </a>
+                </div>
+              </div>
+            </Reveal>
           </div>
 
-          <h1 className="mt-12 text-[clamp(5rem,13vw,11.5rem)] font-semibold leading-[0.76] tracking-[-0.105em] text-[#f0eef2]">
-            Harsh
-            <br />
-            <span className="relative inline-block pl-[0.16em] text-violet-300">
-              Dhobi<span className="text-zinc-600">.</span>
-            </span>
-          </h1>
+          <Reveal direction="right" delay={0.2}>
+            <div className="relative mx-auto w-full max-w-[340px] lg:mx-0">
+              <div className="absolute -right-4 -top-4 h-24 w-24 border-r border-t border-violet-300/40" />
+              <div className="absolute -bottom-4 -left-4 h-24 w-24 border-b border-l border-violet-300/40" />
 
-          <div className="mt-14 grid gap-8 border-t border-white/[0.1] pt-8 sm:grid-cols-[1fr_auto] sm:items-end">
-            <div className="max-w-xl">
-              <p className="text-xl font-medium leading-relaxed tracking-[-0.035em] text-zinc-100 sm:text-2xl">
-                Building software that connects{" "}
-                <span className="text-violet-300">ideas</span> with{" "}
-                <span className="text-violet-300">real-world use.</span>
-              </p>
-
-              <p className="mt-5 max-w-lg text-sm leading-8 text-zinc-500">
-                Computer Engineering graduate exploring full-stack
-                development, application engineering, and thoughtful
-                digital experiences.
-              </p>
-            </div>
-
-            <div className="flex flex-wrap items-center gap-5">
-              <Link
-                href="#work"
-                className="group inline-flex w-fit items-center gap-3 border-b border-violet-300/50 pb-3 text-xs font-semibold uppercase tracking-[0.13em] text-zinc-200 transition-colors hover:text-violet-300"
-              >
-                Explore selected work
-                <ArrowUpRight
-                  size={15}
-                  className="transition-transform group-hover:translate-x-1 group-hover:-translate-y-1"
+              <div className="image-reveal relative aspect-[4/5] overflow-hidden border border-white/10 bg-[#19151f]">
+                <Image
+                  src="/profile.jpg"
+                  alt="Portrait of Harsh Dhobi"
+                  fill
+                  priority
+                  sizes="(max-width: 1024px) 80vw, 340px"
+                  className="object-cover object-center"
                 />
-              </Link>
 
-              <a
-                href="/resume.pdf"
-                download="Harsh-Dhobi-CV.pdf"
-                className="inline-flex items-center gap-2 border-b border-violet-300/50 pb-3 text-xs font-semibold uppercase tracking-[0.13em] text-violet-300 transition-colors hover:text-white"
-              >
-                <Download size={14} />
-                Download CV
-              </a>
+                <div className="absolute inset-0 bg-gradient-to-t from-[#0b0a0f]/90 via-transparent to-transparent" />
+
+                <div className="absolute bottom-0 left-0 right-0 p-5 sm:p-6">
+                  <p className="font-mono text-[9px] uppercase tracking-[0.2em] text-violet-200">
+                    A little about me
+                  </p>
+                  <p className="mt-2 text-lg font-medium tracking-tight text-white">
+                    Building with purpose.
+                  </p>
+                  <p className="mt-1 text-xs text-zinc-400">
+                    Engineering · Product · Curiosity
+                  </p>
+                </div>
+              </div>
+
+              <div className="mt-7 flex items-center justify-between border-b border-white/10 pb-4">
+                <div>
+                  <p className="font-mono text-[9px] uppercase tracking-[0.17em] text-zinc-600">
+                    Currently focused on
+                  </p>
+                  <p className="mt-2 text-xs text-zinc-300">
+                    Full-stack product development
+                  </p>
+                </div>
+                <MapPin size={17} className="text-violet-300" />
+              </div>
+
+              <div className="mt-5 flex items-center gap-5">
+                <a
+                  href={siteConfig.social.github}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="interactive-link text-[10px] uppercase tracking-[0.13em] text-zinc-500"
+                >
+                  GitHub ↗
+                </a>
+                <a
+                  href={siteConfig.social.linkedin}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="interactive-link text-[10px] uppercase tracking-[0.13em] text-zinc-500"
+                >
+                  LinkedIn ↗
+                </a>
+              </div>
             </div>
-          </div>
+          </Reveal>
         </div>
 
-        <aside className="relative flex flex-col justify-between gap-10 border-l border-white/[0.1] pl-7 lg:min-h-[450px]">
-          <div>
-            <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-zinc-600">
-              01 / Profile
+        <Reveal delay={0.3}>
+          <div className="mt-20 flex flex-wrap items-center justify-between gap-5 border-t border-white/[0.1] pt-5 sm:mt-28">
+            <p className="font-mono text-[9px] uppercase tracking-[0.2em] text-zinc-600">
+              Independent thinking. Practical engineering.
             </p>
 
-            <div className="group relative mt-7 aspect-[4/5] w-36 overflow-hidden border border-violet-300/30 bg-[#17131f]">
-              <Image
-                src="/profile.jpg"
-                alt="Portrait of Harsh Dhobi"
-                fill
-                priority
-                sizes="144px"
-                className="object-cover object-center transition duration-700 group-hover:scale-105"
+            <Link
+              href="#introduction"
+              className="group inline-flex items-center gap-3 text-[10px] uppercase tracking-[0.16em] text-zinc-500 transition-colors hover:text-violet-300"
+            >
+              Scroll to explore
+              <ArrowDown
+                size={14}
+                className="transition-transform group-hover:translate-y-1"
               />
-              <div className="pointer-events-none absolute inset-0 ring-1 ring-inset ring-white/10" />
-            </div>
-
-            <p className="mt-5 text-sm font-medium text-white">
-              {siteConfig.title}
-            </p>
-            <p className="mt-2 text-xs leading-6 text-zinc-500">
-              Interested in engineering useful, maintainable, and accessible
-              software.
-            </p>
+            </Link>
           </div>
-
-          <div>
-            <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-zinc-600">
-              02 / Location
-            </p>
-            <p className="mt-4 text-sm text-zinc-200">
-              {siteConfig.location}
-            </p>
-          </div>
-
-          <div>
-            <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-zinc-600">
-              03 / Education
-            </p>
-            <p className="mt-4 text-sm text-zinc-200">
-              Computer Engineering
-            </p>
-            <p className="mt-1 text-xs text-zinc-500">CHARUSAT UNIVERSITY</p>
-          </div>
-
-          <div className="flex flex-wrap items-center gap-5">
-            <a
-              href={siteConfig.social.github}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Visit Harsh Dhobi on GitHub"
-              className="inline-flex w-fit items-center gap-2 text-xs text-violet-300 no-underline transition-colors hover:text-white"
-            >
-              <Code2 size={15} />
-              GitHub profile
-              <ArrowUpRight size={13} />
-            </a>
-
-            <a
-              href={siteConfig.social.linkedin}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Visit Harsh Dhobi on LinkedIn"
-              className="inline-flex w-fit items-center gap-2 text-xs text-violet-300 no-underline transition-colors hover:text-white"
-            >
-              <LinkedInIcon size={15} />
-              LinkedIn profile
-              <ArrowUpRight size={13} />
-            </a>
-          </div>
-        </aside>
-      </div>
-
-      <div className="border-t border-white/[0.08]">
-        <div className="portfolio-container flex flex-wrap items-center justify-between gap-4 py-4">
-          <span className="text-[9px] uppercase tracking-[0.2em] text-zinc-600">
-            Software / Engineering / Development
-          </span>
-
-          <Link
-            href="#about"
-            className="inline-flex items-center gap-2 text-[10px] uppercase tracking-[0.16em] text-zinc-500 transition-colors hover:text-violet-300"
-          >
-            Scroll to discover
-            <ArrowDownRight size={14} />
-          </Link>
-        </div>
+        </Reveal>
       </div>
     </section>
   );
@@ -284,371 +338,534 @@ function Hero() {
 
 function Introduction() {
   return (
-    <section id="about" className="section-spacing scroll-mt-24">
+    <section
+      id="introduction"
+      className="scroll-mt-24 border-b border-white/[0.08] bg-[#100f14] py-24 sm:py-32"
+    >
       <div className="portfolio-container">
-        <Eyebrow number="01">A little about me</Eyebrow>
+        <Reveal>
+          <SectionLabel index="01">The person behind the code</SectionLabel>
+        </Reveal>
 
-        <div className="mt-12 grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-24">
-          <h2 className="max-w-md text-4xl font-medium leading-[1.08] tracking-[-0.065em] text-[#f0eef2] sm:text-5xl md:text-6xl">
-            Curious by nature.
-            <span className="text-violet-300"> Driven by building.</span>
-          </h2>
+        <div className="mt-12 grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-24">
+          <Reveal direction="left">
+            <div>
+              <h2 className="max-w-xl text-4xl font-medium leading-[1.08] tracking-[-0.07em] text-white sm:text-5xl lg:text-6xl">
+                I like solving the{" "}
+                <span className="text-violet-300">whole problem.</span>
+              </h2>
 
-          <div className="lg:pt-2">
-            <p className="text-lg leading-9 tracking-[-0.025em] text-zinc-200">
-              I&apos;m a Computer Engineering graduate from CHARUSAT with
-              an interest in building practical software products and
-              understanding how technology solves problems.
-            </p>
+              <p className="mt-8 max-w-sm text-sm leading-8 text-zinc-500">
+                From understanding the requirement to shipping the
+                finished feature, I enjoy seeing how all the pieces
+                of a product fit together.
+              </p>
+            </div>
+          </Reveal>
 
-            <p className="mt-7 text-sm leading-8 text-zinc-500">
-              My development work covers full-stack web applications,
-              database-driven systems, and data-oriented projects. I enjoy
-              working across the development process — from understanding
-              requirements and structuring an application to implementing
-              features and refining the user experience.
-            </p>
+          <Reveal direction="right" delay={0.1}>
+            <div className="space-y-6 lg:pt-2">
+              <p className="text-lg leading-9 tracking-[-0.025em] text-zinc-200">
+                I&apos;m a Computer Engineering graduate from
+                CHARUSAT. My work sits across full-stack web
+                development, database-driven applications, and
+                data-oriented software.
+              </p>
 
-            <p className="mt-5 text-sm leading-8 text-zinc-500">
-              I value clear thinking, maintainable code, and products that
-              make sense to the people who use them.
-            </p>
+              <p className="text-sm leading-8 text-zinc-500">
+                I enjoy building things that solve practical problems:
+                applications with real workflows, thoughtful interfaces,
+                reliable backend logic, and data that supports better
+                decisions. I&apos;m interested in understanding not
+                just how something works, but why it should work that way.
+              </p>
 
-            <Link
-              href="/about"
-              className="mt-9 inline-flex items-center gap-3 border-b border-violet-300/40 pb-2 text-xs font-semibold uppercase tracking-[0.14em] text-violet-300 transition-colors hover:text-white"
-            >
-              More about my background
-              <ArrowUpRight size={14} />
-            </Link>
-          </div>
+              <p className="text-sm leading-8 text-zinc-500">
+                I care about clean implementation, useful details,
+                maintainable systems, and the experience of the person
+                using what I build.
+              </p>
+
+              <Link
+                href="/about"
+                className="group inline-flex items-center gap-3 border-b border-violet-300/40 pb-2 pt-4 text-[11px] font-semibold uppercase tracking-[0.14em] text-violet-300 transition-colors hover:text-white"
+              >
+                More about my background
+                <ArrowUpRight
+                  size={15}
+                  className="transition-transform group-hover:translate-x-1 group-hover:-translate-y-1"
+                />
+              </Link>
+            </div>
+          </Reveal>
         </div>
+
+        <StaggerChildren
+          className="mt-20 grid grid-cols-2 border-y border-white/[0.1] sm:grid-cols-4"
+          delay={0.05}
+          stagger={0.1}
+        >
+          {[
+            { value: "04", label: "Featured projects" },
+            { value: String(totalSkills).padStart(2, "0"), label: "Technologies" },
+            { value: "02", label: "Internship experiences" },
+            { value: "01", label: "Engineering degree" },
+          ].map((item, index) => (
+            <StaggerItem key={item.label}>
+              <div
+                className={`py-7 sm:py-8 ${
+                  index % 2 === 0 ? "pr-5" : "pl-5 sm:pl-8"
+                } ${
+                  index < 2
+                    ? "border-b border-white/[0.08] sm:border-b-0"
+                    : ""
+                } ${
+                  index === 1 || index === 3
+                    ? "border-l border-white/[0.08] sm:pl-8"
+                    : ""
+                } ${
+                  index === 2
+                    ? "sm:border-l sm:border-white/[0.08] sm:pl-8"
+                    : ""
+                }`}
+              >
+                <p className="text-3xl font-medium tracking-[-0.07em] text-white sm:text-4xl">
+                  {item.value}
+                </p>
+                <p className="mt-2 text-[9px] uppercase tracking-[0.15em] text-zinc-600 sm:text-[10px]">
+                  {item.label}
+                </p>
+              </div>
+            </StaggerItem>
+          ))}
+        </StaggerChildren>
       </div>
     </section>
   );
 }
 
-function Work() {
+function SelectedWork() {
   return (
     <section
-      id="work"
-      className="section-spacing scroll-mt-24 border-y border-white/[0.08] bg-[#101014]"
+      id="selected-work"
+      className="scroll-mt-24 bg-[#0b0a0f] py-24 sm:py-32"
     >
       <div className="portfolio-container">
-        <div className="flex flex-col justify-between gap-8 md:flex-row md:items-end">
-          <div>
-            <Eyebrow number="02">Selected projects</Eyebrow>
-            <h2 className="mt-8 max-w-2xl text-4xl font-medium leading-[1.08] tracking-[-0.065em] text-white sm:text-5xl md:text-6xl">
-              Work shaped by{" "}
-              <span className="text-violet-300">curiosity.</span>
-            </h2>
-          </div>
+        <div className="flex flex-col justify-between gap-8 sm:flex-row sm:items-end">
+          <Reveal>
+            <div>
+              <SectionLabel index="02">Selected work / 2025—2026</SectionLabel>
+              <h2 className="mt-8 max-w-2xl text-4xl font-medium leading-[1.04] tracking-[-0.075em] text-white sm:text-5xl lg:text-7xl">
+                Things I&apos;ve{" "}
+                <span className="text-violet-300">put into the world.</span>
+              </h2>
+            </div>
+          </Reveal>
 
-          <Link
-            href="/projects"
-            className="inline-flex w-fit items-center gap-2 border-b border-white/20 pb-2 text-xs uppercase tracking-[0.14em] text-zinc-300 transition-colors hover:border-violet-300 hover:text-violet-300"
-          >
-            All projects <ArrowUpRight size={14} />
-          </Link>
+          <Reveal delay={0.12}>
+            <Link
+              href="/projects"
+              className="group inline-flex w-fit items-center gap-3 border-b border-white/20 pb-2 text-[10px] font-semibold uppercase tracking-[0.15em] text-zinc-400 transition-colors hover:border-violet-300 hover:text-violet-300"
+            >
+              View all projects
+              <ArrowUpRight
+                size={15}
+                className="transition-transform group-hover:translate-x-1 group-hover:-translate-y-1"
+              />
+            </Link>
+          </Reveal>
         </div>
 
-        <div className="mt-16 grid gap-x-6 gap-y-14 md:grid-cols-2">
+        <StaggerChildren
+          className="mt-16 space-y-20 sm:mt-20 sm:space-y-28"
+          delay={0.05}
+          stagger={0.16}
+        >
           {featuredProjects.map((project, index) => {
             const preview = project.screenshots?.[0];
+            const reverse = index % 2 !== 0;
 
             return (
-              <article key={project.slug} className="group min-w-0">
-                <Link
-                  href={`/projects/${project.slug}`}
-                  className="block overflow-hidden border border-white/[0.08] bg-[#15141a] transition-colors group-hover:border-violet-300/30"
-                  aria-label={`View ${project.title}`}
-                >
-                  <div className="relative aspect-video overflow-hidden bg-[#111116]">
-                    {preview ? (
-                      <Image
-                        src={preview.src}
-                        alt={preview.alt || `${project.title} project screenshot`}
-                        fill
-                        sizes="(max-width: 768px) 100vw, 50vw"
-                        className="object-contain p-2 transition-transform duration-700 group-hover:scale-[1.025] sm:p-3"
-                      />
-                    ) : (
-                      <div className="flex h-full items-center justify-center">
-                        <span className="text-sm text-zinc-500">
+              <StaggerItem key={project.slug}>
+                <article className="group grid items-center gap-8 lg:grid-cols-12 lg:gap-12">
+                  <Link
+                    href={`/projects/${project.slug}`}
+                    aria-label={`Explore ${project.title} case study`}
+                    className={`project-card relative block min-w-0 border border-white/[0.1] bg-[#15131a] lg:col-span-7 ${
+                      reverse ? "lg:col-start-6 lg:row-start-1" : ""
+                    }`}
+                  >
+                    <div className="relative aspect-[1.35/1] overflow-hidden sm:aspect-[1.5/1]">
+                      {preview ? (
+                        <Image
+                          src={preview.src}
+                          alt={preview.alt || `${project.title} application preview`}
+                          fill
+                          sizes="(max-width: 1024px) 100vw, 65vw"
+                          className="object-contain bg-[#121116] p-3 sm:p-6"
+                        />
+                      ) : (
+                        <div className="flex h-full items-center justify-center text-sm text-zinc-500">
                           Project preview unavailable
+                        </div>
+                      )}
+
+                      <div className="absolute left-4 top-4 flex items-center gap-2 border border-white/10 bg-[#0b0a0f]/80 px-3 py-2 backdrop-blur">
+                        <span className="project-number font-mono text-[9px] text-violet-300">
+                          {String(index + 1).padStart(2, "0")}
+                        </span>
+                        <span className="text-[9px] uppercase tracking-[0.14em] text-zinc-300">
+                          Featured project
                         </span>
                       </div>
-                    )}
 
-                    <span className="absolute bottom-4 right-4 bg-[#09090d]/80 px-3 py-1.5 font-mono text-[9px] tracking-[0.15em] text-zinc-300 backdrop-blur">
-                      {String(index + 1).padStart(2, "0")} / PROJECT
-                    </span>
-                  </div>
-                </Link>
+                      <div className="absolute bottom-4 right-4 flex h-11 w-11 items-center justify-center border border-white/20 bg-[#0b0a0f]/80 text-white backdrop-blur transition-all duration-300 group-hover:border-violet-300 group-hover:bg-violet-300 group-hover:text-black">
+                        <ArrowUpRight
+                          size={19}
+                          className="project-arrow"
+                        />
+                      </div>
+                    </div>
+                  </Link>
 
-                <div className="flex items-start justify-between gap-5 pt-6">
-                  <div className="min-w-0">
-                    <p className="text-[9px] uppercase tracking-[0.18em] text-violet-300">
+                  <div
+                    className={`min-w-0 lg:col-span-5 ${
+                      reverse
+                        ? "lg:col-start-1 lg:row-start-1 lg:pl-0"
+                        : "lg:pl-3"
+                    }`}
+                  >
+                    <div className="flex items-center gap-3">
+                      <span className="project-number font-mono text-[10px] text-violet-300">
+                        {String(index + 1).padStart(2, "0")}
+                      </span>
+                      <span className="h-px w-7 bg-white/20" />
+                      <span className="text-[9px] uppercase tracking-[0.15em] text-zinc-600">
+                        {project.year}
+                      </span>
+                    </div>
+
+                    <p className="mt-7 text-[9px] font-semibold uppercase tracking-[0.16em] text-violet-300">
                       {project.category}
                     </p>
 
-                    <h3 className="mt-3 text-2xl font-medium tracking-[-0.045em] text-white transition-colors group-hover:text-violet-200">
+                    <h3 className="mt-3 text-3xl font-medium tracking-[-0.065em] text-white transition-colors group-hover:text-violet-200 sm:text-4xl lg:text-5xl">
                       {project.title}
                     </h3>
 
-                    <p className="mt-3 max-w-md text-sm leading-7 text-zinc-500">
+                    <p className="mt-5 text-sm leading-8 text-zinc-500">
                       {project.description}
                     </p>
 
-                    <div className="mt-5 flex flex-wrap gap-2">
-                      {project.technologies.map((technology) => (
+                    <div className="mt-7 flex flex-wrap gap-2">
+                      {project.technologies.slice(0, 5).map((technology) => (
                         <span
                           key={technology}
-                          className="border border-white/10 px-2.5 py-1.5 text-[9px] text-zinc-400"
+                          className="border border-white/[0.1] px-3 py-2 text-[9px] text-zinc-400"
                         >
                           {technology}
                         </span>
                       ))}
+                      {project.technologies.length > 5 && (
+                        <span className="px-2 py-2 font-mono text-[9px] text-zinc-600">
+                          +{project.technologies.length - 5}
+                        </span>
+                      )}
+                    </div>
+
+                    <div className="mt-9 flex flex-wrap items-center gap-5">
+                      <Link
+                        href={`/projects/${project.slug}`}
+                        className="group/link inline-flex items-center gap-3 border-b border-violet-300/50 pb-2 text-[10px] font-semibold uppercase tracking-[0.14em] text-violet-300 transition-colors hover:text-white"
+                      >
+                        Explore case study
+                        <ArrowUpRight
+                          size={14}
+                          className="transition-transform group-hover/link:translate-x-1 group-hover/link:-translate-y-1"
+                        />
+                      </Link>
+
+                      {project.liveDemo && (
+                        <a
+                          href={project.liveDemo}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-2 text-[10px] uppercase tracking-[0.13em] text-zinc-500 transition-colors hover:text-white"
+                        >
+                          Live product
+                          <ArrowUpRight size={13} />
+                        </a>
+                      )}
                     </div>
                   </div>
-
-                  <Link
-                    href={`/projects/${project.slug}`}
-                    aria-label={`View ${project.title}`}
-                    className="mt-1 flex h-10 w-10 shrink-0 items-center justify-center border border-white/10 text-zinc-400 transition-all group-hover:border-violet-300/50 group-hover:bg-violet-300 group-hover:text-black"
-                  >
-                    <ArrowUpRight size={17} />
-                  </Link>
-                </div>
-              </article>
+                </article>
+              </StaggerItem>
             );
           })}
-        </div>
+        </StaggerChildren>
       </div>
     </section>
   );
 }
 
 function Toolkit() {
-  const iconMap = {
-    code: Code2,
-    monitor: Monitor,
-    terminal: Terminal,
-    database: Database,
-    layers: Layers3,
-    chart: ChartNoAxesCombined,
-  } as const;
-
   return (
-    <section id="toolkit" className="section-spacing scroll-mt-24">
+    <section
+      id="toolkit"
+      className="scroll-mt-24 border-y border-white/[0.08] bg-[#100f14] py-24 sm:py-32"
+    >
       <div className="portfolio-container">
-        <div className="grid gap-12 lg:grid-cols-[0.75fr_1.25fr] lg:gap-24">
-          <div>
-            <Eyebrow number="03">Technical toolkit</Eyebrow>
+        <div className="grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-24">
+          <Reveal direction="left">
+            <div>
+              <SectionLabel index="03">The technical toolkit</SectionLabel>
 
-            <h2 className="mt-8 text-4xl font-medium leading-[1.08] tracking-[-0.065em] text-white sm:text-5xl">
-              Technology is the{" "}
-              <span className="text-violet-300">medium.</span>
-            </h2>
+              <h2 className="mt-8 max-w-md text-4xl font-medium leading-[1.08] tracking-[-0.07em] text-white sm:text-5xl lg:text-6xl">
+                Tools are useful.
+                <br />
+                <span className="text-violet-300">
+                  Knowing when to use them
+                </span>{" "}
+                matters more.
+              </h2>
 
-            <p className="mt-6 max-w-sm text-sm leading-8 text-zinc-500">
-              A practical set of programming languages, frameworks,
-              databases, and tools used throughout my application
-              development and project work.
-            </p>
-
-            <div className="mt-10 border-l border-violet-300/30 pl-5">
-              <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-violet-300">
-                Areas of focus
+              <p className="mt-7 max-w-sm text-sm leading-8 text-zinc-500">
+                A practical collection of languages, frameworks, databases,
+                and tools I&apos;ve worked with across my projects.
               </p>
 
-              <p className="mt-3 text-sm leading-7 text-zinc-400">
-                Programming, interfaces, application logic, data management,
-                and development workflows.
-              </p>
+              <div className="mt-12 border-l border-violet-300/40 pl-5">
+                <p className="font-mono text-4xl tracking-[-0.07em] text-white">
+                  {totalSkills}
+                </p>
+                <p className="mt-2 text-[9px] uppercase tracking-[0.16em] text-zinc-600">
+                  Technologies across my toolkit
+                </p>
+              </div>
+
+              <Link
+                href="/skills"
+                className="group mt-9 inline-flex items-center gap-3 text-[10px] font-semibold uppercase tracking-[0.14em] text-violet-300 transition-colors hover:text-white"
+              >
+                Explore all skills
+                <ArrowUpRight
+                  size={14}
+                  className="transition-transform group-hover:translate-x-1 group-hover:-translate-y-1"
+                />
+              </Link>
             </div>
+          </Reveal>
 
-            <Link
-              href="/skills"
-              className="mt-9 inline-flex items-center gap-2 border-b border-violet-300/40 pb-2 text-xs font-semibold uppercase tracking-[0.14em] text-violet-300 transition-colors hover:text-white"
-            >
-              Explore all skills
-              <ArrowUpRight size={14} />
-            </Link>
-          </div>
-
-          <div className="grid gap-3 sm:grid-cols-2">
-            {homeSkillGroups.map((skill) => {
-              const Icon = iconMap[skill.icon];
+          <StaggerChildren
+            className="border-t border-white/[0.1]"
+            delay={0.05}
+            stagger={0.12}
+          >
+            {homeSkillGroups.map((group) => {
+              const Icon = iconMap[group.icon];
 
               return (
-                <article
-                  key={skill.id}
-                  className="group relative overflow-hidden border border-white/[0.09] bg-[#101014] p-5 transition-all duration-300 hover:-translate-y-1 hover:border-violet-300/35 hover:bg-[#15121b] sm:p-6"
-                >
-                  <div className="pointer-events-none absolute -right-10 -top-10 h-32 w-32 rounded-full bg-violet-400/[0.04] blur-2xl transition-colors duration-500 group-hover:bg-violet-400/[0.10]" />
-
-                  <div className="relative">
-                    <div className="flex items-center justify-between">
-                      <span className="font-mono text-[10px] tracking-[0.15em] text-violet-300/70">
-                        {skill.number}
-                      </span>
-
-                      <Icon
-                        size={18}
-                        strokeWidth={1.5}
-                        className="text-zinc-500 transition-colors group-hover:text-violet-300"
-                      />
+                <StaggerItem key={group.id}>
+                  <div className="group grid gap-5 border-b border-white/[0.1] py-7 sm:grid-cols-[54px_1fr] sm:gap-7 sm:py-8">
+                    <div className="flex h-11 w-11 items-center justify-center border border-white/10 text-violet-300 transition-colors group-hover:border-violet-300/40 group-hover:bg-violet-300/[0.07]">
+                      <Icon size={18} strokeWidth={1.5} />
                     </div>
 
-                    <h3 className="mt-7 text-xl font-medium tracking-[-0.04em] text-white">
-                      {skill.title}
-                    </h3>
+                    <div className="min-w-0">
+                      <div className="flex flex-wrap items-center justify-between gap-3">
+                        <h3 className="text-lg font-medium tracking-tight text-white">
+                          {group.title}
+                        </h3>
+                        <span className="font-mono text-[9px] text-zinc-600">
+                          {String(group.technologies.length).padStart(2, "0")} ITEMS
+                        </span>
+                      </div>
 
-                    <p className="mt-1 text-[11px] text-zinc-600">
-                      {skill.subtitle}
-                    </p>
+                      <p className="mt-1 text-xs text-zinc-600">
+                        {group.subtitle}
+                      </p>
 
-                    <div className="mt-6 grid grid-cols-2 gap-2">
-                      {skill.technologies.map((technology) => (
-                        <div
-                          key={technology}
-                          className="flex min-h-[48px] items-center gap-2.5 border border-white/[0.07] bg-white/[0.02] px-2.5 py-2 transition-all duration-300 hover:border-violet-300/30 hover:bg-violet-300/[0.06]"
-                        >
-                          <span className="flex h-7 w-7 shrink-0 items-center justify-center border border-violet-300/15 bg-violet-300/[0.06] font-mono text-[9px] font-semibold text-violet-200">
-                            {technologyMarks[technology] ??
-                              technology.slice(0, 2)}
-                          </span>
-
-                          <span className="text-[10px] leading-tight text-zinc-400">
+                      <div className="mt-5 flex flex-wrap gap-x-5 gap-y-3">
+                        {group.technologies.map((technology) => (
+                          <span
+                            key={technology}
+                            className="text-xs text-zinc-400 transition-colors hover:text-violet-300"
+                          >
                             {technology}
                           </span>
-                        </div>
-                      ))}
+                        ))}
+                      </div>
                     </div>
                   </div>
-                </article>
+                </StaggerItem>
               );
             })}
-          </div>
-        </div>
-
-        <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-white/[0.08] pt-5">
-          <p className="text-[10px] uppercase tracking-[0.15em] text-zinc-600">
-            Technologies used across projects and development work
-          </p>
-
-          <span className="font-mono text-[10px] text-zinc-600">
-            {totalSkills} TECHNOLOGIES
-          </span>
+          </StaggerChildren>
         </div>
       </div>
     </section>
   );
 }
 
-function Background() {
+function ExperienceSection() {
   return (
     <section
-      id="background"
-      className="section-spacing scroll-mt-24 border-y border-white/[0.08] bg-[#101014]"
+      id="experience"
+      className="scroll-mt-24 bg-[#0b0a0f] py-24 sm:py-32"
     >
       <div className="portfolio-container">
-        <Eyebrow number="04">Background</Eyebrow>
+        <div className="flex flex-col justify-between gap-7 sm:flex-row sm:items-end">
+          <Reveal>
+            <div>
+              <SectionLabel index="04">Experience & education</SectionLabel>
+              <h2 className="mt-8 max-w-xl text-4xl font-medium leading-[1.08] tracking-[-0.07em] text-white sm:text-5xl lg:text-6xl">
+                Learning by{" "}
+                <span className="text-violet-300">doing.</span>
+              </h2>
+            </div>
+          </Reveal>
 
-        <div className="mt-8 grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-24">
-          <div>
-            <h2 className="text-4xl font-medium leading-[1.08] tracking-[-0.065em] text-white sm:text-5xl">
-              The foundation behind the work.
-            </h2>
-
-            <p className="mt-6 max-w-sm text-sm leading-8 text-zinc-500">
-              Academic learning and practical experience have shaped my
-              approach to software development.
-            </p>
-
+          <Reveal delay={0.1}>
             <Link
               href="/experience"
-              className="mt-8 inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em] text-violet-300 transition-colors hover:text-white"
+              className="group inline-flex w-fit items-center gap-3 border-b border-white/20 pb-2 text-[10px] uppercase tracking-[0.14em] text-zinc-400 transition-colors hover:border-violet-300 hover:text-violet-300"
             >
-              Full experience <ArrowUpRight size={14} />
+              Full experience
+              <ArrowUpRight
+                size={14}
+                className="transition-transform group-hover:translate-x-1 group-hover:-translate-y-1"
+              />
             </Link>
+          </Reveal>
+        </div>
+
+        <div className="mt-16 grid gap-16 lg:grid-cols-[1.15fr_0.85fr] lg:gap-20">
+          <div>
+            <Reveal>
+              <div className="mb-7 flex items-center gap-3">
+                <BriefcaseBusiness size={16} className="text-violet-300" />
+                <h3 className="text-[10px] font-semibold uppercase tracking-[0.18em] text-zinc-400">
+                  Professional experience
+                </h3>
+              </div>
+            </Reveal>
+
+            <StaggerChildren className="border-t border-white/[0.1]" stagger={0.14}>
+              {experience.map((item, index) => (
+                <StaggerItem key={`${item.company}-${item.role}`}>
+                  <article className="grid gap-5 border-b border-white/[0.1] py-8 sm:grid-cols-[130px_1fr] sm:gap-8">
+                    <div>
+                      <p className="font-mono text-[10px] text-violet-300">
+                        {String(index + 1).padStart(2, "0")}
+                      </p>
+                      <p className="mt-3 text-[10px] leading-5 text-zinc-600">
+                        {item.period}
+                      </p>
+                    </div>
+
+                    <div>
+                      <div className="flex flex-wrap items-center gap-3">
+                        <span className="text-[9px] uppercase tracking-[0.14em] text-violet-300">
+                          {item.type}
+                        </span>
+                        <span className="h-1 w-1 rounded-full bg-zinc-700" />
+                        <span className="text-[10px] text-zinc-500">
+                          {item.company}
+                        </span>
+                      </div>
+
+                      <h4 className="mt-3 text-xl font-medium tracking-[-0.04em] text-white sm:text-2xl">
+                        {item.role}
+                      </h4>
+
+                      {item.projectTitle && (
+                        <p className="mt-2 text-xs text-zinc-400">
+                          Project: {item.projectTitle}
+                        </p>
+                      )}
+
+                      <p className="mt-4 text-sm leading-7 text-zinc-500">
+                        {item.description}
+                      </p>
+
+                      <div className="mt-5 flex flex-wrap gap-2">
+                        {item.technologies.slice(0, 6).map((technology) => (
+                          <span
+                            key={technology}
+                            className="border border-white/[0.09] px-2.5 py-1.5 text-[9px] text-zinc-500"
+                          >
+                            {technology}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+                  </article>
+                </StaggerItem>
+              ))}
+            </StaggerChildren>
           </div>
 
-          <div className="relative space-y-12 border-l border-violet-300/25 pl-7 sm:pl-10">
-            <div>
-              <div className="mb-6 flex items-center gap-2">
-                <GraduationCap size={16} className="text-violet-300" />
-                <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-violet-300">
+          <div>
+            <Reveal>
+              <div className="mb-7 flex items-center gap-3">
+                <GraduationCap size={17} className="text-violet-300" />
+                <h3 className="text-[10px] font-semibold uppercase tracking-[0.18em] text-zinc-400">
                   Education
-                </p>
+                </h3>
               </div>
+            </Reveal>
 
+            <StaggerChildren className="border-t border-white/[0.1]" stagger={0.14}>
               {education.map((item) => (
-                <article
-                  key={item.institution}
-                  className="relative mb-7 last:mb-0"
-                >
-                  <span className="absolute -left-[32px] top-1 h-2.5 w-2.5 rounded-full bg-violet-300 ring-4 ring-[#101014] sm:-left-[45px]" />
+                <StaggerItem key={item.institution}>
+                  <article className="border-b border-white/[0.1] py-8">
+                    <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-violet-300">
+                      {item.period}
+                    </p>
 
-                  <h3 className="text-2xl font-medium tracking-[-0.04em] text-white">
-                    {item.degree}
-                  </h3>
+                    <h4 className="mt-5 text-2xl font-medium tracking-[-0.05em] text-white">
+                      {item.degree}
+                    </h4>
 
-                  <p className="mt-2 text-sm text-zinc-400">
-                    {item.field} · {item.institution}
-                  </p>
+                    <p className="mt-2 text-sm text-zinc-300">
+                      {item.field}
+                    </p>
 
-                  <p className="mt-2 text-xs text-zinc-600">
-                    {item.period}
-                  </p>
+                    <p className="mt-4 text-xs uppercase tracking-[0.12em] text-zinc-500">
+                      {item.institution}
+                    </p>
 
-                  <div className="mt-5 flex flex-wrap gap-3 text-xs text-zinc-400">
-                    <span className="border border-white/10 px-3 py-2">
-                      {item.score}
-                    </span>
-
-                    <span className="border border-white/10 px-3 py-2">
-                      {item.percentage}
-                    </span>
-                  </div>
-                </article>
+                    <div className="mt-8 flex items-end justify-between border-t border-white/[0.08] pt-5">
+                      <div>
+                        <p className="font-mono text-3xl tracking-[-0.06em] text-white">
+                          {item.score}
+                        </p>
+                        <p className="mt-2 text-[9px] uppercase tracking-[0.14em] text-zinc-600">
+                          Academic performance
+                        </p>
+                      </div>
+                      <GraduationCap
+                        size={25}
+                        strokeWidth={1.2}
+                        className="text-violet-300"
+                      />
+                    </div>
+                  </article>
+                </StaggerItem>
               ))}
-            </div>
+            </StaggerChildren>
 
-            <div>
-              <div className="mb-6 flex items-center gap-2">
-                <BriefcaseBusiness size={15} className="text-violet-300" />
-                <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-violet-300">
-                  Professional experience
+            <Reveal delay={0.15}>
+              <div className="mt-8 border border-white/[0.09] bg-white/[0.02] p-6">
+                <p className="font-mono text-[9px] uppercase tracking-[0.17em] text-zinc-600">
+                  What I value
+                </p>
+                <p className="mt-4 text-lg leading-8 tracking-[-0.03em] text-zinc-200">
+                  Curiosity, consistent learning, thoughtful engineering,
+                  and building things that are genuinely useful.
                 </p>
               </div>
-
-              {experience.map((item) => (
-                <article
-                  key={`${item.company}-${item.role}`}
-                  className="relative mb-9 last:mb-0"
-                >
-                  <span className="absolute -left-[32px] top-1 h-2.5 w-2.5 rounded-full bg-violet-300 ring-4 ring-[#101014] sm:-left-[45px]" />
-
-                  <p className="text-xs text-zinc-600">
-                    {item.period}
-                  </p>
-
-                  <h3 className="mt-3 text-xl font-medium tracking-[-0.04em] text-white">
-                    {item.company}
-                  </h3>
-
-                  <p className="mt-2 text-sm text-zinc-400">
-                    {item.role}
-                  </p>
-
-                  <p className="mt-4 max-w-lg text-sm leading-8 text-zinc-500">
-                    {item.description}
-                  </p>
-                </article>
-              ))}
-            </div>
+            </Reveal>
           </div>
         </div>
       </div>
@@ -660,164 +877,98 @@ function Certifications() {
   return (
     <section
       id="certifications"
-      className="section-spacing scroll-mt-24 border-y border-white/[0.08] bg-[#09090d]"
+      className="scroll-mt-24 border-y border-white/[0.08] bg-[#100f14] py-24 sm:py-32"
     >
       <div className="portfolio-container">
-        <div className="flex flex-col justify-between gap-8 md:flex-row md:items-end">
-          <div>
-            <Eyebrow number="05">Credentials & learning</Eyebrow>
-
-            <h2 className="mt-8 max-w-2xl text-4xl font-medium leading-[1.08] tracking-[-0.065em] text-white sm:text-5xl md:text-6xl">
-              Knowledge put into{" "}
-              <span className="text-violet-300">practice.</span>
-            </h2>
-
-            <p className="mt-6 max-w-xl text-sm leading-8 text-zinc-500">
-              Selected coursework and credentials reflecting my continued
-              learning in programming, software development, and backend
-              technologies.
-            </p>
-          </div>
-
-          <div className="flex items-center gap-3 border border-white/[0.09] bg-white/[0.02] px-4 py-3">
-            <span className="font-mono text-2xl text-violet-300">02</span>
+        <div className="flex flex-col justify-between gap-7 sm:flex-row sm:items-end">
+          <Reveal>
             <div>
-              <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-zinc-300">
-                Course certificates
-              </p>
-              <p className="mt-1 text-[10px] text-zinc-600">
-                Completed learning
+              <SectionLabel index="05">Continuous learning</SectionLabel>
+              <h2 className="mt-8 text-4xl font-medium leading-[1.08] tracking-[-0.07em] text-white sm:text-5xl lg:text-6xl">
+                Knowledge,{" "}
+                <span className="text-violet-300">put to practice.</span>
+              </h2>
+              <p className="mt-5 max-w-xl text-sm leading-7 text-zinc-500">
+                Selected courses and credentials that have contributed
+                to my understanding of programming and backend development.
               </p>
             </div>
-          </div>
+          </Reveal>
+
+          <Reveal delay={0.1}>
+            <span className="font-mono text-3xl tracking-[-0.06em] text-violet-300">
+              02
+            </span>
+          </Reveal>
         </div>
 
-        <div className="mt-16 grid gap-5 lg:grid-cols-2">
+        <StaggerChildren
+          className="mt-14 grid gap-5 lg:grid-cols-2"
+          delay={0.05}
+          stagger={0.14}
+        >
           {certifications.map((certificate) => (
-            <article
-              key={certificate.number}
-              className="group relative flex min-w-0 flex-col overflow-hidden border border-white/[0.09] bg-[#101014] transition-all duration-500 hover:-translate-y-1 hover:border-violet-300/35"
-            >
-              <div className="pointer-events-none absolute right-0 top-0 h-56 w-56 rounded-full bg-violet-500/[0.055] blur-[85px] transition-all duration-500 group-hover:bg-violet-500/[0.11]" />
-
-              <div className="relative flex flex-1 flex-col p-6 sm:p-8">
-                <div className="flex items-start justify-between gap-4">
-                  <div className="flex min-w-0 items-center gap-4">
-                    <div className="flex h-14 w-14 shrink-0 items-center justify-center border border-violet-300/25 bg-violet-300/[0.07] font-mono text-sm font-semibold tracking-wider text-violet-200">
-                      {certificate.initials}
-                    </div>
-
-                    <div className="min-w-0">
-                      <p className="text-[9px] uppercase tracking-[0.18em] text-zinc-600">
-                        Authorized by
-                      </p>
-                      <h3 className="mt-1 text-sm font-semibold text-zinc-100">
-                        {certificate.issuer}
-                      </h3>
-                      <p className="mt-1 text-[11px] text-zinc-500">
-                        Offered through {certificate.platform}
-                      </p>
-                    </div>
+            <StaggerItem key={certificate.number}>
+              <article className="group h-full border border-white/[0.1] bg-[#0c0b10] p-6 transition-colors duration-300 hover:border-violet-300/40 sm:p-8">
+                <div className="flex items-start justify-between gap-5">
+                  <div>
+                    <p className="text-[9px] uppercase tracking-[0.16em] text-violet-300">
+                      {certificate.platform} / {certificate.issuer}
+                    </p>
+                    <h3 className="mt-5 max-w-lg text-xl font-medium leading-[1.35] tracking-[-0.04em] text-white sm:text-2xl">
+                      {certificate.title}
+                    </h3>
                   </div>
 
-                  <span className="shrink-0 font-mono text-[10px] tracking-[0.14em] text-zinc-600">
-                    {certificate.number} / 02
+                  <span className="font-mono text-[10px] text-zinc-600">
+                    {certificate.number}
                   </span>
                 </div>
 
-                <div className="my-8 h-px bg-white/[0.08]" />
-
-                <div className="flex flex-1 flex-col">
-                  <div className="flex items-center gap-2">
-                    <span className="h-1.5 w-1.5 rounded-full bg-violet-300" />
-                    <p className="text-[9px] font-semibold uppercase tracking-[0.18em] text-violet-300">
-                      {certificate.category}
-                    </p>
-                  </div>
-
-                  <h3 className="mt-5 max-w-lg text-2xl font-medium leading-[1.3] tracking-[-0.045em] text-white transition-colors duration-300 group-hover:text-violet-200 sm:text-[27px]">
-                    {certificate.title}
-                  </h3>
-
-                  <div className="mt-7 flex flex-wrap items-center gap-3">
-                    <div className="flex items-center gap-2 text-xs text-zinc-400">
-                      <CalendarDays
-                        size={14}
-                        strokeWidth={1.5}
-                        className="text-violet-300"
-                      />
-                      <span>Completed {certificate.date}</span>
-                    </div>
-                  </div>
-
-                  <div className="mt-7">
-                    <p className="mb-3 text-[9px] font-medium uppercase tracking-[0.16em] text-zinc-600">
-                      Areas covered
-                    </p>
-
-                    <div className="flex flex-wrap gap-2">
-                      {certificate.focus.map((item) => (
-                        <span
-                          key={item}
-                          className="border border-white/[0.09] bg-white/[0.025] px-3 py-2 text-[10px] text-zinc-400 transition-colors group-hover:border-violet-300/20"
-                        >
-                          {item}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
+                <div className="mt-7 flex flex-wrap gap-2">
+                  {certificate.focus.map((item) => (
+                    <span
+                      key={item}
+                      className="border border-white/[0.1] px-3 py-2 text-[9px] text-zinc-400"
+                    >
+                      {item}
+                    </span>
+                  ))}
                 </div>
 
-                <div className="mt-9 border-t border-white/[0.08] pt-5">
-                  <div className="flex flex-wrap items-center justify-between gap-3">
-                    <div className="min-w-0">
-                      <p className="text-[9px] uppercase tracking-[0.16em] text-zinc-600">
-                        Credential ID
-                      </p>
-                      <p className="mt-2 break-all font-mono text-[10px] tracking-[0.06em] text-zinc-400">
-                        {certificate.credentialId}
-                      </p>
-                    </div>
-
-                    <div className="flex shrink-0 items-center gap-1.5 text-[9px] uppercase tracking-[0.12em] text-emerald-300/80">
-                      <ShieldCheck size={13} />
-                      Verification available
-                    </div>
+                <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-white/[0.1] pt-5">
+                  <div>
+                    <p className="text-[9px] uppercase tracking-[0.14em] text-zinc-600">
+                      Completed
+                    </p>
+                    <p className="mt-2 flex items-center gap-2 text-xs text-zinc-400">
+                      <CalendarDays size={13} className="text-violet-300" />
+                      {certificate.date}
+                    </p>
                   </div>
 
                   <a
                     href={certificate.verificationUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    aria-label={`Verify ${certificate.title} on Coursera`}
-                    className="mt-7 flex w-full items-center justify-between border border-violet-300/30 bg-violet-300/[0.06] px-5 py-4 text-xs font-semibold uppercase tracking-[0.13em] text-violet-200 transition-all duration-300 hover:border-violet-300 hover:bg-violet-300 hover:text-[#100d16]"
+                    className="inline-flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.13em] text-violet-300 transition-colors hover:text-white"
                   >
-                    <span className="flex items-center gap-3">
-                      <ShieldCheck size={15} />
-                      Verify credential
-                    </span>
-
-                    <ArrowUpRight
-                      size={16}
-                      className="transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1"
-                    />
+                    <ShieldCheck size={14} />
+                    Verify credential
+                    <ArrowUpRight size={13} />
                   </a>
                 </div>
-              </div>
-            </article>
+              </article>
+            </StaggerItem>
           ))}
-        </div>
+        </StaggerChildren>
 
-        <div className="mt-8 flex flex-col gap-3 border-t border-white/[0.08] pt-6 sm:flex-row sm:items-center sm:justify-between">
-          <p className="max-w-2xl text-[10px] leading-6 text-zinc-600">
-            These are online non-credit course certificates. Credential
-            verification is available through the respective Coursera links.
+        <Reveal delay={0.15}>
+          <p className="mt-6 text-[10px] leading-6 text-zinc-600">
+            Online course certificates. Credential verification is
+            available through the respective Coursera links.
           </p>
-
-          <span className="shrink-0 font-mono text-[9px] uppercase tracking-[0.16em] text-zinc-700">
-            Continuous learning / 2023–2024
-          </span>
-        </div>
+        </Reveal>
       </div>
     </section>
   );
@@ -825,42 +976,86 @@ function Certifications() {
 
 function Contact() {
   return (
-    <section id="contact" className="section-spacing scroll-mt-24">
+    <section
+      id="contact"
+      className="scroll-mt-24 bg-[#0b0a0f] py-24 sm:py-32"
+    >
       <div className="portfolio-container">
-        <div className="relative overflow-hidden border border-white/10 bg-[#14121a] px-7 py-16 sm:px-12 sm:py-24">
-          <div className="pointer-events-none absolute -right-20 -top-40 h-[500px] w-[500px] rounded-full border border-violet-300/[0.09]" />
-          <div className="pointer-events-none absolute -right-5 -top-24 h-[350px] w-[350px] rounded-full bg-violet-500/[0.08] blur-[100px]" />
+        <Reveal>
+          <div className="relative overflow-hidden border border-white/[0.12] bg-[#15121c] px-7 py-14 sm:px-12 sm:py-20 lg:px-16">
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute -right-32 -top-48 h-[500px] w-[500px] rounded-full border border-violet-300/[0.12]"
+            />
+            <div
+              aria-hidden="true"
+              className="ambient-glow ambient-glow-slow -right-10 -top-24 h-[350px] w-[350px]"
+            />
 
-          <div className="relative grid gap-12 lg:grid-cols-[1fr_auto] lg:items-end">
-            <div className="max-w-3xl">
-              <Eyebrow number="06">Get in touch</Eyebrow>
+            <div className="relative grid gap-12 lg:grid-cols-[1fr_auto] lg:items-end">
+              <div className="max-w-3xl">
+                <SectionLabel index="06">Have something in mind?</SectionLabel>
 
-              <h2 className="mt-10 text-5xl font-medium leading-[0.98] tracking-[-0.075em] text-white sm:text-6xl md:text-8xl">
-                Good work
-                <br />
-                starts with a{" "}
-                <span className="text-violet-300">conversation.</span>
-              </h2>
+                <h2 className="mt-10 text-5xl font-medium leading-[0.98] tracking-[-0.08em] text-white sm:text-6xl lg:text-8xl">
+                  Let&apos;s make
+                  <br />
+                  something{" "}
+                  <span className="text-violet-300">meaningful.</span>
+                </h2>
 
-              <p className="mt-8 max-w-lg text-sm leading-8 text-zinc-400">
-                Interested in connecting about software development,
-                collaboration, or professional opportunities? I&apos;d be
-                glad to hear from you.
-              </p>
+                <p className="mt-7 max-w-lg text-sm leading-8 text-zinc-400">
+                  Open to interesting software projects, collaboration,
+                  and professional opportunities. If you have an idea
+                  worth building, let&apos;s talk.
+                </p>
+
+                <a
+                  href={`mailto:${siteConfig.email}`}
+                  className="interactive-link mt-8 inline-flex items-center gap-3 text-sm text-zinc-200"
+                >
+                  {siteConfig.email}
+                  <ArrowUpRight size={15} />
+                </a>
+              </div>
+
+              <Link
+                href="/contact"
+                className="group inline-flex h-14 w-fit items-center gap-5 bg-violet-300 px-7 text-xs font-semibold uppercase tracking-[0.13em] text-[#100d16] transition-colors hover:bg-white"
+              >
+                Start a conversation
+                <ArrowUpRight
+                  size={17}
+                  className="transition-transform group-hover:translate-x-1 group-hover:-translate-y-1"
+                />
+              </Link>
             </div>
 
-            <Link
-              href="/contact"
-              className="group inline-flex h-14 w-fit items-center gap-4 bg-violet-300 px-7 text-sm font-semibold text-[#17131f] transition-colors hover:bg-violet-200"
-            >
-              Start a conversation
-              <ArrowUpRight
-                size={17}
-                className="transition-transform group-hover:translate-x-1 group-hover:-translate-y-1"
-              />
-            </Link>
+            <div className="relative mt-16 flex flex-wrap items-center justify-between gap-5 border-t border-white/[0.1] pt-5">
+              <p className="text-[9px] uppercase tracking-[0.17em] text-zinc-600">
+                Gujarat, India · Available for opportunities
+              </p>
+
+              <div className="flex items-center gap-5">
+                <a
+                  href={siteConfig.social.github}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="interactive-link text-[9px] uppercase tracking-[0.14em] text-zinc-500"
+                >
+                  GitHub ↗
+                </a>
+                <a
+                  href={siteConfig.social.linkedin}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="interactive-link text-[9px] uppercase tracking-[0.14em] text-zinc-500"
+                >
+                  LinkedIn ↗
+                </a>
+              </div>
+            </div>
           </div>
-        </div>
+        </Reveal>
       </div>
     </section>
   );
@@ -868,12 +1063,13 @@ function Contact() {
 
 export default function Home() {
   return (
-    <main className="flex-1 overflow-hidden">
+    <main className="min-h-screen overflow-hidden">
       <Hero />
+      <Marquee />
       <Introduction />
-      <Work />
+      <SelectedWork />
       <Toolkit />
-      <Background />
+      <ExperienceSection />
       <Certifications />
       <Contact />
     </main>
