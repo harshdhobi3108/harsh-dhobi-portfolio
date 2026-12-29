@@ -29,14 +29,14 @@ import {
 export const metadata: Metadata = {
   title: "Skills",
   description:
-    "Explore the programming languages, frameworks, databases, and development tools used by Harsh Dhobi, a Computer Engineering graduate focused on full-stack development and software engineering.",
+    "Explore the programming languages, frameworks, backend technologies, databases, cloud services, and development tools used by Harsh Dhobi, a software engineer focused on full-stack development and data science.",
   alternates: {
     canonical: "/skills",
   },
   openGraph: {
     title: "Technical Skills | Harsh Dhobi",
     description:
-      "Explore Harsh Dhobi's technical skills, including programming languages, frontend and backend technologies, databases, and development tools.",
+      "Explore Harsh Dhobi's technical toolkit across programming, frontend and backend development, authentication, databases, cloud storage, and machine learning.",
     url: "/skills",
     type: "website",
   },
@@ -44,7 +44,7 @@ export const metadata: Metadata = {
     card: "summary",
     title: "Technical Skills | Harsh Dhobi",
     description:
-      "Discover the technologies, programming languages, frameworks, and tools used by Harsh Dhobi.",
+      "Discover the technologies, frameworks, programming languages, and tools used by Harsh Dhobi.",
   },
 };
 
@@ -100,7 +100,8 @@ export default function SkillsPage() {
               <Reveal delay={0.25}>
                 <p className="mt-9 max-w-xl text-base leading-8 text-white/45 sm:text-lg">
                   The technologies, languages and tools behind the
-                  applications I design, develop and bring to life.
+                  applications I design, develop and bring to life —
+                  from full-stack web applications to data-driven solutions.
                 </p>
               </Reveal>
             </div>
@@ -133,8 +134,8 @@ export default function SkillsPage() {
 
                 <div className="mt-3 flex items-center justify-between text-sm">
                   <span className="text-white/40">Focus</span>
-                  <span className="text-white/70">
-                    Software development
+                  <span className="text-right text-white/70">
+                    Full-stack & data science
                   </span>
                 </div>
               </div>
@@ -142,13 +143,13 @@ export default function SkillsPage() {
           </div>
 
           <Reveal delay={0.35}>
-            <div className="mt-20 flex items-center gap-4 border-t border-white/[0.08] pt-6">
+            <div className="mt-20 flex flex-wrap items-center gap-4 border-t border-white/[0.08] pt-6">
               <span className="text-[10px] font-medium uppercase tracking-[0.24em] text-white/30">
                 Scroll to explore
               </span>
               <span className="h-px w-12 bg-violet-400/50" />
               <span className="text-[10px] uppercase tracking-[0.2em] text-white/25">
-                Languages / Frameworks / Tools
+                Languages / Frameworks / Infrastructure / Tools
               </span>
             </div>
           </Reveal>
@@ -178,9 +179,10 @@ export default function SkillsPage() {
 
           <Reveal direction="left" delay={0.12}>
             <p className="max-w-md text-sm leading-8 text-white/40 md:ml-auto">
-              Each category represents a part of my development toolkit,
-              from writing code and building interfaces to working with
-              databases and analytical systems.
+              From programming languages and modern web frameworks to
+              cloud services, databases, and machine learning libraries,
+              these are the technologies I use to develop practical
+              software solutions.
             </p>
           </Reveal>
         </div>
@@ -234,9 +236,9 @@ export default function SkillsPage() {
                       >
                         {category.skills.map((skill) => (
                           <StaggerItem key={skill}>
-                            <div className="group/skill inline-flex items-center gap-3 rounded-lg border border-white/[0.09] bg-white/[0.025] px-4 py-3 transition-all duration-300 hover:-translate-y-1 hover:border-violet-400/40 hover:bg-violet-400/[0.08]">
-                              <span className="h-1.5 w-1.5 rounded-full bg-violet-400/70 transition-colors duration-300 group-hover/skill:bg-violet-300" />
-                              <span className="text-sm font-medium text-white/65 transition-colors duration-300 group-hover/skill:text-white">
+                            <div className="inline-flex items-center gap-3 rounded-lg border border-white/[0.09] bg-white/[0.025] px-4 py-3 transition-all duration-300 hover:-translate-y-1 hover:border-violet-400/40 hover:bg-violet-400/[0.08]">
+                              <span className="h-1.5 w-1.5 rounded-full bg-violet-400/70 transition-colors duration-300" />
+                              <span className="text-sm font-medium text-white/65 transition-colors duration-300 hover:text-white">
                                 {skill}
                               </span>
                             </div>

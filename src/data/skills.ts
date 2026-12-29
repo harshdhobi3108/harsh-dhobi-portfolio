@@ -1,3 +1,4 @@
+
 export type SkillIcon =
   | "code"
   | "monitor"
@@ -27,64 +28,102 @@ export type HomeSkillGroup = {
 /**
  * Central skill categories.
  *
- * This data is shared between:
+ * Shared between:
  * - Homepage toolkit section
  * - Dedicated skills page
  *
- * Add or update technologies here instead of maintaining
- * separate skill lists in individual pages.
+ * Keep this file as the single source of truth
+ * for technologies displayed across the portfolio.
  */
 export const skillCategories: SkillCategory[] = [
   {
     id: "programming",
     title: "Programming Languages",
     description:
-      "Languages used for application development, scripting, and problem-solving.",
+      "Programming languages used for application development, scripting, and software problem-solving.",
     icon: "code",
     homeGroup: "programming",
-    skills: ["C++", "JavaScript", "TypeScript", "Python", "PHP"],
+    skills: [
+      "C++",
+      "JavaScript",
+      "TypeScript",
+      "Python",
+      "PHP",
+    ],
   },
+
   {
     id: "frontend",
     title: "Frontend Development",
     description:
-      "Technologies for building responsive, interactive, and component-based web applications.",
+      "Frontend technologies and frameworks used to build responsive, interactive, and component-based web applications.",
     icon: "monitor",
     homeGroup: "frontend",
-    skills: ["HTML", "CSS", "React", "Next.js", "Tailwind CSS"],
+    skills: [
+      "HTML",
+      "CSS",
+      "React",
+      "Next.js",
+      "Tailwind CSS",
+    ],
   },
+
   {
     id: "backend",
-    title: "Backend Development & Integrations",
+    title: "Backend Development",
     description:
-      "Technologies and services used for application logic, authentication, APIs, payments, and server-side functionality.",
+      "Server-side technologies and libraries used to build APIs, manage application logic, process files, and generate documents.",
     icon: "terminal",
     homeGroup: "backend",
     skills: [
       "Node.js",
+      "Express.js",
       "REST APIs",
+      "Mongoose",
+      "Multer",
+      "Sharp",
+      "Nodemailer",
+      "PHPMailer",
+      "PDFKit",
+    ],
+  },
+
+  {
+    id: "authentication",
+    title: "Authentication & Integrations",
+    description:
+      "Authentication systems, third-party services, payment gateways, and communication integrations used across applications.",
+    icon: "layers",
+    homeGroup: "backend",
+    skills: [
+      "JWT",
+      "Google OAuth",
       "Clerk",
       "Stream Video SDK",
       "Razorpay",
       "Geoapify API",
-      "Nodemailer",
-      "PHPMailer",
     ],
   },
+
   {
     id: "databases",
-    title: "Databases",
+    title: "Databases & Cloud Storage",
     description:
-      "Relational and NoSQL database systems used for storing and managing application data.",
+      "Relational and NoSQL database technologies, data modelling tools, and cloud storage services used to manage application data and digital assets.",
     icon: "database",
     homeGroup: "data",
-    skills: ["MySQL", "MongoDB"],
+    skills: [
+      "MySQL",
+      "MongoDB",
+      "AWS S3",
+    ],
   },
+
   {
     id: "analytics",
-    title: "Data Science & Analytics",
+    title: "Data Science & Machine Learning",
     description:
-      "Libraries and frameworks used for data processing, machine learning, predictive modelling, and analytical visualization.",
+      "Python libraries and frameworks used for data processing, customer analytics, predictive modelling, model explainability, and visualization.",
     icon: "chart",
     homeGroup: "data",
     skills: [
@@ -99,11 +138,12 @@ export const skillCategories: SkillCategory[] = [
       "Matplotlib",
     ],
   },
+
   {
     id: "tools",
-    title: "Tools & Platforms",
+    title: "Developer Tools & Platforms",
     description:
-      "Development tools, deployment platforms, and supporting technologies used across application and data projects.",
+      "Development environments, version control systems, deployment platforms, and package management tools used throughout the development workflow.",
     icon: "layers",
     homeGroup: "tools",
     skills: [
@@ -112,6 +152,17 @@ export const skillCategories: SkillCategory[] = [
       "VS Code",
       "Vercel",
       "Composer",
+    ],
+  },
+
+  {
+    id: "web-integrations",
+    title: "Web & Document Technologies",
+    description:
+      "Supporting technologies and libraries used for location-based functionality, interactive maps, and document generation.",
+    icon: "monitor",
+    homeGroup: "tools",
+    skills: [
       "DOMPDF",
       "OpenStreetMap",
     ],
@@ -120,9 +171,6 @@ export const skillCategories: SkillCategory[] = [
 
 /**
  * Homepage skill group configuration.
- *
- * The technologies for each group are generated automatically
- * from skillCategories using the homeGroup property.
  */
 const homeGroupConfig: Omit<HomeSkillGroup, "technologies">[] = [
   {
@@ -163,10 +211,8 @@ const homeGroupConfig: Omit<HomeSkillGroup, "technologies">[] = [
 ];
 
 /**
- * Homepage skill groups.
- *
- * Categories sharing the same homeGroup are combined.
- * Set prevents duplicate technologies from appearing.
+ * Generate homepage skill groups from central categories.
+ * Duplicate technologies are automatically removed.
  */
 export const homeSkillGroups: HomeSkillGroup[] = homeGroupConfig.map(
   (group) => ({
@@ -206,21 +252,31 @@ export const technologyMarks: Record<string, string> = {
   "Next.js": "N",
   "Tailwind CSS": "TW",
 
-  // Backend Development & Integrations
+  // Backend Development
   "Node.js": "JS",
+  "Express.js": "EX",
   "REST APIs": "API",
+  Mongoose: "MG",
+  Multer: "MU",
+  Sharp: "SH",
+  Nodemailer: "NM",
+  PHPMailer: "PM",
+  PDFKit: "PDF",
+
+  // Authentication & Integrations
+  JWT: "JWT",
+  "Google OAuth": "GO",
   Clerk: "CL",
   "Stream Video SDK": "SV",
   Razorpay: "RP",
   "Geoapify API": "GA",
-  Nodemailer: "NM",
-  PHPMailer: "PM",
 
-  // Databases
+  // Databases & Cloud Storage
   MySQL: "SQL",
   MongoDB: "MDB",
+  "AWS S3": "S3",
 
-  // Data Science & Analytics
+  // Data Science & Machine Learning
   Pandas: "PD",
   NumPy: "NP",
   "Scikit-learn": "SK",
@@ -231,12 +287,14 @@ export const technologyMarks: Record<string, string> = {
   Plotly: "PL",
   Matplotlib: "MP",
 
-  // Tools & Platforms
+  // Developer Tools & Platforms
   Git: "Git",
   GitHub: "GH",
   "VS Code": "VS",
   Vercel: "V",
   Composer: "CP",
+
+  // Web & Document Technologies
   DOMPDF: "PDF",
   OpenStreetMap: "OSM",
 };
