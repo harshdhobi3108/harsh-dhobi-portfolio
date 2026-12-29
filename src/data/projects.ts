@@ -1061,4 +1061,330 @@ export const projects: Project[] = [
       },
     ],
   },
+
+    // ==========================================================
+  // OPTIPIXEL
+  // ==========================================================
+  {
+    slug: "optipixel",
+    title: "OptiPixel",
+    category: "Full-Stack Image Management & Creative Workspace Platform",
+    description:
+      "A full-stack image management platform for uploading and organizing visual assets, protecting project workspaces, collaborating through role-based access, and managing cloud storage subscriptions.",
+    overview:
+      "OptiPixel is a cloud-based image management and creative workspace platform designed to help individuals and teams organize their visual assets in one place. Users can upload and manage images, create dedicated workspaces, monitor cloud storage usage, and protect private projects. The platform also supports team collaboration through email invitations and role-based access control, allowing workspace owners to manage editors and viewers. Built with React, Node.js, Express, and MongoDB, OptiPixel integrates AWS S3 for cloud image storage, Sharp for image processing, Google OAuth and JWT-based authentication, and Razorpay for subscription management.",
+    technologies: [
+      "React 18",
+      "JavaScript",
+      "Node.js",
+      "Express.js",
+      "MongoDB",
+      "Mongoose",
+      "AWS S3",
+      "Multer",
+      "Sharp",
+      "JWT",
+      "Google OAuth",
+      "Razorpay",
+      "Nodemailer",
+      "Vercel",
+    ],
+    github: "https://github.com/harshdhobi3108/OptiPixel",
+    liveDemo: "https://optipixelapp.vercel.app/",
+    featured: true,
+    year: "2026",
+    caseStudy: {
+      role: "Full-Stack Developer",
+      problem:
+        "Managing visual assets across multiple projects can become difficult when files are scattered across different storage locations and collaboration tools. Teams also need a structured way to organize project images, control access to private workspaces, monitor storage consumption, and collaborate without compromising workspace security.",
+      objective:
+        "Build a centralized image management and creative workspace platform that combines cloud-based image storage, project organization, secure workspace access, team collaboration, and subscription-based storage management in one application.",
+      solution:
+        "Developed OptiPixel as a full-stack web application using React for the frontend and Node.js with Express.js for backend APIs. MongoDB and Mongoose manage user accounts, workspace records, image metadata, memberships, and subscription information. AWS S3 handles cloud image storage, while Multer and Sharp support upload handling and image validation. The platform includes JWT-based authentication, Google OAuth, password-protected workspaces, invitation-based collaboration, role-based permissions, and Razorpay subscription integration.",
+      features: [
+        {
+          title: "Image Management & Cloud Storage",
+          description:
+            "A centralized image management experience that allows users to upload, organize, and manage visual assets through cloud storage.",
+          points: [
+            "Upload JPG, PNG, and WebP images.",
+            "Cloud-based image storage using AWS S3.",
+            "Organize uploaded images inside dedicated workspaces.",
+            "View image information and upload metadata.",
+            "Track individual image sizes and total storage consumption.",
+            "Manage uploaded images through the application dashboard.",
+          ],
+        },
+        {
+          title: "Workspace Organization",
+          description:
+            "Dedicated workspaces help users separate visual assets according to projects and organizational requirements.",
+          points: [
+            "Create and manage multiple workspaces.",
+            "Organize images inside individual workspaces.",
+            "Access workspace-specific image collections.",
+            "Manage workspace information.",
+            "Support private workspace access.",
+          ],
+        },
+        {
+          title: "Password-Protected Workspaces",
+          description:
+            "Workspace owners can add an additional layer of protection to private project spaces.",
+          points: [
+            "Enable password protection for individual workspaces.",
+            "Require workspace unlocking before accessing protected content.",
+            "Securely validate workspace passwords.",
+            "Restrict access after leaving a protected workspace.",
+            "Apply temporary protection against repeated unsuccessful unlock attempts.",
+          ],
+        },
+        {
+          title: "Team Collaboration & Invitations",
+          description:
+            "Workspace owners can invite other users to collaborate and manage access through defined membership roles.",
+          points: [
+            "Invite collaborators through email.",
+            "Support Owner, Editor, and Viewer workspace roles.",
+            "Manage workspace membership.",
+            "Provide invitation acceptance and rejection workflows.",
+            "Use invitation-based access to join shared workspaces.",
+            "Control workspace access according to assigned permissions.",
+          ],
+        },
+        {
+          title: "Authentication & Account Security",
+          description:
+            "The application provides authenticated access through email-based authentication and Google OAuth.",
+          points: [
+            "Email-based user authentication.",
+            "Google OAuth integration.",
+            "JWT-based authentication.",
+            "HTTP-only authentication cookies.",
+            "Protected application routes and backend endpoints.",
+            "Authenticated access to personal and shared workspaces.",
+          ],
+        },
+        {
+          title: "Subscription & Storage Management",
+          description:
+            "Subscription plans provide different cloud storage allowances and connect account upgrades with Razorpay payment workflows.",
+          points: [
+            "Free plan with 500 MB storage.",
+            "Pro plan with 5 GB storage.",
+            "Business plan with 20 GB storage.",
+            "Monthly and yearly subscription options.",
+            "Razorpay subscription integration.",
+            "Track storage usage against the account's storage allowance.",
+            "Synchronize subscription status with the backend.",
+          ],
+        },
+      ],
+      technicalHighlights: [
+        {
+          title: "Full-Stack Application Architecture",
+          description:
+            "OptiPixel uses a separate React frontend and Express backend connected through API endpoints, with MongoDB providing persistent application data.",
+          points: [
+            "React 18 frontend application.",
+            "React Router for client-side navigation.",
+            "Node.js and Express.js backend.",
+            "MongoDB database with Mongoose models.",
+            "Organized backend routes and middleware.",
+            "Environment-based application configuration.",
+          ],
+        },
+        {
+          title: "Cloud Image Storage & Processing",
+          description:
+            "The image pipeline combines upload handling, image validation, processing, metadata management, and cloud storage.",
+          points: [
+            "AWS S3 integration for persistent image storage.",
+            "Multer for multipart file upload handling.",
+            "Sharp for image processing and validation.",
+            "Support for JPG, PNG, and WebP formats.",
+            "Upload size and file type validation.",
+            "Image metadata and storage usage management.",
+          ],
+        },
+        {
+          title: "Authentication & Protected Access",
+          description:
+            "Authentication and authorization mechanisms protect user accounts, application routes, and workspace resources.",
+          points: [
+            "JWT-based authentication.",
+            "HTTP-only cookie-based access tokens.",
+            "Google OAuth integration.",
+            "Backend authentication middleware.",
+            "Protected workspace and user operations.",
+            "Role-aware access to shared workspace resources.",
+          ],
+        },
+        {
+          title: "Workspace Security",
+          description:
+            "Password-protected workspaces introduce an additional access-control layer beyond normal account authentication.",
+          points: [
+            "Individual workspace protection settings.",
+            "Secure password hashing and verification.",
+            "Temporary workspace unlock sessions.",
+            "Unlock protection against repeated failed attempts.",
+            "Workspace access validation on protected operations.",
+          ],
+        },
+        {
+          title: "Invitation & Collaboration Workflow",
+          description:
+            "The collaboration system connects workspace membership, email invitations, invitation validation, and role-based permissions.",
+          points: [
+            "Email-based workspace invitations.",
+            "Secure invitation token validation.",
+            "Invitation expiration handling.",
+            "Owner and collaborator membership management.",
+            "Viewer and Editor permission levels.",
+            "Workspace access based on membership and permissions.",
+          ],
+        },
+        {
+          title: "Subscription Lifecycle Integration",
+          description:
+            "Razorpay subscription workflows connect external payment provider status with the application's internal account plan and storage allowance.",
+          points: [
+            "Razorpay subscription creation.",
+            "Subscription verification.",
+            "Backend subscription synchronization.",
+            "Webhook-based subscription event handling.",
+            "Monthly and yearly billing intervals.",
+            "Account plan and storage allowance management.",
+          ],
+        },
+        {
+          title: "Deployment & External Services",
+          description:
+            "The application integrates cloud infrastructure and external services to support its core platform workflows.",
+          points: [
+            "Frontend deployment on Vercel.",
+            "Backend API deployment on Vercel.",
+            "MongoDB database connectivity.",
+            "AWS S3 cloud storage integration.",
+            "Razorpay payment integration.",
+            "Email service integration for account and collaboration workflows.",
+          ],
+        },
+      ],
+      challenges: [
+        {
+          title: "Building a Reliable Cloud Image Management System",
+          description:
+            "Image management requires more than accepting file uploads. The application needs to validate uploaded files, store them reliably, maintain metadata, and keep account storage usage consistent.",
+          points: [
+            "Integrated Multer for upload handling.",
+            "Used Sharp for image validation and processing.",
+            "Connected uploaded assets with AWS S3 storage.",
+            "Maintained image metadata in MongoDB.",
+            "Implemented storage usage tracking.",
+            "Organized uploaded assets around individual workspaces.",
+          ],
+        },
+        {
+          title: "Implementing Secure Workspace Protection",
+          description:
+            "Normal account authentication does not always provide enough separation for private project workspaces. An additional protection mechanism was required to control access to individual workspaces.",
+          points: [
+            "Implemented workspace-level password protection.",
+            "Added secure password verification.",
+            "Introduced temporary workspace unlock sessions.",
+            "Added protection against repeated failed unlock attempts.",
+            "Connected workspace protection with protected application routes.",
+          ],
+        },
+        {
+          title: "Designing Role-Based Collaboration",
+          description:
+            "Shared workspaces require different permission levels so collaborators can access project resources without automatically receiving owner-level control.",
+          points: [
+            "Designed workspace membership around defined roles.",
+            "Implemented Owner, Editor, and Viewer access levels.",
+            "Created email invitation workflows.",
+            "Added invitation validation and expiration handling.",
+            "Connected membership permissions with workspace access.",
+          ],
+        },
+        {
+          title: "Synchronizing Subscription and Storage Information",
+          description:
+            "Subscription information exists both within the payment provider and the application's database. Keeping the account's plan, subscription status, and storage allowance consistent requires reliable verification and synchronization.",
+          points: [
+            "Integrated Razorpay subscription workflows.",
+            "Connected subscription verification with backend records.",
+            "Implemented subscription synchronization.",
+            "Added webhook-based subscription event handling.",
+            "Associated subscription plans with storage allowances.",
+            "Supported monthly and yearly billing options.",
+          ],
+        },
+        {
+          title: "Connecting Multiple External Services",
+          description:
+            "The platform depends on several external services, each with its own configuration and integration requirements. These services need to work together across authentication, storage, payments, and email workflows.",
+          points: [
+            "Integrated AWS S3 for image storage.",
+            "Connected Google OAuth for authentication.",
+            "Integrated Razorpay for subscriptions.",
+            "Configured email delivery for invitations and account workflows.",
+            "Managed service credentials through environment variables.",
+            "Configured frontend and backend communication for deployment.",
+          ],
+        },
+      ],
+    },
+    
+    screenshots: [
+      {
+        src: "/images/projects/optipixel/01-homepage.png",
+        alt: "OptiPixel homepage showcasing the cloud-based image management platform.",
+        caption: "OptiPixel — Website Homepage",
+      },
+      {
+        src: "/images/projects/optipixel/02-login.png",
+        alt: "OptiPixel authentication interface with secure login options.",
+        caption: "Authentication & Login",
+      },
+      {
+        src: "/images/projects/optipixel/03-dashboard.png",
+        alt: "OptiPixel dashboard displaying the user's image management overview.",
+        caption: "Personal Dashboard",
+      },
+      {
+        src: "/images/projects/optipixel/04-workspace.png",
+        alt: "OptiPixel workspace interface for organizing project assets.",
+        caption: "Workspace Management",
+      },
+      {
+        src: "/images/projects/optipixel/05-image-collection.png",
+        alt: "OptiPixel image collection displaying uploaded visual assets.",
+        caption: "Image Collection",
+      },
+      {
+        src: "/images/projects/optipixel/06-storage-capacity.png",
+        alt: "OptiPixel storage usage interface showing used and available capacity.",
+        caption: "Storage Usage & Capacity",
+      },
+      {
+        src: "/images/projects/optipixel/07-subscription.png",
+        alt: "OptiPixel subscription page showing available pricing plans.",
+        caption: "Subscription & Pricing",
+      },
+      {
+        src: "/images/projects/optipixel/08-protected-workspace.png",
+        alt: "OptiPixel protected workspace password unlock interface.",
+        caption: "Protected Workspace Access",
+      },
+      {
+        src: "/images/projects/optipixel/09-share-workspace.png",
+        alt: "OptiPixel workspace sharing interface for inviting collaborators.",
+        caption: "Workspace Sharing & Collaboration",
+      },
+    ],
+  },
 ];

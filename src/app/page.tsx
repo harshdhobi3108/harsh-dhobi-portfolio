@@ -70,7 +70,14 @@ export const metadata: Metadata = {
   },
 };
 
-const featuredProjects = projects.filter((project) => project.featured);
+// Keep OptiPixel at the top of the featured work.
+const featuredProjects = projects
+  .filter((project) => project.featured)
+  .sort((a, b) => {
+    if (a.slug === "optipixel") return -1;
+    if (b.slug === "optipixel") return 1;
+    return 0;
+  });
 
 const certifications = [
   {
@@ -406,8 +413,14 @@ function Introduction() {
           stagger={0.1}
         >
           {[
-            { value: "04", label: "Featured projects" },
-            { value: String(totalSkills).padStart(2, "0"), label: "Technologies" },
+            {
+              value: String(featuredProjects.length).padStart(2, "0"),
+              label: "Featured projects",
+            },
+            {
+              value: String(totalSkills).padStart(2, "0"),
+              label: "Technologies",
+            },
             { value: "02", label: "Internship experiences" },
             { value: "01", label: "Engineering degree" },
           ].map((item, index) => (
@@ -499,7 +512,10 @@ function SelectedWork() {
                       {preview ? (
                         <Image
                           src={preview.src}
-                          alt={preview.alt || `${project.title} application preview`}
+                          alt={
+                            preview.alt ||
+                            `${project.title} application preview`
+                          }
                           fill
                           sizes="(max-width: 1024px) 100vw, 65vw"
                           className="object-contain bg-[#121116] p-3 sm:p-6"
@@ -592,8 +608,20 @@ function SelectedWork() {
                           rel="noopener noreferrer"
                           className="inline-flex items-center gap-2 text-[10px] uppercase tracking-[0.13em] text-zinc-500 transition-colors hover:text-white"
                         >
-                          Live product
+                          Live application
                           <ArrowUpRight size={13} />
+                        </a>
+                      )}
+
+                      {project.github && (
+                        <a
+                          href={project.github}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-2 text-[10px] uppercase tracking-[0.13em] text-zinc-500 transition-colors hover:text-white"
+                        >
+                          GitHub
+                          <Code2 size={13} />
                         </a>
                       )}
                     </div>
